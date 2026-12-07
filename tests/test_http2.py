@@ -372,6 +372,13 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ConnectionError) as error: _body_frames(connection,1,b'payload')
         self.assertIsInstance(error.exception.__cause__,RuntimeError)
 
+    def test_body_frames_map_send_data_failure(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4; connection.send_data.side_effect=RuntimeError('fixture')
+        with self.assertRaises(ConnectionError) as error: _body_frames(connection,1,b'body')
+        self.assertIsInstance(error.exception.__cause__,RuntimeError)
+
     def test_body_frames_reject_invalid_frame_size_config(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames
