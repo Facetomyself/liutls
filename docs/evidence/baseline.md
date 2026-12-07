@@ -596,3 +596,7 @@ E-TRANS-036 update: a negative window after prior DATA progress fails closed wit
 E-TRANS-036 update: exceptions from h2 flow-window or max-frame-size lookup map to ConnectionError with the underlying exception as cause before body framing emits DATA.
 
 E-TRANS-036 correction: a transient edit syntax error in `_body_frames` was fixed before commit; py_compile, full 205-test suite, wheel build and baseline verification passed afterward.
+
+E-BUILD-005 final local readback: after `git fetch origin main`, pinned and origin main remain `9a1b5bc81cef798cada10c64d74e336563324535`; reconstruction is `c400e4430fa18b4d6fc9b4fc2d1e0460f657e2d4`. Transport contract audit, public export audit, signature audit, isolated wheel build/install, baseline hashes and `LIUTLS_LOOPBACK=1` full suite all passed. Full suite result: 205 tests passed, six loopback tests skipped by default gating semantics.\nEOF
+cat >> CHANGELOG.md <<'EOF'
+- 完成当前重建分支的上游、边界、构建和全量回归收口验证。
