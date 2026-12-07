@@ -121,3 +121,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 强化 HTTP/2 :method token 校验，阻断空值和控制字符。
 - 强化 HTTP/2 :path origin-form 规则并补 fragment/绝对路径回归。
 - 增加 HTTP/2 空 authority 边界校验。
+- 增强 HTTP/2 authority 可见字符与长度边界校验。
