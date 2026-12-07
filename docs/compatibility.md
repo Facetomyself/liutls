@@ -235,3 +235,4 @@
 | HTTP/2 pool port/netloc 一致性 | E-TRANS-041，synthetic parser 夹具 | 已验证 parsed.port 与 netloc 端口不一致时拒绝 |
 | HTTP/2 pool IPv6 netloc bracket | E-TRANS-041，synthetic parser 夹具 | 已验证 IPv6 authority 必须 bracketed、非 bracketed 拒绝 |
 | HTTP/2 pool 尾点/path 组合 | E-TRANS-041，origin key 夹具 | 已验证 path 忽略、host trailing dot 保留分区差异 |
+| HTTP/2 pool 尾点 host case | E-TRANS-041，origin key 夹具 | 已验证 dotted host 内大小写归一化、尾点与无尾点分区差异 |

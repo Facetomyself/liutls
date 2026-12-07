@@ -247,3 +247,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool parsed.port/netloc 端口一致性回归。
 - 增加 HTTP/2 pool IPv6 netloc bracket 一致性回归。
 - 增加 HTTP/2 pool trailing-dot host 与不同 path 组合回归。
+- 增加 HTTP/2 pool dotted host case normalization 回归。

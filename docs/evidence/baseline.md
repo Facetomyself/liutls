@@ -692,3 +692,5 @@ E-TRANS-041 update: when a parsed URL supplies an explicit port, origin_key requ
 E-TRANS-041 update: origin_key requires bracketed IPv6 netloc text whenever parsed hostname contains `:`; unbracketed synthetic IPv6 authority is rejected before partitioning.
 
 E-TRANS-041 update: path changes do not alter origin key even when the host has a trailing dot; the trailing-dot host identity remains distinct from its non-dotted form.
+
+E-TRANS-041 update: trailing-dot host identity remains distinct from non-dotted names, while casing normalizes within the dotted identity (`EXAMPLE.TEST.` equals `example.test.`).
