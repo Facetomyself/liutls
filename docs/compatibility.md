@@ -212,3 +212,4 @@
 | HTTP/2 pool IPv6 zone | E-TRANS-041，origin key 夹具 | 已验证 IPv6 zone identifier 拒绝，未伪造 zone canonicalization |
 | HTTP/2 pool host key 形状 | E-TRANS-041，origin key 夹具 | 已验证 host lowercase、trailing dot 保留，DNS/IDNA canonicalization 未实现 |
 | HTTP/2 pool clean URL | E-TRANS-041，origin key 夹具 | 已验证 userinfo/fragment 拒绝、与 pseudo-header URL 边界一致 |
+| HTTP/2 pool query partition | E-TRANS-041，origin key 夹具 | 已验证 path/query 不影响 origin key，fragment 仍拒绝 |
