@@ -670,3 +670,5 @@ E-TRANS-041 update: pool_key returns an immutable tuple of immutable scalar part
 E-TRANS-041 update: nested origin key is an immutable `(scheme, host, port)` tuple with types `(str, str, int)`, preventing member mutation or type drift in future pool maps.
 
 E-TRANS-041 update: origin key port member is always a Python int for implicit default ports, explicit ports and bracketed IPv6 ports.
+
+E-TRANS-041 update: Profile string identities trim before validation; whitespace-only/empty string is rejected, while None remains the absence partition value.
