@@ -138,3 +138,5 @@ E-TRANS-005 回环验收已固化为 `tests/test_tls_loopback.py`。CPython 3.10
 ## E-TRANS-006 — configured HTTPS client identity
 
 The HTTP/1.1 adapter loads a combined PEM or a certificate/key pair before constructing the connection. A mocked redirect checks that an origin change drops the identity, including a host change; a load failure fixture checks that the HTTPS connection is not constructed. Real mutual TLS interoperability and original-wheel parity remain pending.
+
+E-TRANS-006 repeatable acceptance: `tests/test_tls_loopback.py` generates separate ephemeral server and client identities. On CPython 3.10.12 / OpenSSL 3.0.2 the loopback server required client authentication, received zero requests from the unauthenticated call, and observed the expected client certificate subject on the authenticated call. Cross-origin certificate isolation remains covered by mocked TLS connections.

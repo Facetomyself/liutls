@@ -25,6 +25,49 @@ class Handler(BaseHTTPRequestHandler):
 
 @unittest.skipUnless(os.environ.get('LIUTLS_LOOPBACK') == '1', 'set LIUTLS_LOOPBACK=1')
 class TlsLoopbackTests(unittest.TestCase):
+    def test_mutual_tls_requires_client_identity(self):
+        openssl = shutil.which('openssl')
+        self.assertIsNotNone(openssl)
+        with TemporaryDirectory(prefix='liutls-mtls-') as directory:
+            root = Path(directory)
+            server_cert, server_key = root / 'server.pem', root / 'server.key'
+            client_cert, client_key = root / 'client.pem', root / 'client.key'
+            for name, cert, key, extension in (
+                ('server', server_cert, server_key, 'subjectAltName=IP:127.0.0.1'),
+                ('client', client_cert, client_key, 'extendedKeyUsage=clientAuth'),
+            ):
+                subprocess.run([openssl, 'req', '-x509', '-newkey', 'rsa:2048', '-nodes',
+                                '-days', '1', '-subj', f'/CN=liutls-{name}', '-addext', extension,
+                                '-keyout', str(key), '-out', str(cert)],
+                               capture_output=True, check=True, timeout=15)
+
+            subjects = []
+
+            class MutualTlsHandler(Handler):
+                def do_GET(self):
+                    subjects.append(self.connection.getpeercert()['subject'])
+                    super().do_GET()
+
+            context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            context.load_cert_chain(server_cert, server_key)
+            context.load_verify_locations(cafile=client_cert)
+            context.verify_mode = ssl.CERT_REQUIRED
+            with HTTPServer(('127.0.0.1', 0), MutualTlsHandler) as server:
+                server.socket = context.wrap_socket(server.socket, server_side=True)
+                worker = Thread(target=server.serve_forever, daemon=True)
+                worker.start()
+                try:
+                    url = f'https://127.0.0.1:{server.server_port}/'
+                    with Session(trust_env=False, verify=server_cert) as client:
+                        with self.assertRaises(SSLError):
+                            client.get(url, timeout=2)
+                        self.assertEqual(subjects, [])
+                        self.assertEqual(client.get(url, cert=(client_cert, client_key), timeout=2).content, b'ok')
+                        self.assertEqual(subjects, [((('commonName', 'liutls-client'),),)])
+                finally:
+                    server.shutdown()
+                    worker.join(timeout=3)
+
     def test_trust_identity_and_negotiated_alpn(self):
         openssl = shutil.which('openssl')
         self.assertIsNotNone(openssl, 'OpenSSL CLI is required for the loopback suite')
