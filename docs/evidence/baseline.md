@@ -510,3 +510,5 @@ E-TRANS-037 update: HTTP/2 request `TE` is accepted only with the value `trailer
 E-TRANS-037 update: response-side TE is filtered as hop-by-hop even when its value is `trailers`; request-side TE remains separately constrained to the only permitted HTTP/2 value.
 
 E-TRANS-040 — HTTP/2 Content-Length consistency: after stream completion, a present Content-Length must be a valid nonnegative integer, repeated declarations must agree, and the declared length must equal aggregated DATA bytes. Missing Content-Length remains valid.
+
+E-TRANS-040 update: repeated identical Content-Length declarations are accepted as a consistent set; differing declarations are rejected.

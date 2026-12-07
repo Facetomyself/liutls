@@ -147,3 +147,4 @@
 | HTTP/2 TE 头 | E-TRANS-037，纯请求头夹具 | 已验证仅允许 `trailers`，其他 transfer coding 拒绝 |
 | HTTP/2 response TE | E-TRANS-037，响应头转换夹具 | 已验证响应侧 TE 剔除、请求侧仅允许 trailers |
 | HTTP/2 Content-Length consistency | E-TRANS-040，纯聚合长度夹具 | 已验证正确长度通过、错误/冲突/非法声明拒绝；wire truncation 独立覆盖 |
+| HTTP/2 重复 Content-Length | E-TRANS-040，纯聚合长度夹具 | 已验证同值重复通过、不同值拒绝 |
