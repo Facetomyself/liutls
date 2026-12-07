@@ -109,3 +109,4 @@
 | HTTP/2 scheme 规范化 | E-TRANS-038，伪头解析夹具 | 已验证 HTTPS 大小写归一化为 `https`，其他 scheme 拒绝 |
 | HTTP/2 method token | E-TRANS-035，伪头解析夹具 | 已验证大写、非空、可见 ASCII 约束和控制字符拒绝 |
 | HTTP/2 origin-form path | E-TRANS-038，URL 伪头夹具 | 已验证空路径、query、fragment 拒绝、绝对路径拒绝和控制字符边界 |
+| HTTP/2 空 authority | E-TRANS-035，synthetic URL 夹具 | 已验证空 host/netloc 在 pseudo-header 构造前拒绝 |

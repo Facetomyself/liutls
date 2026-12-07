@@ -426,3 +426,5 @@ Pseudo-header derivation uppercases methods and requires a non-empty visible ASC
 ## E-TRANS-038 update — HTTP/2 origin-form path
 
 The `:path` pseudo-header rejects fragments and non-origin-form paths, defaults an empty path to `/`, preserves query text, and rejects control characters.
+
+E-TRANS-035 update: pseudo-header authority derivation now explicitly rejects empty netloc/authority even when a synthetic parsed object supplies no hostname.

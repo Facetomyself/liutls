@@ -70,6 +70,7 @@ def _pseudo_headers(method, parsed):
         raise InvalidURL('HTTP/2 URL must contain a clean HTTPS authority')
     try:
         authority = parsed.netloc
+        if not authority: raise InvalidURL('HTTP/2 authority is required')
         if parsed.port is not None and not 1 <= parsed.port <= 65535: raise InvalidURL('Invalid HTTP/2 port')
         if ':' in parsed.hostname and not authority.startswith('['): raise InvalidURL('Invalid IPv6 authority')
     except (AttributeError, ValueError) as error: raise InvalidURL('Invalid HTTP/2 authority') from error

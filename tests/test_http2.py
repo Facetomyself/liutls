@@ -278,6 +278,12 @@ class Http2CapabilityTests(unittest.TestCase):
         parsed=SimpleNamespace(scheme='https',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/a\n',query='')
         with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
 
+    def test_pseudo_headers_reject_empty_authority(self):
+        from types import SimpleNamespace
+        from liutls._http2 import _pseudo_headers
+        parsed=SimpleNamespace(scheme='https',hostname='',username=None,password=None,netloc='',port=None,path='/',query='',fragment='')
+        with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
+
     def test_pseudo_headers_reject_invalid_ports_and_ipv6_authority(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers

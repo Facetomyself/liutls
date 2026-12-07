@@ -120,3 +120,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 规范化 HTTP/2 :scheme 输出并保持非 HTTPS 拒绝。
 - 强化 HTTP/2 :method token 校验，阻断空值和控制字符。
 - 强化 HTTP/2 :path origin-form 规则并补 fragment/绝对路径回归。
+- 增加 HTTP/2 空 authority 边界校验。
