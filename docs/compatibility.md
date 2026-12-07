@@ -141,3 +141,4 @@
 | HTTP/2 content metadata headers | E-TRANS-037，响应头转换夹具 | 已验证 Content-Type/Content-Encoding 保留和公共头校验 |
 | HTTP/2 cache metadata headers | E-TRANS-037，响应头转换夹具 | 已验证 ETag/Last-Modified 保留且值不重写 |
 | HTTP/2 Location | E-TRANS-037，响应头转换夹具 | 已验证相对 Location 和 percent-encoded query 原样保留 |
+| HTTP/2 Retry-After/Vary | E-TRANS-037，响应头转换夹具 | 已验证重试/缓存语义头保留、策略不在 transport 层执行 |

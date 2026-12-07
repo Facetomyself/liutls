@@ -414,6 +414,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('Connection','X-Private'),('x-private','hide'),('x-ok','keep')]), [('x-ok','keep')])
 
+    def test_public_header_filter_keeps_retry_and_vary(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([('retry-after','30'),('vary','accept-encoding')]), [('retry-after','30'),('vary','accept-encoding')])
+
     def test_public_header_filter_keeps_location_value(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('location','/next?q=%23')]), [('location','/next?q=%23')])

@@ -153,3 +153,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 Content-Type/Content-Encoding 头保留回归。
 - 增加 HTTP/2 ETag/Last-Modified 头保留回归。
 - 增加 HTTP/2 Location 响应头保留回归。
+- 增加 HTTP/2 Retry-After/Vary 响应头保留回归。
