@@ -118,3 +118,4 @@
 | HTTP/2 path/query shape | E-TRANS-038，synthetic parsed URL | 已验证 transport 保留输入形状、不隐式重编码；上游 URL preparation 差分另行验收 |
 | HTTP/2 空 scheme | E-TRANS-038，synthetic URL 夹具 | 已验证空/缺失 scheme 拒绝和 HTTPS 大小写归一化 |
 | HTTP/2 host 形状 | E-TRANS-035，URL 伪头夹具 | 已验证 host 大小写与尾点保持 parser 输入形状；IDNA/DNS canonicalization 待验 |
+| HTTP/2 非 ASCII authority | E-TRANS-035，synthetic URL 夹具 | 已验证非 ASCII host 拒绝；IDNA 与 IPv6 zone identifier 待验 |

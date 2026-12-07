@@ -257,6 +257,12 @@ class Http2CapabilityTests(unittest.TestCase):
         for method in ('', 'GET\n', 'GET\x7f'):
             with self.subTest(method=method), self.assertRaises(Exception): _pseudo_headers(method,parsed)
 
+    def test_pseudo_headers_reject_non_ascii_authority_shape(self):
+        from types import SimpleNamespace
+        from liutls._http2 import _pseudo_headers
+        parsed=SimpleNamespace(scheme='https',hostname='例.test',username=None,password=None,netloc='例.test',port=None,path='/',query='',fragment='')
+        with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
+
     def test_pseudo_headers_preserve_host_case_and_trailing_dot(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers

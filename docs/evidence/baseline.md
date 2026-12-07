@@ -444,3 +444,5 @@ E-TRANS-038 update: synthetic parsed path/query values containing spaces and non
 E-TRANS-038 update: empty or missing scheme in a synthetic parsed URL is rejected before pseudo-header construction; case-insensitive HTTPS normalization remains supported.
 
 E-TRANS-035 update: authority derivation preserves parser-provided host casing and a trailing dot (`EXAMPLE.test.`) while applying the existing ASCII, port and bracketed IPv6 checks. Canonical DNS casing/IDNA behavior remains a separate URL preparation concern.
+
+E-TRANS-035 update: non-ASCII authority input is rejected at the transport pseudo-header boundary. IDNA conversion and IPv6 zone identifier handling remain unimplemented and are not claimed by this reconstruction layer.
