@@ -310,3 +310,5 @@ A canonical direct-HTTPS origin key (scheme, hostname, effective port) is now re
 ## E-TRANS-021 — HTTP/2 close reason observability
 
 `Http2Transport.last_close_reason` records lifecycle causes such as `transport_close`, `peer_eof`, `read_timeout`, `read_error` and `alpn_mismatch`. It is diagnostic state for the reconstruction and does not change public Response semantics.
+
+E-TRANS-021 update: async cancellation now records `last_close_reason=cancelled` before closing the transport. The existing cancellation regression verifies both closed state and diagnostic reason.

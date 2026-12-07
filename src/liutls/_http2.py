@@ -130,5 +130,6 @@ class Http2Transport:
         try:
             return await asyncio.shield(task)
         except asyncio.CancelledError:
+            self.last_close_reason = 'cancelled'
             self.close()
             raise

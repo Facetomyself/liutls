@@ -119,7 +119,7 @@ class Http2CapabilityTests(unittest.TestCase):
                 task=asyncio.create_task(transport.request_async(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None))
                 await asyncio.sleep(0); task.cancel()
                 with self.assertRaises(asyncio.CancelledError): await task
-                self.assertTrue(transport._closed)
+                self.assertTrue(transport._closed); self.assertEqual(transport.last_close_reason,'cancelled')
         asyncio.run(run())
 
     def test_origin_key_normalizes_default_https_port(self):
