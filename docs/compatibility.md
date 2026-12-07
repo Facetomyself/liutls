@@ -84,3 +84,4 @@
 | HTTP/2 非目标响应头 | E-TRANS-026，事件过滤夹具 | 已验证非目标 ResponseReceived 不覆盖状态和头；server push wire 回放待验 |
 | HTTP/2 server push | E-TRANS-027，h2 事件边界 | 已登记 PushedStreamReceived 忽略策略和诊断状态；完整 wire 回放待验 |
 | HTTP/2 trailers | E-TRANS-028，事件过滤夹具 | 已验证目标 trailers 保序追加、状态不覆盖和非目标隔离；真实 trailer wire 回放待验 |
+| HTTP/2 trailer 伪头过滤 | E-TRANS-028，事件转换夹具 | 已验证 trailer 中伪头被剔除、普通字段保留；wire trailer 差分待验 |

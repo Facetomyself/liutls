@@ -125,7 +125,7 @@ class Http2Transport:
                         if event.stream_id == stream_id:
                             chunks.append(event.data)
                     elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
-                        response_headers.extend(event.headers)
+                        response_headers.extend((key, value) for key, value in event.headers if not key.startswith(':'))
                     elif isinstance(event, PushedStreamReceived):
                         self.last_close_reason = self.last_close_reason or 'server_push_ignored'
                     elif isinstance(event, ConnectionTerminated):

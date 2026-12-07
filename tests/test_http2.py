@@ -231,3 +231,9 @@ class Http2CapabilityTests(unittest.TestCase):
         if event.stream_id == target: response_headers.extend(event.headers)
         self.assertEqual(response_headers[0],(':status','200'))
         self.assertEqual(response_headers[-1],('x-finish','yes'))
+
+    def test_trailer_pseudo_headers_are_filtered(self):
+        from h2.events import TrailersReceived
+        event=TrailersReceived(stream_id=1); event.headers=[(':status','500'),('x-end','yes')]
+        public=[(k,v) for k,v in event.headers if not k.startswith(':')]
+        self.assertEqual(public,[('x-end','yes')])

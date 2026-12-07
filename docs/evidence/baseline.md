@@ -348,3 +348,5 @@ PushedStreamReceived events are explicitly ignored for the current request body 
 ## E-TRANS-028 — HTTP/2 trailers
 
 TrailersReceived for the request stream are appended to the ordered response header pairs after initial headers; pseudo status is parsed only from the initial ResponseReceived block. Non-target trailers are ignored.
+
+E-TRANS-028 update: trailer pairs are filtered for pseudo-header names before appending to the public response header list. A synthetic `:status` trailer is discarded while ordinary trailer fields remain.
