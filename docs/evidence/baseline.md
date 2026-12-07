@@ -714,3 +714,5 @@ E-TRANS-041 update: proxy partition matrix distinguishes None, explicit empty to
 E-TRANS-041 update: full 2x2x2x2 matrix over verify, CA path, proxy token and Profile identity produces 16 distinct immutable pool keys.
 
 E-TRANS-041 update: mixed None/string pool keys are not directly orderable; diagnostic comparisons must sort their stable `repr` strings. The key structure itself remains immutable and hashable.
+
+E-TRANS-041 update: repeated pool_key construction from identical normalized inputs yields equal immutable tuples, independent of call timing or object identity.

@@ -139,6 +139,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertIsInstance(key,tuple)
         with self.assertRaises(TypeError): key[0]=('https','other.test',443)
 
+    def test_pool_key_repeatable_for_same_normalized_inputs(self):
+        from liutls._http2 import Http2Transport
+        args=('HTTPS://EXAMPLE.test:443/a?q=1',True,' ca.pem ','HTTP://Proxy/',' profile ')
+        self.assertEqual(Http2Transport.pool_key(*args),Http2Transport.pool_key(*args))
+
     def test_pool_key_tuple_has_stable_repr_for_strings(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/',True,None,'http://proxy.test','profile')
