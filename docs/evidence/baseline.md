@@ -216,3 +216,5 @@ E-BUILD-002 readback for commit `06bc2eb`: Ubuntu x86_64/Python 3.12, Ubuntu ARM
 ## E-TRANS-010 — HTTP/2 transport baseline
 
 The reconstruction selects `Http2Transport` for canonical `h2`. It uses optional `h2` and ALPN `h2` for direct HTTPS request/response exchange, with buffered response support. Tests verify selection and explicit errors for absent dependency or proxy routing. Hosted environments without `h2` receive a clear import error; HTTP/2 streaming, proxies, custom fingerprint options and full wire parity remain pending.
+
+E-TRANS-010 loopback acceptance: `tests/test_http2_loopback.py` generates a temporary certificate, runs a local TLS server with ALPN `h2` and the hyper-h2 state machine, and completes a buffered GET. The client negotiated HTTP/2 and received status 200/body `h2 fixture`; the server observed `/h2?q=1`. This verifies local interoperability, not Safari fingerprint parity or proxy behavior.

@@ -36,3 +36,5 @@ HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unitt
 公开签名审计命令：`python3 tools/check_signatures.py`；CI 在单元回归前执行导出和签名审计。
 
 最新本地门禁顺序：`python3 tools/check_transport_contract.py`、`python3 tools/check_public_api.py`、`python3 tools/check_signatures.py`、`python3 tools/check_wheel.py`、`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -q`、`python3 tools/verify_baseline.py`。
+
+HTTP/2 回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_http2_loopback.py -v`，需要本机 `h2` 和 OpenSSL CLI。
