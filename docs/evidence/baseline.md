@@ -404,3 +404,5 @@ The request header boundary rejects Connection, Keep-Alive, Proxy-Connection, Tr
 ## E-TRANS-037 update — HTTP/2 response hop-by-hop fields
 
 The public response converter drops Connection, Keep-Alive, Proxy-Connection, Transfer-Encoding, Upgrade and Trailer fields after pseudo-header filtering. Ordinary end-to-end fields remain ordered and bounded.
+
+E-TRANS-037 update: Connection header values are parsed as comma-separated nominated hop-by-hop field names. Nominated fields are removed from public HTTP/2 response headers in addition to the fixed hop-by-hop set.

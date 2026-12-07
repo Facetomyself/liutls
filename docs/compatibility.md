@@ -102,3 +102,4 @@
 | HTTP/2 请求伪头归属 | E-TRANS-035，纯请求头夹具 | 已验证用户 `:method` 等伪头拒绝、transport 伪头独立构造 |
 | HTTP/2 hop-by-hop 请求头 | E-TRANS-037，纯请求头夹具 | 已验证五类 HTTP/1.1 hop-by-hop 字段拒绝 |
 | HTTP/2 响应 hop-by-hop 头 | E-TRANS-037，纯响应头夹具 | 已验证六类 hop-by-hop 字段剔除、普通头保留和顺序稳定 |
+| HTTP/2 Connection nominated fields | E-TRANS-037，响应头转换夹具 | 已验证 Connection token 解析及自定义逐跳字段剔除 |
