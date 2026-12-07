@@ -165,6 +165,7 @@ class Http2Transport:
             raise ConnectionError('HTTP/2 origin key requires clean HTTPS URL')
         if any(ord(c)<33 or ord(c)>126 for c in host): raise ConnectionError('Invalid HTTP/2 origin host')
         if not parsed.netloc or '@' in parsed.netloc or host.lower() not in parsed.netloc.lower(): raise ConnectionError('Invalid HTTP/2 origin netloc')
+        if ':' in host and not parsed.netloc.startswith('['): raise ConnectionError('HTTP/2 IPv6 origin netloc must be bracketed')
         if parsed.port is not None and not parsed.netloc.endswith(f':{parsed.port}'): raise ConnectionError('HTTP/2 origin port does not match netloc')
         if port is not None and not 1 <= port <= 65535: raise ConnectionError('Invalid HTTP/2 origin key port')
         if '%' in host: raise ConnectionError('HTTP/2 origin key does not support IPv6 zone identifiers')

@@ -233,3 +233,4 @@
 | HTTP/2 pool origin text | E-TRANS-041，origin key 夹具 | 已验证非 ASCII/控制字符 scheme-host 拒绝及 urlsplit 预处理限制 |
 | HTTP/2 pool netloc consistency | E-TRANS-041，synthetic parser 夹具 | 已验证 parsed hostname 与 netloc 不一致时拒绝 |
 | HTTP/2 pool port/netloc 一致性 | E-TRANS-041，synthetic parser 夹具 | 已验证 parsed.port 与 netloc 端口不一致时拒绝 |
+| HTTP/2 pool IPv6 netloc bracket | E-TRANS-041，synthetic parser 夹具 | 已验证 IPv6 authority 必须 bracketed、非 bracketed 拒绝 |

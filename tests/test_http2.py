@@ -279,6 +279,14 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('HTTPS://EXAMPLE.TEST./'),('https','example.test.',443))
 
+    def test_origin_key_rejects_unbracketed_synthetic_ipv6_netloc(self):
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        parsed=SimpleNamespace(scheme='https',hostname='::1',port=8443,username=None,password=None,fragment='',netloc='::1:8443')
+        with patch('liutls._http2.urlsplit',return_value=parsed), self.assertRaises(ConnectionError): Http2Transport.origin_key('fixture')
+
     def test_origin_key_rejects_inconsistent_synthetic_port(self):
         from types import SimpleNamespace
         from unittest.mock import patch
