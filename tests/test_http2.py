@@ -359,6 +359,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1')),
                          [(':method','POST'),(':authority','example.test:8443'),(':scheme','https'),(':path','/a?q=1')])
 
+    def test_request_header_filter_rejects_invalid_name_tokens(self):
+        from liutls._http2 import _request_headers
+        for name in ('bad name','bad:name','éname',''):
+            with self.subTest(name=name), self.assertRaises(ConnectionError): _request_headers([(name,'value')])
+
     def test_request_header_filter_rejects_hop_by_hop_headers(self):
         from liutls._http2 import _request_headers
         with self.assertRaises(ConnectionError): _request_headers([('connection','keep-alive')])

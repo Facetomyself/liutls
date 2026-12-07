@@ -466,3 +466,5 @@ cat >> docs/compatibility.md <<'EOF'
 ## E-TRANS-039 — HTTP/2 response header-name token
 
 Public response field names now require the ASCII HTTP token character set after decoding and lowercasing. Empty names, spaces, colon and non-ASCII names are rejected; pseudo-fields are filtered before this check.
+
+E-TRANS-034 update: outgoing HTTP/2 field names use the same ASCII token set as response field names; empty, whitespace, colon and non-ASCII field names are rejected.

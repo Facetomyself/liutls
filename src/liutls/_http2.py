@@ -98,7 +98,7 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
             raise ConnectionError('HTTP/2 request pseudo-headers are transport-owned')
         if key in _HOP_BY_HOP:
             raise ConnectionError(f'HTTP/2 forbids hop-by-hop header: {key}')
-        if any(ord(c)<32 and c not in '\\t' for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
+        if not key or any(not (c.isascii() and (c.isalnum() or c in "!#$%&'*+-.^_`|~")) for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
         if any(ord(c) in (0,10,13) for c in value): raise ConnectionError('Invalid HTTP/2 request header value')
         field_bytes=len(key.encode('latin-1'))+len(value.encode('latin-1'))
         if field_bytes>max_field_bytes or total+field_bytes>max_bytes: raise ConnectionError('HTTP/2 request headers exceed size limit')
