@@ -246,3 +246,5 @@ E-TRANS-010 read timeout: socket timeout while waiting for HTTP/2 frames maps to
 E-TRANS-010 multi-frame DATA acceptance: the HTTP/2 loopback sends a 60,000-byte response in 16,384-byte DATA frames, requiring client frame aggregation and acknowledgements. `stream=True` returns the complete body through the public stream interface.
 
 E-TRANS-010 multi-frame DATA acceptance: loopback sends 60,000 bytes in 16,384-byte DATA frames. The client aggregates all frames into the buffered/stream response. This vector stays below the initial flow-control window; explicit WINDOW_UPDATE/backpressure scheduling remains pending.
+
+E-BUILD-004 latest readback: workflow run `47840774079` for commit `3d846ca` was queued at this check. Local gates passed after the multi-frame HTTP/2 update; hosted platform conclusions are pending.
