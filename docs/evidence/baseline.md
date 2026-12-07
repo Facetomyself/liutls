@@ -204,3 +204,7 @@ With the default `SOURCE_DATE_EPOCH=315532800`, two isolated builds on the same 
 `python3 tools/check_signatures.py` compares public function parameter shapes in all four pinned wheels. It accounts for reconstruction helper modules and inherited shared methods. The current audit passes with no missing, additional or changed signatures.
 
 E-BUILD-002 latest readback: workflow run `47830300308` for commit `0d52c18` completed successfully on Ubuntu x86_64/Python 3.12, Ubuntu ARM64/Python 3.12, Ubuntu 22.04/Python 3.9 and Windows/Python 3.12. macOS-15/Python 3.12 remained queued at readback. The successful jobs ran the export and signature audits added in this commit.
+
+## E-API-016 — native transport boundary
+
+`python3 tools/check_transport_contract.py` compares the four pinned `_core.pyi` ASTs and verifies the reconstruction protocol covers CoreCookie, CoreTlsInfo, CoreBodyStream, CoreResponse and CoreSession. All platform stubs match and all five classes are covered. The reconstructed default adapter remains independent from the vendor native extension.
