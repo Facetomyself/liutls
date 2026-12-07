@@ -184,3 +184,4 @@
 | HTTP/2 max frame size 边界 | E-TRANS-036，body framing 夹具 | 已验证 zero max frame size fail-closed、无 DATA 发送 |
 | HTTP/2 小窗口分帧 | E-TRANS-036，body framing 夹具 | 已验证 stream window 优先于 max frame size、多帧切分和最后帧 END_STREAM |
 | HTTP/2 动态窗口关闭 | E-TRANS-036，body framing 夹具 | 已验证帧间 window 归零后 fail-closed、无额外 DATA |
+| HTTP/2 flow config 类型/范围 | E-TRANS-036，body framing 夹具 | 已验证 window/frame size 非法配置拒绝，避免裸 TypeError |

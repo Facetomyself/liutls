@@ -196,3 +196,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 zero max frame size 请求体 fail-closed 回归。
 - 增加 HTTP/2 小 stream window 请求体分帧回归。
 - 增加 HTTP/2 帧间 stream window 归零 fail-closed 回归。
+- 增加 HTTP/2 body framing flow window/max frame 配置校验。

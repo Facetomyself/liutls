@@ -584,3 +584,5 @@ E-TRANS-036 update: a nonempty body fails closed when h2 reports zero outbound m
 E-TRANS-036 update: when stream flow window is smaller than max frame size, body framing uses the window as the DATA chunk bound and marks END_STREAM only on the final chunk.
 
 E-TRANS-036 update: if the stream window becomes zero between request-body DATA frames, framing stops with ConnectionError after already-sent frames; no extra DATA or END_STREAM is emitted.
+
+E-TRANS-036 update: body framing validates h2 flow-window and max-frame-size configuration types and ranges before `min()`; None, strings, negative windows and nonpositive frame sizes map to ConnectionError.

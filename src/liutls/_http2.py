@@ -61,7 +61,10 @@ def _body_frames(connection, stream_id, body):
     offset = 0
     while offset < len(data):
         window = connection.local_flow_control_window(stream_id)
-        frame = min(window, connection.max_outbound_frame_size, len(data) - offset)
+        frame_size = connection.max_outbound_frame_size
+        if not isinstance(window,int) or not isinstance(frame_size,int) or window < 0 or frame_size <= 0:
+            raise ConnectionError('HTTP/2 flow-control configuration is invalid')
+        frame = min(window, frame_size, len(data) - offset)
         if frame <= 0:
             raise ConnectionError('HTTP/2 request body is blocked by flow control')
         offset += frame
