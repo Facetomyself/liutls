@@ -273,3 +273,5 @@ with liutls.Session(timeout=(5.0, 30.0)) as s:
 <img src="./assets/feedback_group_qr.png" alt="liutls 问题反馈群二维码" width="260" />
 
 重建版 wheel 的离线构建与隔离安装验收入口：`python3 tools/check_wheel.py`。
+
+重建分支的 CI 平台矩阵与验收命令见[仓库维护文档](docs/maintenance.md)。

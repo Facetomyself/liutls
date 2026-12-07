@@ -174,3 +174,7 @@ Pinned `liutls/sessions.py:29–48,62–68` defines canonical protocol modes. Te
 ## E-BUILD-001 — isolated wheel smoke check
 
 `python3 tools/check_wheel.py` builds from an explicit set of packaging inputs, verifies the ZIP and package inventory, installs into a separate directory, and checks import origin, version metadata and offline request preparation. Local run: CPython 3.10.12, setuptools 59.6.0, wheel 0.37.1. This measures installability, not byte-for-byte reproducibility or cross-platform conformance.
+
+## E-BUILD-002 — CI acceptance matrix
+
+The workflow defines five OS/Python jobs and an opt-in loopback step for Linux x86_64/Python 3.12. YAML and matrix shape were parsed locally; this observation does not establish hosted runner success. The local CPython 3.10.12 run passed 68 default tests, five loopback tests and isolated build/install checks.

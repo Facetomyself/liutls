@@ -24,3 +24,7 @@ HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unitt
 ### Wheel 构建验收
 
 执行 `python3 tools/check_wheel.py`。工具复制源码和构建配置到临时目录，使用本机已安装的 pip、setuptools 和 wheel 离线构建，检查归档成员、隔离安装和导入路径，并打印产物 SHA-256。增加构建输入时同步更新工具的输入列表。
+
+### 跨平台 CI
+
+重建分支的 push 和面向该分支的 PR 触发 `.github/workflows/reconstruction.yml`。矩阵包含 Linux x86_64（Python 3.9/3.12）、Linux ARM64、macOS ARM64 和 Windows x64（Python 3.12）。每项运行样本校验、单元回归及隔离 wheel 验收；Linux x86_64/Python 3.12 额外运行回环用例。构建依赖版本在工作流中固定，矩阵结果以对应提交的 Actions 回执为准。
