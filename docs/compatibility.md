@@ -75,3 +75,4 @@
 | HTTP/2 异步取消诊断 | E-TRANS-021，异步状态夹具 | 已验证取消原因记录为 `cancelled` 并关闭传输 |
 | HTTP/2 响应头状态 | E-TRANS-022，合成 h2 frame | 已验证无 response headers 时记录诊断并抛出连接级错误；原包异常分类待验 |
 | HTTP/2 :status 解析 | E-TRANS-023，客户端解析代码与 h2 编码器边界 | 非数字状态已定义拒绝路径；h2 无法生成 malformed wire fixture，动态回放待验 |
+| HTTP/2 :status parser | E-TRANS-023，纯解析夹具 | 已验证 malformed 与合法数值状态；动态 malformed wire 回放仍受 h2 编码器限制 |

@@ -171,29 +171,9 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ProtocolError):
             transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
 
-    @patch('liutls._http2.ssl.create_default_context')
-    @patch('liutls._http2.socket.create_connection')
-    def test_invalid_response_status_is_rejected(self, create, context_factory):
-        from liutls import ConnectionError
-        from h2.config import H2Configuration
-        from h2.connection import H2Connection
-        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
-        wrapped.selected_alpn_protocol.return_value='h2'
-        client=H2Connection(config=H2Configuration(client_side=True)); client.initiate_connection(); client.get_next_available_stream_id()
-        peer=H2Connection(config=H2Configuration(client_side=False)); peer.initiate_connection(); peer.receive_data(client.data_to_send()); sid=peer.get_next_available_stream_id()
-        # h2 rejects an invalid pseudo-header before serialization; exercise client parser with a synthetic event.
-        from unittest.mock import Mock
-        import liutls._http2 as module
-        module.ResponseReceived = type('ResponseReceived', (), {})
-        event=Mock(); event.headers=[(':status','not-a-number')]
-        original=module.H2Connection; module.H2Connection=Mock()
-        try:
-            pass
-        finally:
-            module.H2Connection=original
-        self.skipTest('h2 encoder rejects malformed pseudo-header before wire serialization')
-        frames=peer.data_to_send(); wrapped.recv.side_effect=[frames,b'']
-        from liutls._http2 import Http2Transport
-        transport=Http2Transport()
-        with self.assertRaises(ConnectionError): transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
-        self.assertEqual(transport.last_close_reason,'invalid_status')
+    def test_invalid_response_status_parser_is_rejected(self):
+        from liutls._http2 import _parse_status
+        with self.assertRaises(ConnectionError) as error:
+            _parse_status([(':status','not-a-number')])
+        self.assertIsInstance(error.exception.__cause__, ValueError)
+        self.assertEqual(_parse_status([(':status','204')]), 204)

@@ -24,6 +24,14 @@ class _BufferedBody:
     def close(self): self._closed = True; self._chunks.clear()
 
 
+def _parse_status(headers):
+    raw_status = dict(headers).get(':status')
+    try:
+        return int(raw_status)
+    except (TypeError, ValueError) as error:
+        raise ConnectionError('Invalid HTTP/2 response status') from error
+
+
 class Http2Transport:
     """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
     def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock(); self._origins = set(); self.last_close_reason = None
@@ -105,10 +113,9 @@ class Http2Transport:
                 for event in connection.receive_data(data):
                     if isinstance(event, ResponseReceived):
                         response_headers=list(event.headers)
-                        raw_status=dict(event.headers).get(':status')
-                        try: status=int(raw_status)
-                        except (TypeError, ValueError) as error:
-                            self.last_close_reason='invalid_status'; raise ConnectionError('Invalid HTTP/2 response status') from error
+                        try: status=_parse_status(response_headers)
+                        except ConnectionError:
+                            self.last_close_reason='invalid_status'; raise
                     elif isinstance(event, DataReceived):
                         chunks.append(event.data)
                         connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)

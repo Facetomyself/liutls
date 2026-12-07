@@ -320,3 +320,5 @@ A stream that reaches EOF without a response header block now records `missing_r
 ## E-TRANS-023 — HTTP/2 status parsing boundary
 
 The client rejects non-numeric `:status` values and records `invalid_status`. The h2 encoder itself refuses to serialize malformed pseudo-headers, so the regression records that limitation with an explicit skip rather than fabricating a wire frame. Valid response header paths remain covered by loopback.
+
+E-TRANS-023 update: malformed `:status` validation is now tested directly through the extracted `_parse_status` helper, while valid numeric status 204 is preserved. This removes the prior malformed-wire skip; h2 encoder limitations remain documented separately for dynamic replay.
