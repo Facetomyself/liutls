@@ -410,3 +410,5 @@ E-TRANS-037 update: Connection header values are parsed as comma-separated nomin
 ## E-TRANS-035 update — HTTP/2 authority validation
 
 Pseudo-header derivation now rejects non-HTTPS URLs and URLs containing userinfo before h2 encoding. Authority remains derived from the clean parsed URL and cannot be supplied as a user header.
+
+E-TRANS-035 update: pseudo-header authority validation now rejects invalid ports, accepts bracketed IPv6 authorities, and rejects malformed unbracketed IPv6 authority forms before h2 encoding.

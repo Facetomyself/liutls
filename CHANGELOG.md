@@ -115,3 +115,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 对 HTTP/2 响应侧同步过滤 hop-by-hop 字段。
 - 解析 HTTP/2 响应 Connection token 并剔除其声明的逐跳字段。
 - 强化 HTTP/2 authority 派生，拒绝非 HTTPS 和 URL userinfo。
+- 强化 HTTP/2 authority 端口范围与 IPv6 格式校验。

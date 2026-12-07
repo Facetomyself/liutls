@@ -65,8 +65,11 @@ def _body_frames(connection, stream_id, body):
 def _pseudo_headers(method, parsed):
     if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or parsed.password is not None:
         raise InvalidURL('HTTP/2 URL must contain a clean HTTPS authority')
-    try: authority = parsed.netloc
-    except AttributeError as error: raise InvalidURL('Invalid HTTP/2 authority') from error
+    try:
+        authority = parsed.netloc
+        if parsed.port is not None and not 1 <= parsed.port <= 65535: raise InvalidURL('Invalid HTTP/2 port')
+        if ':' in parsed.hostname and not authority.startswith('['): raise InvalidURL('Invalid IPv6 authority')
+    except (AttributeError, ValueError) as error: raise InvalidURL('Invalid HTTP/2 authority') from error
     return [(':method', str(method).upper()), (':authority', authority), (':scheme', parsed.scheme),
             (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
 
