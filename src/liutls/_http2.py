@@ -1,0 +1,60 @@
+"""Minimal HTTP/2 transport seam using the optional hyper-h2 package."""
+import socket
+import ssl
+from types import SimpleNamespace
+from time import monotonic
+from urllib.parse import urlsplit
+
+from .exceptions import ConnectionError
+
+try:
+    from h2.connection import H2Connection
+    from h2.config import H2Configuration
+    from h2.events import DataReceived, ResponseReceived, StreamEnded
+except ImportError:  # pragma: no cover
+    H2Connection = H2Configuration = None
+
+
+class Http2Transport:
+    """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
+    def __init__(self): self._closed = False; self._sockets = set()
+    def close(self):
+        self._closed = True
+        for sock in list(self._sockets): sock.close()
+        self._sockets.clear()
+    def request_sync(self, *, method, url, headers, body, proxies, verify, ca_bundle_path,
+                     connect_timeout_ms, read_timeout_ms, stream=False, **kwargs):
+        if H2Connection is None: raise ImportError('HTTP/2 support requires the h2 package')
+        parsed = urlsplit(url)
+        if parsed.scheme != 'https' or not parsed.hostname: raise ConnectionError('HTTP/2 requires an HTTPS origin')
+        if proxies: raise ConnectionError('HTTP/2 proxy routing is pending')
+        if stream: raise NotImplementedError('HTTP/2 streaming adapter is pending')
+        context = ssl.create_default_context(cafile=ca_bundle_path) if verify else ssl._create_unverified_context()
+        context.set_alpn_protocols(['h2'])
+        sock = socket.create_connection((parsed.hostname, parsed.port or 443), None if connect_timeout_ms is None else connect_timeout_ms / 1000)
+        self._sockets.add(sock)
+        try:
+            sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
+            configuration = H2Configuration(client_side=True, header_encoding='utf-8')
+            connection = H2Connection(config=configuration); connection.initiate_connection(); sock.sendall(connection.data_to_send())
+            stream_id = connection.get_next_available_stream_id()
+            pseudo = [(':method', method), (':authority', parsed.netloc), (':scheme', 'https'),
+                      (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
+            connection.send_headers(stream_id, pseudo + [(k.lower(), v) for k, v in (headers or ()) if v is not None], end_stream=body is None)
+            if body is not None: connection.send_data(stream_id, body, end_stream=True)
+            sock.sendall(connection.data_to_send()); status=0; response_headers=[]; chunks=[]; started=monotonic(); ended=False
+            while not ended:
+                data=sock.recv(65536)
+                if not data: raise ConnectionError('HTTP/2 peer closed before stream end')
+                for event in connection.receive_data(data):
+                    if isinstance(event, ResponseReceived): response_headers=list(event.headers); status=int(dict(event.headers).get(':status','0'))
+                    elif isinstance(event, DataReceived): chunks.append(event.data); connection.acknowledge_received_data(event.flow_controlled_length,event.stream_id)
+                    elif isinstance(event, StreamEnded): ended=True
+                sock.sendall(connection.data_to_send())
+            return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=b''.join(chunks), elapsed_ms=(monotonic()-started)*1000, cookies=[])
+        finally:
+            try: sock.close()
+            finally: self._sockets.discard(sock)
+    async def request_async(self, **kwargs):
+        import asyncio
+        return await asyncio.to_thread(self.request_sync, **kwargs)

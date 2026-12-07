@@ -212,3 +212,7 @@ E-BUILD-002 latest readback: workflow run `47830300308` for commit `0d52c18` com
 E-BUILD-002 latest local readback: commit `b3b5853` passed transport-contract audit, export audit (61/61), signature audit (no differences), isolated wheel build/install, baseline hashes and 78-test suite with five loopback tests skipped by default. The macOS-15 hosted job for run `47830300308` remained queued at this check.
 
 E-BUILD-002 readback for commit `06bc2eb`: Ubuntu x86_64/Python 3.12, Ubuntu ARM64/Python 3.12, Ubuntu 22.04/Python 3.9 and Windows/Python 3.12 completed successfully in run `47831917781`; macOS-15/Python 3.12 was still queued.
+
+## E-TRANS-010 — HTTP/2 transport baseline
+
+The reconstruction selects `Http2Transport` for canonical `h2`. It uses optional `h2` and ALPN `h2` for direct HTTPS request/response exchange, with buffered response support. Tests verify selection and explicit errors for absent dependency or proxy routing. Hosted environments without `h2` receive a clear import error; HTTP/2 streaming, proxies, custom fingerprint options and full wire parity remain pending.

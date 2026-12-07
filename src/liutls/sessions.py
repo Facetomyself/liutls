@@ -3,6 +3,7 @@ from collections.abc import Mapping
 from threading import RLock
 
 from ._http1 import Http1Transport
+from ._http2 import Http2Transport
 from ._session_policy import (
     CookieSync, _proxy_layer, merge_proxy_settings, normalize_http_version,
     normalize_timeout, normalize_verify,
@@ -31,7 +32,8 @@ class _BaseSession:
         self.hooks = _hooks(hooks)
         self._cookies = CookieSync()
         merge_cookies(self.cookies, cookies)
-        self._core = Http1Transport() if _core_session is None else _core_session
+        self._core = ((Http2Transport() if self.http_version == 'h2' else Http1Transport())
+                      if _core_session is None else _core_session)
         self._lock = RLock()
         self._closed = False
 
