@@ -12,3 +12,5 @@ local-evidence/
 *.keylog
 *.flow
 .env
+
+*.egg-info/

@@ -5,9 +5,13 @@
 | `wheels/`, `demo/`, `assets/` | 上游分发参考与样例 | 保留，样本固定 |
 | `docs/evidence/` | 输入清单、主张、索引 | 初始基线 |
 | `tools/`, `tests/` | 样本校验、离线回归 | 已建立 |
-| `src/liutls/` | Python 公共 API、请求和响应、异常、会话配置 | 计划 |
+| `src/liutls/` | Python 公共 API、请求和响应、异常、会话配置 | 映射已实现 |
 | `crates/` | 网络传输适配与 Python 绑定 | 计划 |
 
 ## 计划模块边界
 
 公共 API → 请求规范化、Cookie、重定向、代理策略 → 传输接口 → DNS / 连接 / TLS / HTTP。协议协商与连接池通过显式状态和配置传递。传输可注入，以便独立验证封装层。交互时序与线协议验收独立于 API 类型验收。
+
+### 首个实现切片
+
+`src/liutls/structures.py` 独立实现映射契约。`pyproject.toml` 和 `setup.cfg` 将新实现打包为 `liutls-reconstruction`，导入名为 `liutls`；构建范围仅含 `src/`，参考 wheel 留在仓库，安装验证使用独立目标目录。

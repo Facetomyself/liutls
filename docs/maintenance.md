@@ -4,5 +4,7 @@
 - 开工前检查 `git status -sb`、远端分支和上游基线。提交前检查 `git diff --check`、暂存范围与凭据扫描；本地素材和测试输出落在受忽略的独立目录。
 - 每次变更同时维护：行为或契约 → 证据和矩阵；结构或依赖 → 架构；工具或发布门禁 → README 与本维护文档；里程碑 → `CHANGELOG.md`。
 - 文档更新与代码放在同一提交；回归记录包含实际命令、退出状态、平台与未验证项。
-- 基础门禁：`python3 -m unittest discover -s tests -v`、`python3 tools/verify_baseline.py`。实现新增后增加分层回归、离线构建与平台矩阵。证据校验的通过只说明归档身份。
+- 基础门禁：`PYTHONPATH=src python3 -m unittest discover -s tests -v`、`python3 tools/verify_baseline.py`。实现新增后增加分层回归、离线构建与平台矩阵。证据校验的通过只说明归档身份。
 - 发布用独立版本名；记录构建输入、依赖锁、兼容矩阵、产物 SHA-256 和回滚提交。完成远端读回后再宣布发布。
+
+构建和验证 Python 重建包：`PYTHONPATH=src python3 -m unittest discover -s tests -v`；离线打包：`python3 -m pip wheel --no-deps --no-build-isolation --no-index . -w dist`。在独立目标目录安装新轮包后验证导出。

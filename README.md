@@ -1,10 +1,10 @@
 # `liutls`
 
-> **源码语义重建分支 `source-reconstruction`**：当前是工程基线，尚无替代客户端。以下上游 README 和 `wheels/` 保留用于行为对照。
+> **源码语义重建分支 `source-reconstruction`**：当前发布了首批 Python 映射类型，网络客户端仍在重建。以下上游 README 和 `wheels/` 保留用于行为对照。
 >
 > [逆向约束](docs/reverse-engineering.md) · [仓库维护](docs/maintenance.md) · [架构](docs/architecture.md) · [兼容矩阵](docs/compatibility.md) · [样本清单](docs/evidence/baseline.json) · [变更记录](CHANGELOG.md)
 >
-> 离线核验：`python3 tools/verify_baseline.py` 和 `python3 -m unittest discover -s tests -v`。
+> 离线核验：`python3 tools/verify_baseline.py` 和 `PYTHONPATH=src python3 -m unittest discover -s tests -v`。
 
 高性能 **Safari 全栈指纹模拟 HTTP 客户端**（支持 TLS 1.2/1.3 + HTTP/2 + HTTP/3），在 Python 侧提供 **100% `requests` 风格 API**（支持一行 `import liutls as requests` 无缝替换）以及对等的异步高并发接口 `AsyncSession`。
 
