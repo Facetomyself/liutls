@@ -228,3 +228,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool IPv6 默认端口归一化回归。
 - 增加 HTTP/2 pool IPv6 非默认端口归一化回归。
 - 增加 HTTP/2 pool trailing-dot host 分区差异回归。
+- 增加 HTTP/2 pool query 忽略与 fragment 拒绝组合回归。
