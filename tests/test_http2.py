@@ -383,6 +383,11 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('connection','close'),('x-ok','yes'),('trailer','x-end')]), [('x-ok','yes')])
 
+    def test_public_header_filter_rejects_invalid_name_tokens(self):
+        from liutls._http2 import _public_headers
+        for name in ('bad name','bad:name','éname',''):
+            with self.subTest(name=name), self.assertRaises(ConnectionError): _public_headers([(name,'value')])
+
     def test_public_header_filter_rejects_oversized_single_field(self):
         from liutls._http2 import _public_headers
         with self.assertRaises(ConnectionError): _public_headers([('x-big','a'*8192)])

@@ -136,3 +136,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 informational 头集合替换回归。
 - 增加 HTTP/2 trailers 时序校验，禁止在最终状态前追加 trailers。
 - 增加 HTTP/2 重复 trailer 字段保序回归。
+- 强化 HTTP/2 响应头名 ASCII token 校验。

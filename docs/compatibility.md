@@ -124,3 +124,4 @@
 | HTTP/2 informational 状态机 | E-TRANS-031，状态转换夹具 | 已定义 1xx 非最终、>=200 最终块规则；多块 wire 回放待验 |
 | HTTP/2 informational 头替换 | E-TRANS-031，状态转换夹具 | 已验证 1xx 头不污染最终头集合、最终块替换；wire 多块回放待验 |
 | HTTP/2 trailers 时序 | E-TRANS-028，状态时序夹具 | 已验证 1xx 阶段 trailers 拒绝、最终响应后 trailers 追加 |
+| HTTP/2 响应头名 token | E-TRANS-039，纯转换夹具 | 已验证空名、空格、冒号、非 ASCII 字段名拒绝 |

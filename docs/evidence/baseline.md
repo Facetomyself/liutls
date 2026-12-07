@@ -462,3 +462,7 @@ E-TRANS-028 update: target trailers arriving while the current status is still i
 E-TRANS-028 update: repeated ordinary trailer fields preserve order through the public header converter; pseudo-fields remain filtered.\nEOF
 cat >> docs/compatibility.md <<'EOF'
 | HTTP/2 trailer 重复字段 | E-TRANS-028，头转换夹具 | 已验证普通重复 trailers 保序、伪头过滤 |
+
+## E-TRANS-039 — HTTP/2 response header-name token
+
+Public response field names now require the ASCII HTTP token character set after decoding and lowercasing. Empty names, spaces, colon and non-ASCII names are rejected; pseudo-fields are filtered before this check.
