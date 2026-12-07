@@ -130,3 +130,4 @@
 | HTTP/2 请求头 value 控制字符 | E-TRANS-034，纯请求头夹具 | 已验证 NUL/CR/LF 拒绝和 Unicode 可编码值保留 |
 | HTTP/2 请求头 byte pair | E-TRANS-034，纯请求头夹具 | 已验证 byte 头名和值 Latin-1 无损解码后再规范化 |
 | HTTP/2 UTF-8 请求头大小 | E-TRANS-034，纯请求头夹具 | 已验证 Unicode value 按 UTF-8 字节计入 8,192/65,536 上限 |
+| HTTP/2 UTF-8 响应头大小 | E-TRANS-032，纯响应头夹具 | 已验证 Unicode value 按 UTF-8 计数及超限拒绝 |

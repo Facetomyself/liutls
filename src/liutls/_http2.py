@@ -40,7 +40,8 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
         if not key or any(not (char.isascii() and (char.isalnum() or char in "!#$%&'*+-.^_`|~")) for char in key): raise ConnectionError('Invalid HTTP/2 response header name')
         if isinstance(value, bytes): value=value.decode('latin-1')
         if any(ord(char) in (0,10,13) for char in value): raise ConnectionError('Invalid HTTP/2 response header value')
-        field_bytes = len(key.encode('latin-1')) + len(value.encode('latin-1'))
+        try: field_bytes = len(key.encode('ascii')) + len(value.encode('utf-8'))
+        except UnicodeEncodeError as error: raise ConnectionError('Invalid HTTP/2 response header encoding') from error
         if field_bytes > max_field_bytes: raise ConnectionError('HTTP/2 response header field exceeds size limit')
         total += field_bytes
         if total > max_bytes: raise ConnectionError('HTTP/2 response headers exceed size limit')

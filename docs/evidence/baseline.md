@@ -476,3 +476,5 @@ E-TRANS-034 update: request header values reject NUL, CR and LF after UTF-8 enco
 E-TRANS-034 update: byte request header names and values decode with Latin-1 before lowercasing, validation and h2 encoding, avoiding Python `b'...'` repr leakage.
 
 E-TRANS-034 update: request header size accounting now uses ASCII bytes for field names and UTF-8 bytes for values, matching the outgoing h2 encoding representation. Unicode values therefore cannot bypass the per-field or aggregate byte budgets.
+
+E-TRANS-032 update: response header size accounting now uses ASCII bytes for names and UTF-8 bytes for decoded values; unencodable values become ConnectionError. Unicode values therefore obey the same per-field and aggregate limits as request values.
