@@ -162,6 +162,13 @@ class Http2CapabilityTests(unittest.TestCase):
         for profile in ('', 'bad\nprofile', 'x'*256):
             with self.subTest(profile=profile), self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=profile)
 
+    def test_pool_key_rejects_nonstring_enum_profile_value(self):
+        from enum import Enum
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        class Profile(Enum): VALUE=123
+        with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=Profile.VALUE)
+
     def test_pool_key_normalizes_enum_profile_identity(self):
         from enum import Enum
         from liutls._http2 import Http2Transport

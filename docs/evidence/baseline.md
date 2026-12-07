@@ -626,3 +626,5 @@ E-TRANS-041 update: string CA bundle pool-key values are trimmed and reject cont
 E-TRANS-041 update: a whitespace-only CA path normalizes to empty string but remains distinct from None in pool_key, preserving explicit caller configuration as a separate partition.
 
 E-TRANS-041 update: enum-like Profile values with a string `.value` normalize to that canonical string before pool key hashing; this avoids enum repr-based partition drift.
+
+E-TRANS-041 update: enum-like Profile values with non-string `.value` are rejected before pool key hashing; only canonical string identities participate in partition keys.
