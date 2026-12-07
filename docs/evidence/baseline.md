@@ -548,3 +548,5 @@ E-TRANS-036 update: an empty HTTP/2 request body emits exactly one END_STREAM vi
 E-TRANS-036 update: when request body length exactly equals both stream window and max outbound frame size, one DATA frame carries END_STREAM; no extra empty frame is emitted.
 
 E-TRANS-036 update: multi-frame request bodies set END_STREAM false on every non-final DATA frame and true only on the final frame.
+
+E-TRANS-036 update: request-body framing accepts only bytes-like objects (bytes, bytearray, memoryview) and rejects text/arbitrary objects before h2 DATA serialization.

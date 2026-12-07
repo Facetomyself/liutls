@@ -242,6 +242,11 @@ class Http2CapabilityTests(unittest.TestCase):
         connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
         _body_frames(connection,1,b'abcd'); connection.send_data.assert_called_once_with(1,b'abcd',end_stream=True)
 
+    def test_body_frames_reject_non_bytes_body(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        with self.assertRaises(ConnectionError): _body_frames(Mock(),1,'text body')
+
     def test_body_frames_empty_ends_stream_once(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

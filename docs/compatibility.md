@@ -166,3 +166,4 @@
 | HTTP/2 空请求体 END_STREAM | E-TRANS-036，h2 connection 夹具 | 已验证空 body 单次结束、非空 body 最后一帧结束 |
 | HTTP/2 请求体 exact frame boundary | E-TRANS-036，h2 connection 夹具 | 已验证精确窗口/帧大小时单帧 END_STREAM |
 | HTTP/2 多帧 END_STREAM | E-TRANS-036，h2 connection 夹具 | 已验证仅最后 DATA frame 携带 END_STREAM |
+| HTTP/2 请求体类型 | E-TRANS-036，body framing 夹具 | 已验证 bytes-like 接受、文本/任意对象拒绝 |
