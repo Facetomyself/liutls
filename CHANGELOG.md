@@ -205,3 +205,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 登记 HTTP/2 连接池前置契约与未实现的 stream/GOAWAY drain 实验边界。
 - 增加 HTTP/2 pool key 的 origin/TLS/CA/proxy/Profile 分区回归。
 - 增加 HTTP/2 pool key hashability 边界回归。
+- 增加 HTTP/2 pool key origin 大小写/默认端口归一化回归。

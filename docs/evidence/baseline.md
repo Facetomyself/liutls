@@ -608,3 +608,5 @@ Observed in current reconstruction: each `request_sync` creates a fresh TLS sock
 E-TRANS-041 update: `pool_key` now combines canonical origin, verify flag, CA bundle path, proxy route and profile identity. Tests confirm differences in each partition input prevent key reuse. This is key bookkeeping, not socket reuse.
 
 E-TRANS-041 update: pool_key checks that all partition values are hashable before returning; unhashable Profile/proxy objects map to ConnectionError instead of corrupting a future pool map.
+
+E-TRANS-041 update: pool_key canonicalizes scheme/host casing and effective default HTTPS port, so `HTTPS://EXAMPLE.test/` and `https://example.test:443/` share the same origin partition.
