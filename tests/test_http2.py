@@ -264,6 +264,13 @@ class Http2CapabilityTests(unittest.TestCase):
         backing=bytearray(b'abcd'); view=memoryview(backing); connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
         _body_frames(connection,1,view); backing[:]=b'zzzz'; self.assertEqual(connection.send_data.call_args.args[1],b'abcd')
 
+    def test_body_frames_array_body_is_rejected(self):
+        import array
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        body=array.array('H',[0x6162,0x6364]); connection=Mock()
+        with self.assertRaises(ConnectionError): _body_frames(connection,1,body)
+
     def test_body_frames_snapshot_mutable_bytearray(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

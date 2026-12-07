@@ -188,3 +188,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 空 bytes-like body 等价回归。
 - 增加 HTTP/2 多维 memoryview 请求体 materialize 回归。
 - 增加 HTTP/2 非 byte format memoryview 请求体字节语义回归。
+- 记录 HTTP/2 array.array 请求体拒绝边界，保持 bytes-like 输入契约。

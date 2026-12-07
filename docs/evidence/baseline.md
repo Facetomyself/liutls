@@ -568,3 +568,5 @@ E-TRANS-036 update: empty bytes, empty bytearray and empty memoryview all emit e
 E-TRANS-036 update: a multidimensional memoryview that can be materialized to bytes enters the common snapshot path; unsupported/released views remain mapped to ConnectionError before flow access.
 
 E-TRANS-036 update: non-byte-format memoryviews are converted with Python `bytes(view)` semantics before framing; the resulting raw buffer bytes, rather than typed element formatting, are sent.
+
+E-TRANS-036 update: array.array is outside the explicit bytes-like request-body contract and is rejected with ConnectionError; accepted input types remain bytes, bytearray and memoryview.

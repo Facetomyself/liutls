@@ -176,3 +176,4 @@
 | HTTP/2 空 bytes-like body 等价 | E-TRANS-036，body framing 夹具 | 已验证 bytes/bytearray/memoryview 空值统一单次 END_STREAM |
 | HTTP/2 多维 memoryview body | E-TRANS-036，body framing 夹具 | 已验证可 materialize 多维 view，异常 view 明确失败 |
 | HTTP/2 typed memoryview body | E-TRANS-036，body framing 夹具 | 已验证非 byte format view 按原始 buffer bytes materialize |
+| HTTP/2 array body 边界 | E-TRANS-036，body framing 夹具 | 已验证 array.array 拒绝，bytes-like 合约保持明确 |
