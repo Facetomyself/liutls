@@ -139,3 +139,4 @@
 | HTTP/2 Warning/Via | E-TRANS-037，响应头转换夹具 | 已验证端到端 Warning 与 Via 保留 |
 | HTTP/2 Content-Length | E-TRANS-037，响应头转换夹具 | 已验证 Content-Length 保留；DATA 长度一致性 wire 验收待验 |
 | HTTP/2 content metadata headers | E-TRANS-037，响应头转换夹具 | 已验证 Content-Type/Content-Encoding 保留和公共头校验 |
+| HTTP/2 cache metadata headers | E-TRANS-037，响应头转换夹具 | 已验证 ETag/Last-Modified 保留且值不重写 |

@@ -494,3 +494,5 @@ E-TRANS-037 update: Warning and Via remain public end-to-end response fields; th
 E-TRANS-037 update: Content-Length is an end-to-end response field and is preserved by public header conversion; the buffered DATA reader does not rewrite it at this layer. Wire-length consistency remains a separate fixture.
 
 E-TRANS-037 update: Content-Type and Content-Encoding remain public end-to-end response fields and pass through the same token/control/size validation as other ordinary fields.
+
+E-TRANS-037 update: ETag and Last-Modified remain public end-to-end response fields under the HTTP/2 converter; quote and date syntax are not rewritten at this layer.
