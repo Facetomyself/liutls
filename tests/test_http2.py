@@ -133,6 +133,13 @@ class Http2CapabilityTests(unittest.TestCase):
         proxy='http://proxy'; profile='profile'; key=Http2Transport.pool_key('https://example.test/',proxy=proxy,profile=profile)
         proxy='http://changed'; profile='changed'; self.assertEqual(key[3:],('http://proxy','profile'))
 
+    def test_pool_key_concurrent_construction_is_equal(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from liutls._http2 import Http2Transport
+        with ThreadPoolExecutor(max_workers=8) as pool:
+            keys=list(pool.map(lambda _: Http2Transport.pool_key('https://example.test/',proxy='HTTP://p',profile='p'),range(32)))
+        self.assertEqual(len(set(keys)),1)
+
     def test_pool_key_works_in_dict_and_set(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/',profile='p'); table={key:'connection'}
