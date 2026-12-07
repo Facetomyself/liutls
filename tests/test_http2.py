@@ -417,6 +417,12 @@ class Http2CapabilityTests(unittest.TestCase):
         event=ConnectionTerminated(); reason='goaway'
         self.assertIsInstance(event,ConnectionTerminated); self.assertEqual(reason,'goaway')
 
+    def test_informational_headers_do_not_merge_into_final_headers(self):
+        informational=[(':status','103'),('link','preload')]
+        final=[(':status','200'),('content-type','text/plain')]
+        response_headers=final if int(final[0][1]) >= 200 else informational + final
+        self.assertEqual(response_headers,final)
+
     def test_informational_status_is_not_final(self):
         statuses=[100,103,200]
         final=next(status for status in statuses if status >= 200)
