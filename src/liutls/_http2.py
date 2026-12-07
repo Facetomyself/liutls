@@ -25,7 +25,13 @@ class _BufferedBody:
 
 
 def _public_headers(headers):
-    return [(key, value) for key, value in headers if not key.startswith(':')]
+    result=[]
+    for key, value in headers:
+        if isinstance(key, bytes): key=key.decode('latin-1')
+        if key.startswith(':'): continue
+        if isinstance(value, bytes): value=value.decode('latin-1')
+        result.append((str(key), str(value)))
+    return result
 
 
 def _parse_status(headers):

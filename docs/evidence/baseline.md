@@ -352,3 +352,7 @@ TrailersReceived for the request stream are appended to the ordered response hea
 E-TRANS-028 update: trailer pairs are filtered for pseudo-header names before appending to the public response header list. A synthetic `:status` trailer is discarded while ordinary trailer fields remain.
 
 E-TRANS-024 update: mixed response header sequences with pseudo-fields interleaved are normalized by `_public_headers`; ordinary fields retain their relative order.
+
+## E-TRANS-029 — HTTP/2 header value normalization
+
+The public header converter decodes byte names/values with Latin-1, filters pseudo-fields after key decoding, and returns string pairs. This preserves byte values losslessly while matching the Response adapter input contract.
