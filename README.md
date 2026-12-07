@@ -80,6 +80,20 @@ python3 -c "import liutls; print(liutls.__version__, liutls._core.list_presets()
 - **高并发数据完整性校验**：120 路并发 32–56 KB 缓冲 + 流式响应（每路独立 `X-Req-Id` 与 SHA-256 校验），**`data_corruptions = 0`**，无截断、无乱序、无丢包；25 路并发 QUIC/HTTP3 握手 100% 完成。
 - **中途取消与废弃流回收**：60 路慢速流中途 `task.cancel()` + 20 个未显式 `.close()` 的流式响应经 GC 回收 + 16 线程共享 `Session`（160 次请求）+ 100 次会话创建销毁，压测前后打开文件描述符 **`16 -> 16 (delta = +0)`**，无句柄泄漏。
 
+### 4. Safari TLS 指纹动态变化与生命周期说明
+
+1. **为什么 Safari 的 JA3 / JA4 在全新建连时是固定的（与 Chrome 的区别）？**
+   - Chrome 110+ 每次握手会随机打乱 TLS 扩展顺序，导致 JA3 每次变化；而**真实 Safari 始终保持严格固定的扩展顺序**，仅随机变化 GREASE 值（而 JA3 / JA4 规范会自动过滤 GREASE）。
+   - 因此，同一版本 Safari 在全新建连时保持固定 JA3 / JA4 才是真实特征；若强行随机打乱扩展顺序，反而会暴露为假 Safari。
+2. **哪些情况下会按真实 Safari 流程自动动态变化？**
+   - **5 个 GREASE 槽位每次握手自动随机化**（密码套件、扩展、Supported Groups、Key Share、Supported Versions）。
+   - **TLS 1.3 PSK 会话复用**：在同一 `Session` / `AsyncSession` 内，首次建连不携带 `pre_shared_key (41)`；收到服务端 `NewSessionTicket` 后，后续新建连接会自动在扩展最末位携带 `pre_shared_key (41)`（可通过 `resp.tls_info.resumed == True` 观察）。
+   - **HTTP/2 $\rightarrow$ HTTP/3 自动升级**：默认 `http_version="auto"` 下命中 `Alt-Svc` 自动通过 200ms Happy Eyeballs 切到 QUIC / HTTP/3（ALPN 变为 `h3`），UDP 不通时自动无感回退 HTTP/2。
+   - **地址与重定向上下文变化**：访问域名携带 SNI（扩展 `0`），直连 IP 自动省略 SNI；发生重定向时自动动态更新 `Sec-Fetch-Site`。
+3. **实战建议与当前边界**
+   - 推荐优先复用 `Session` / `AsyncSession` 以完整复现「首次握手 $\rightarrow$ 连接池复用 $\rightarrow$ PSK 二次恢复 / H3 升级」的真实 Safari 生命周期（顶层 `liutls.get()` 每次为独立新会话，不保留 Session Ticket）；多账号轮换可通过 `impersonate=` 切换不同 Safari 版本预设。
+   - **当前边界**：暂未自动启用 ECH（Encrypted Client Hello）与 TLS 1.3 0-RTT `early_data (42)`。
+
 ---
 
 ## 三、使用指南
