@@ -32,7 +32,11 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
         normalized.append((str(key).lower(),str(value)))
     nominated=set()
     for key,value in normalized:
-        if key=='connection': nominated.update(token.strip().lower() for token in value.split(',') if token.strip())
+        if key=='connection':
+            tokens=[token.strip().lower() for token in value.split(',') if token.strip()]
+            if any(not token or any(not (c.isascii() and (c.isalnum() or c in "!#$%&'*+-.^_`|~")) for c in token) for token in tokens):
+                raise ConnectionError('Invalid Connection nominated header token')
+            nominated.update(tokens)
     result=[]; total=0
     for key, value in normalized:
         if key.startswith(':'): continue
