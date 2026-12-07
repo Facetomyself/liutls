@@ -382,6 +382,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for name in ('bad name','bad:name','éname',''):
             with self.subTest(name=name), self.assertRaises(ConnectionError): _request_headers([(name,'value')])
 
+    def test_request_header_filter_allows_only_te_trailers(self):
+        from liutls._http2 import _request_headers
+        self.assertEqual(_request_headers([('te','trailers')]), [('te','trailers')])
+        with self.assertRaises(ConnectionError): _request_headers([('te','gzip')])
+
     def test_request_header_filter_rejects_upgrade_headers(self):
         from liutls._http2 import _request_headers
         for name in ('upgrade','connection','proxy-connection'):
