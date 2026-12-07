@@ -658,3 +658,5 @@ E-TRANS-041 update: origin_key preserves trailing-dot host identity; `example.te
 E-TRANS-041 update: origin_key ignores path/query for origin partitioning but rejects URL fragments, preserving clean origin semantics.
 
 E-TRANS-041 update: pool keys remain distinct when verify changes or when CA bundle changes from None to an explicit path; TLS trust configuration cannot cross-reuse a pool partition.
+
+E-TRANS-041 update: differing proxy routes and Profile identities produce distinct pool keys even when origin/TLS settings match; pool reuse cannot cross route or fingerprint identity.
