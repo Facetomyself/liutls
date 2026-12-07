@@ -221,3 +221,4 @@
 | HTTP/2 pool proxy/Profile 分区 | E-TRANS-041，key 夹具 | 已验证 proxy route 与 Profile identity 变化分别隔离 pool key |
 | HTTP/2 pool key tuple shape | E-TRANS-041，key 夹具 | 已验证 key 五元组字段顺序与长度固定 |
 | HTTP/2 pool key repr 稳定性 | E-TRANS-041，key 夹具 | 已验证 string partition key repr 可重复、可审计 |
+| HTTP/2 pool key 不可变性 | E-TRANS-041，key 夹具 | 已验证 tuple key 结构不可修改 |

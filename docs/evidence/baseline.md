@@ -664,3 +664,5 @@ E-TRANS-041 update: differing proxy routes and Profile identities produce distin
 E-TRANS-041 update: pool_key returns a stable five-element tuple `(origin, verify, ca_bundle, proxy, profile)`; tuple order and arity are regression-checked for future pool-map integration.
 
 E-TRANS-041 update: string-only pool_key representations are stable and do not depend on object repr; this makes diagnostics and serialized evidence comparable across runs.
+
+E-TRANS-041 update: pool_key returns an immutable tuple of immutable scalar partition values; callers cannot mutate the key structure after construction.
