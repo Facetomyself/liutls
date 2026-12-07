@@ -558,3 +558,5 @@ E-TRANS-036 update: non-contiguous memoryview bodies are materialized with `byte
 E-TRANS-036 update: `_body_frames` snapshots mutable bytearray/memoryview input with `bytes()` before frame scheduling; caller mutations after the call do not alter queued DATA payloads.
 
 E-TRANS-036 update: memoryview bodies are materialized before scheduling; mutations to the backing buffer after framing do not affect queued DATA bytes.
+
+E-TRANS-036 update: immutable bytes bodies are passed through the same bytes-like framing path and remain stable; mutable bytearray/memoryview inputs are explicitly materialized, as covered by earlier snapshot regressions.
