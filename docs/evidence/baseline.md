@@ -572,3 +572,5 @@ E-TRANS-036 update: non-byte-format memoryviews are converted with Python `bytes
 E-TRANS-036 update: array.array is outside the explicit bytes-like request-body contract and is rejected with ConnectionError; accepted input types remain bytes, bytearray and memoryview.
 
 E-TRANS-036 update: sliced memoryview bodies materialize only the selected visible byte range; bytes outside the view are excluded from DATA framing.
+
+E-TRANS-036 update: empty and strided memoryview slices are materialized according to visible elements; empty views emit one END_STREAM and strided views send only selected bytes.
