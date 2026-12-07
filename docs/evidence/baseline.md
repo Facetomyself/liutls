@@ -120,3 +120,7 @@ The default adapter uses CPython `http.client` and `ssl`, not the original nativ
 ## E-TRANS-002 — direct HTTP redirect handling
 
 Pinned W2 `sessions.py:424–425` passes redirect options to the native transport; `models.py:511–532,566–577` supplies response history and redirect metadata. Reconstruction fixtures verify method and body handling, origin-bound header removal, redirect budgets, target validation and closure of intermediate streams. Native redirect rules and real-network parity remain unverified.
+
+## E-TRANS-003 — direct HTTP Cookie transport
+
+The reconstruction uses a stdlib CookieJar with host-only checks. Each hop extracts accepted response cookies and recomputes the outgoing header, honoring path and Secure. Caller-supplied cookies without a domain apply to the initial origin of each call. A scoped row without a leading dot is treated as host-only because the adapter row has no separate domain flag. Fake-hop fixtures plus a CPython loopback server passed. Response-side deletion propagation to the public jar, browser SameSite behavior and native parity remain open.

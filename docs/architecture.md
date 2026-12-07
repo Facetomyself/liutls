@@ -33,3 +33,5 @@
 `src/liutls/_http1.py` provides the default direct HTTP/1.1 adapter using the standard library; transport injection remains available.
 
 默认 HTTP/1.1 适配器逐跳处理重定向，收集历史；跨源跳转时移除绑定到原始源的请求头。
+
+HTTP/1.1 适配器管理线路 Cookie；每跳按当前 URL 计算请求头并提取响应 Cookie，公开会话容器同步已接受的新增与更新。

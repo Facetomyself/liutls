@@ -1,18 +1,35 @@
 """Direct HTTP/1.1 transport powered by the Python standard library."""
 import asyncio
+from copy import copy
+from email.message import Message
 import http.client
+from http.cookiejar import CookieJar, DefaultCookiePolicy, eff_request_host
 import socket
 import ssl
 from threading import RLock
 from time import monotonic
 from types import SimpleNamespace
 from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.request import Request
+
+from .cookies import cookie_to_core_dict, core_cookie_to_stdlib
 
 from .exceptions import ConnectTimeout, ConnectionError, InvalidURL, ProxyError, ReadTimeout, SSLError, TooManyRedirects
 
 _REDIRECT_CODES = {301, 302, 303, 307, 308}
 _ENTITY_HEADERS = {'content-length', 'content-type', 'transfer-encoding'}
 _ORIGIN_HEADERS = {'authorization', 'cookie', 'host', 'proxy-authorization'}
+
+
+def _cookie_jar():
+    return CookieJar(DefaultCookiePolicy(strict_ns_domain=DefaultCookiePolicy.DomainStrictNonDomain))
+
+
+def _transport_cookie(row):
+    cookie = core_cookie_to_stdlib(row)
+    # Rows have no host-only flag; require an explicit leading dot for subdomains.
+    cookie.domain_specified = cookie.domain.startswith('.')
+    return cookie
 
 
 def _origin(url):
@@ -66,13 +83,68 @@ class Http1Transport:
         self._lock = RLock()
         self._active = set()
         self._closed = False
-        self._cookies = False
+        self._cookies = _cookie_jar()
+        self._unscoped = {}
 
     def clear_cookies(self):
-        self._cookies = False
+        with self._lock:
+            self._cookies.clear()
+            self._unscoped.clear()
 
     def set_cookies(self, rows):
-        self._cookies = bool(rows)
+        with self._lock:
+            for row in rows:
+                cookie = _transport_cookie(row)
+                if cookie.domain:
+                    self._cookies.set_cookie(cookie)
+                else:
+                    self._unscoped[cookie.name, cookie.path] = cookie
+
+    def _cookie_header(self, url, initial_origin, request_jar, headers):
+        outbound = Request(url)
+        if any(key.lower() == 'cookie' for key, _ in headers or ()):
+            return None
+        overlay = _cookie_jar()
+        same_origin = initial_origin == _origin(url)
+
+        def add(cookie):
+            if cookie.domain:
+                overlay.set_cookie(cookie)
+            elif same_origin:
+                bound = copy(cookie)
+                bound.domain = eff_request_host(outbound)[1]
+                bound.domain_specified = False
+                overlay.set_cookie(bound)
+
+        with self._lock:
+            for cookie in self._cookies:
+                overlay.set_cookie(cookie)
+            for cookie in self._unscoped.values():
+                add(cookie)
+        for cookie in request_jar:
+            add(cookie)
+        # Blank-domain configured cookies are limited to the starting origin of this call.
+        # CookieJar's default path and scheme checks still apply.
+        overlay.add_cookie_header(outbound)
+        return outbound.get_header('Cookie')
+
+    def _extract_cookies(self, url, headers):
+        message = Message()
+        for name, value in headers:
+            if name.lower() in {'set-cookie', 'set-cookie2'}:
+                message[name] = value
+        if not message:
+            return []
+        source = Request(url)
+        with self._lock:
+            before = {(c.domain, c.path, c.name): c for c in self._cookies}
+            self._cookies.extract_cookies(SimpleNamespace(info=lambda: message), source)
+            accepted = []
+            for cookie in self._cookies:
+                previous = before.get((cookie.domain, cookie.path, cookie.name))
+                if cookie is not previous:
+                    accepted.append(cookie_to_core_dict(cookie))
+            return accepted
 
     def _release(self, conn):
         with self._lock:
@@ -88,8 +160,16 @@ class Http1Transport:
 
     def request_sync(self, *, allow_redirects=True, max_redirects=30, **options):
         history = []
+        start = _origin(options['url'])
+        scoped = _cookie_jar()
+        for row in options.get('cookies') or ():
+            scoped.set_cookie(_transport_cookie(row))
         while True:
-            reply = self._request_once(**options)
+            headers = options.get('headers')
+            cookie_header = self._cookie_header(options['url'], start, scoped, headers)
+            actual = dict(options, headers=[*(headers or ()), ('Cookie', cookie_header)]) if cookie_header else options
+            reply = self._request_once(**actual)
+            reply.cookies = self._extract_cookies(reply.url, reply.headers)
             location = next((value for key, value in reply.headers if key.lower() == 'location'), '')
             if not allow_redirects or reply.status_code not in _REDIRECT_CODES or not location:
                 reply.history = history
@@ -117,8 +197,6 @@ class Http1Transport:
             raise ProxyError('Proxy routing requires an explicit transport adapter')
         if str(http_version).lower() not in {'auto', '1', '1.1', 'h1', 'http/1.1'}:
             raise NotImplementedError('The default transport implements HTTP/1.1')
-        if cookies or self._cookies:
-            raise NotImplementedError('The default transport Cookie policy is pending')
         if cert is not None:
             raise NotImplementedError('The default transport client certificate handling is pending')
         if parsed.scheme not in {'http', 'https'} or not parsed.hostname:
