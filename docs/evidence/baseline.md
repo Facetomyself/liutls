@@ -514,3 +514,5 @@ E-TRANS-040 — HTTP/2 Content-Length consistency: after stream completion, a pr
 E-TRANS-040 update: repeated identical Content-Length declarations are accepted as a consistent set; differing declarations are rejected.
 
 E-TRANS-040 update: Content-Length 0 is valid only with zero aggregated DATA bytes; a nonempty body against a zero declaration raises ConnectionError.
+
+E-TRANS-040 update: Content-Length values must be ASCII decimal digits without surrounding whitespace, sign or Unicode numeral forms; negative, blank, padded and non-ASCII forms are rejected.

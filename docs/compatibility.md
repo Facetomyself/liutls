@@ -149,3 +149,4 @@
 | HTTP/2 Content-Length consistency | E-TRANS-040，纯聚合长度夹具 | 已验证正确长度通过、错误/冲突/非法声明拒绝；wire truncation 独立覆盖 |
 | HTTP/2 重复 Content-Length | E-TRANS-040，纯聚合长度夹具 | 已验证同值重复通过、不同值拒绝 |
 | HTTP/2 零 Content-Length | E-TRANS-040，纯长度夹具 | 已验证空 body/0 声明通过、非空 body/0 声明拒绝 |
+| HTTP/2 Content-Length 值格式 | E-TRANS-040，纯长度夹具 | 已验证仅接受无空白/无符号 ASCII 十进制数字 |
