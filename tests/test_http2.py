@@ -282,6 +282,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _body_frames
         with self.assertRaises(ConnectionError): _body_frames(Mock(),1,'text body')
 
+    def test_body_frames_empty_bytes_and_bytearray_end_once(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        for body in (b'',bytearray(),memoryview(b'')):
+            connection=Mock(); _body_frames(connection,1,body); connection.end_stream.assert_called_once_with(1); connection.reset_mock()
+
     def test_body_frames_empty_ends_stream_once(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames
