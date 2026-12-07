@@ -63,6 +63,9 @@ def _body_frames(connection, stream_id, body):
 
 
 def _pseudo_headers(method, parsed):
+    method = str(method).upper()
+    if not method or any(ord(char) < 33 or ord(char) > 126 for char in method):
+        raise InvalidURL('Invalid HTTP/2 method token')
     if str(parsed.scheme).lower() != 'https' or not parsed.hostname or parsed.username is not None or parsed.password is not None:
         raise InvalidURL('HTTP/2 URL must contain a clean HTTPS authority')
     try:
@@ -72,7 +75,7 @@ def _pseudo_headers(method, parsed):
     except (AttributeError, ValueError) as error: raise InvalidURL('Invalid HTTP/2 authority') from error
     path = (parsed.path or '/') + (('?' + parsed.query) if parsed.query else '')
     if any(ord(char) < 32 for char in path): raise InvalidURL('Invalid HTTP/2 path characters')
-    return [(':method', str(method).upper()), (':authority', authority), (':scheme', 'https'), (':path', path)]
+    return [(':method', method), (':authority', authority), (':scheme', 'https'), (':path', path)]
 
 
 _HOP_BY_HOP = {'connection','keep-alive','proxy-connection','transfer-encoding','upgrade','trailer'}

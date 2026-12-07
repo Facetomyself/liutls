@@ -118,3 +118,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 强化 HTTP/2 authority 端口范围与 IPv6 格式校验。
 - 增加 HTTP/2 request path 控制字符校验并记录 urlsplit 预处理限制。
 - 规范化 HTTP/2 :scheme 输出并保持非 HTTPS 拒绝。
+- 强化 HTTP/2 :method token 校验，阻断空值和控制字符。

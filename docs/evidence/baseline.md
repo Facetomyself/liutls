@@ -418,3 +418,7 @@ E-TRANS-035 update: pseudo-header authority validation now rejects invalid ports
 Pseudo-header path derivation preserves encoded path/query and excludes fragments, while control characters are rejected before h2 encoding. The regression uses a synthetic parsed URL object because Python urlsplit strips some newline characters before transport code sees them.
 
 E-TRANS-038 update: pseudo-header derivation accepts case-insensitive HTTPS scheme input but emits canonical `:scheme=https`; non-HTTPS remains rejected.
+
+## E-TRANS-035 update — HTTP/2 method token
+
+Pseudo-header derivation uppercases methods and requires a non-empty visible ASCII token. Control, DEL and non-token values are rejected before h2 encoding.
