@@ -132,13 +132,13 @@ class Http2Transport:
                             chunks.append(event.data)
                     elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
                         response_headers.extend((key, value) for key, value in event.headers if not key.startswith(':'))
+                    elif isinstance(event, ConnectionTerminated):
+                        self.last_close_reason='goaway'
+                        raise ConnectionError(f'HTTP/2 connection terminated: {event.error_code}')
                     elif isinstance(event, PushedStreamReceived):
                         self.last_close_reason = self.last_close_reason or 'server_push_ignored'
                     elif hasattr(event, 'stream_id') and event.stream_id not in {stream_id, 0}:
                         self.last_close_reason = self.last_close_reason or 'non_target_stream_event'
-                    elif isinstance(event, ConnectionTerminated):
-                        self.last_close_reason='goaway'
-                        raise ConnectionError(f'HTTP/2 connection terminated: {event.error_code}')
                     elif isinstance(event, StreamEnded) and event.stream_id == stream_id: ended=True
                 pending = connection.data_to_send()
                 if pending and not ended:

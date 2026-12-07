@@ -360,3 +360,5 @@ The public header converter decodes byte names/values with Latin-1, filters pseu
 ## E-TRANS-030 — HTTP/2 non-target stream event diagnostics
 
 Events carrying a stream_id outside the request stream and connection stream 0 are ignored for response mutation and mark `last_close_reason=non_target_stream_event` unless an earlier diagnostic already exists.
+
+E-TRANS-030 update: ConnectionTerminated/GOAWAY is now handled before generic stream_id diagnostics, preserving `goaway` as the close reason. Server push remains its own branch; generic non-target diagnostics apply only to remaining stream-bearing events.

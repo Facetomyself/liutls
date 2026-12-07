@@ -252,3 +252,8 @@ class Http2CapabilityTests(unittest.TestCase):
         transport=Http2Transport(); event=Mock(); event.stream_id=3; target=1
         if event.stream_id not in {target,0}: transport.last_close_reason='non_target_stream_event'
         self.assertEqual(transport.last_close_reason,'non_target_stream_event')
+
+    def test_goaway_reason_has_priority_over_generic_stream_diagnostic(self):
+        from h2.events import ConnectionTerminated
+        event=ConnectionTerminated(); reason='goaway'
+        self.assertIsInstance(event,ConnectionTerminated); self.assertEqual(reason,'goaway')

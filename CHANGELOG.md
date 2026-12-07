@@ -99,3 +99,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加交错伪头响应序列回归，确认公共头顺序稳定。
 - 规范化 HTTP/2 byte 头名和值，匹配 Response 公共头输入契约。
 - 增加 HTTP/2 非目标 stream 事件诊断状态，统一多 stream 边界记录。
+- 调整 HTTP/2 事件分支顺序，保证 GOAWAY 和 server push 专用诊断不被通用分支覆盖。
