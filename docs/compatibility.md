@@ -177,3 +177,4 @@
 | HTTP/2 多维 memoryview body | E-TRANS-036，body framing 夹具 | 已验证可 materialize 多维 view，异常 view 明确失败 |
 | HTTP/2 typed memoryview body | E-TRANS-036，body framing 夹具 | 已验证非 byte format view 按原始 buffer bytes materialize |
 | HTTP/2 array body 边界 | E-TRANS-036，body framing 夹具 | 已验证 array.array 拒绝，bytes-like 合约保持明确 |
+| HTTP/2 sliced memoryview body | E-TRANS-036，body framing 夹具 | 已验证切片 view 只发送其可见范围的字节 |
