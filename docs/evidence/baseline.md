@@ -674,3 +674,5 @@ E-TRANS-041 update: origin key port member is always a Python int for implicit d
 E-TRANS-041 update: Profile string identities trim before validation; whitespace-only/empty string is rejected, while None remains the absence partition value.
 
 E-TRANS-041 update: proxy strings and Profile strings normalize independently by trim; their normalized values occupy separate pool-key slots and remain independently partitioned.
+
+E-TRANS-041 correction: pool_key treats proxy as an auditable partition token and does not enforce URL syntax; actual proxy URL validation remains in the transport boundary. Empty/control string and hashability checks remain applicable.
