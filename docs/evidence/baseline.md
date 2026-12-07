@@ -682,3 +682,5 @@ E-TRANS-041 update: pool proxy token None (absence) and explicit empty string re
 E-TRANS-041 update: pool_key captures normalized scalar partition values at construction; replacing caller variables after key creation cannot mutate the immutable key.
 
 E-TRANS-041 update: normalized CA bundle path is captured as an immutable scalar in pool_key; later caller variable replacement cannot affect the key.
+
+E-TRANS-041 update: origin_key validates scheme and hostname visible-ASCII shape; the synthetic parser fixture covers control characters that Python urlsplit may sanitize before transport code receives them.

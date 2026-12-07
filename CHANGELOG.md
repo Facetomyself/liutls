@@ -242,3 +242,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool proxy None/empty token 分区差异回归。
 - 增加 HTTP/2 pool key scalar snapshot 稳定性回归。
 - 增加 HTTP/2 pool CA path scalar snapshot 回归。
+- 增加 HTTP/2 pool origin scheme/host 可见字符校验回归。

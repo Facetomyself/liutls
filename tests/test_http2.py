@@ -279,6 +279,15 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('HTTPS://EXAMPLE.TEST./'),('https','example.test.',443))
 
+    def test_origin_key_rejects_nonascii_or_control_host_shape(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        with self.assertRaises(ConnectionError): Http2Transport.origin_key('https://例.test/')
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        parsed=SimpleNamespace(scheme='https',hostname='bad\n.test',port=None,username=None,password=None,fragment='')
+        with patch('liutls._http2.urlsplit',return_value=parsed), self.assertRaises(ConnectionError): Http2Transport.origin_key('fixture')
+
     def test_origin_key_rejects_ipv6_zone_identifier(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport

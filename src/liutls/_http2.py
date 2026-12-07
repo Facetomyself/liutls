@@ -159,8 +159,11 @@ class Http2Transport:
     def origin_key(url):
         try: parsed = urlsplit(url); host = parsed.hostname; port = parsed.port
         except ValueError as error: raise ConnectionError('Invalid HTTP/2 origin key URL') from error
-        if str(parsed.scheme).lower() != 'https' or not host or parsed.username is not None or parsed.password is not None or parsed.fragment:
+        scheme=str(parsed.scheme).lower()
+        if any(ord(c)<33 or ord(c)>126 for c in scheme): raise ConnectionError('Invalid HTTP/2 origin scheme')
+        if scheme != 'https' or not host or parsed.username is not None or parsed.password is not None or parsed.fragment:
             raise ConnectionError('HTTP/2 origin key requires clean HTTPS URL')
+        if any(ord(c)<33 or ord(c)>126 for c in host): raise ConnectionError('Invalid HTTP/2 origin host')
         if port is not None and not 1 <= port <= 65535: raise ConnectionError('Invalid HTTP/2 origin key port')
         if '%' in host: raise ConnectionError('HTTP/2 origin key does not support IPv6 zone identifiers')
         return str(parsed.scheme).lower(), host.lower(), port or 443

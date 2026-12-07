@@ -230,3 +230,4 @@
 | HTTP/2 pool proxy None/empty token | E-TRANS-041，key 夹具 | 已验证 absence 与显式空 token 分区不同 |
 | HTTP/2 pool key scalar snapshot | E-TRANS-041，key 夹具 | 已验证 proxy/Profile 输入替换不影响已生成 key |
 | HTTP/2 pool CA scalar snapshot | E-TRANS-041，key 夹具 | 已验证 trim 后 CA path snapshot 独立于调用方变量 |
+| HTTP/2 pool origin text | E-TRANS-041，origin key 夹具 | 已验证非 ASCII/控制字符 scheme-host 拒绝及 urlsplit 预处理限制 |
