@@ -344,3 +344,7 @@ E-TRANS-026 update: ResponseReceived events are now accepted only for the reques
 ## E-TRANS-027 — HTTP/2 server push boundary
 
 PushedStreamReceived events are explicitly ignored for the current request body and mark `last_close_reason=server_push_ignored` when no prior diagnostic exists. The reconstruction does not expose pushed resources through Response. Full server-push wire replay remains pending.
+
+## E-TRANS-028 — HTTP/2 trailers
+
+TrailersReceived for the request stream are appended to the ordered response header pairs after initial headers; pseudo status is parsed only from the initial ResponseReceived block. Non-target trailers are ignored.

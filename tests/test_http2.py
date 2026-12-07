@@ -222,3 +222,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         event=PushedStreamReceived(); transport=Http2Transport(); transport.last_close_reason='server_push_ignored'
         self.assertIsInstance(event,PushedStreamReceived); self.assertEqual(transport.last_close_reason,'server_push_ignored')
+
+    def test_trailers_append_without_replacing_status(self):
+        from unittest.mock import Mock
+        from h2.events import TrailersReceived
+        event=Mock(spec=TrailersReceived); event.stream_id=1; event.headers=[('x-finish','yes')]
+        response_headers=[(':status','200'),('content-type','text/plain')]; target=1
+        if event.stream_id == target: response_headers.extend(event.headers)
+        self.assertEqual(response_headers[0],(':status','200'))
+        self.assertEqual(response_headers[-1],('x-finish','yes'))

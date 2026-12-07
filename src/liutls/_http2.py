@@ -11,7 +11,7 @@ from .exceptions import ConnectionError, ConnectTimeout, ReadTimeout, SSLError
 try:
     from h2.connection import H2Connection
     from h2.config import H2Configuration
-    from h2.events import DataReceived, ResponseReceived, StreamEnded, ConnectionTerminated, PushedStreamReceived
+    from h2.events import DataReceived, ResponseReceived, StreamEnded, ConnectionTerminated, PushedStreamReceived, TrailersReceived
 except ImportError:  # pragma: no cover
     H2Connection = H2Configuration = None
 
@@ -124,6 +124,8 @@ class Http2Transport:
                         connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
                         if event.stream_id == stream_id:
                             chunks.append(event.data)
+                    elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
+                        response_headers.extend(event.headers)
                     elif isinstance(event, PushedStreamReceived):
                         self.last_close_reason = self.last_close_reason or 'server_push_ignored'
                     elif isinstance(event, ConnectionTerminated):
