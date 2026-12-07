@@ -578,3 +578,5 @@ E-TRANS-036 update: empty and strided memoryview slices are materialized accordi
 E-TRANS-036 update: negative-stride memoryview input is materialized in logical view order (`abcd` reversed to `dcba`) before h2 DATA framing.
 
 E-TRANS-036 update: typed memoryview bodies use Python `bytes(view)` raw buffer semantics, including native element byte order; transport does not reinterpret typed elements.
+
+E-TRANS-036 update: a nonempty body fails closed when h2 reports zero outbound max frame size, even with positive stream window; no DATA frame is sent.

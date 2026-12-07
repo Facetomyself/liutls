@@ -344,6 +344,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _body_frames
         connection=Mock(); _body_frames(connection,1,b''); connection.end_stream.assert_called_once_with(1); connection.send_data.assert_not_called()
 
+    def test_body_frames_fail_closed_when_frame_size_is_zero(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.return_value=10; connection.max_outbound_frame_size=0
+        with self.assertRaises(ConnectionError): _body_frames(connection,1,b'payload')
+
     def test_body_frames_fail_closed_when_window_is_zero(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames
