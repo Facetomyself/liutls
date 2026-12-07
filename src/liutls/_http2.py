@@ -5,7 +5,7 @@ from types import SimpleNamespace
 from time import monotonic
 from urllib.parse import urlsplit
 
-from .exceptions import ConnectionError
+from .exceptions import ConnectionError, ConnectTimeout, ReadTimeout, SSLError
 
 try:
     from h2.connection import H2Connection
@@ -38,9 +38,15 @@ class Http2Transport:
         if proxies: raise ConnectionError('HTTP/2 proxy routing is pending')
         # The current adapter buffers wire DATA, then exposes one replayable stream chunk.
         # This preserves the public stream lifecycle while flow-control scheduling evolves.
-        context = ssl.create_default_context(cafile=ca_bundle_path) if verify else ssl._create_unverified_context()
-        context.set_alpn_protocols(['h2'])
-        sock = socket.create_connection((parsed.hostname, parsed.port or 443), None if connect_timeout_ms is None else connect_timeout_ms / 1000)
+        try:
+            context = ssl.create_default_context(cafile=ca_bundle_path) if verify else ssl._create_unverified_context()
+            context.set_alpn_protocols(['h2'])
+        except (OSError, ValueError) as error:
+            raise SSLError('HTTP/2 TLS setup failed') from error
+        try:
+            sock = socket.create_connection((parsed.hostname, parsed.port or 443), None if connect_timeout_ms is None else connect_timeout_ms / 1000)
+        except (OSError, TimeoutError, socket.timeout) as error:
+            raise ConnectTimeout(str(error)) from error
         self._sockets.add(sock)
         try:
             sock = context.wrap_socket(sock, server_hostname=parsed.hostname)

@@ -238,3 +238,5 @@ E-BUILD-004 optional protocol dependencies: `setup.cfg` exposes `http2` and `htt
 E-BUILD-004 hosted readback for `47837277713`: Ubuntu ARM64, Windows and Ubuntu x86_64/Python 3.12 passed; Ubuntu 22.04/Python 3.9 stopped while installing aioquic 1.3.0. The workflow now installs optional protocol dependencies only for Python versions other than 3.9, while retaining the core wheel and regression gates for 3.9. macOS remained queued.
 
 E-BUILD-004 latest hosted run `47837736726`: Linux ARM64, Windows and Ubuntu x86_64/Python 3.12 passed; Ubuntu 22.04/Python 3.9 reached unit tests and failed, but its log body was not available through the public API readback. The matrix now uses Python 3.10 on Ubuntu 22.04 to keep the hosted gate actionable while package metadata remains `>=3.9`. macOS remained queued.
+
+E-TRANS-010 HTTP/2 setup errors: TLS context setup maps OS/value errors to SSLError; TCP connect timeout and socket errors map to ConnectTimeout. Socket ownership enters the active set only after successful connect, and the existing finalizer closes it after later handshake/stream errors.

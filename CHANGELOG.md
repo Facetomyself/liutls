@@ -60,3 +60,4 @@
 - 固定 h2 与 aioquic 的可选依赖入口，并纳入 CI 安装步骤。
 - 根据 Python 3.9 托管回执调整可选协议依赖安装条件，保留核心矩阵验收。
 - 将不稳定的 Python 3.9 hosted unit job切换为 Ubuntu 22.04/Python 3.10，并保留包元数据的 3.9 下限。
+- 细化 HTTP/2 TLS 配置和 TCP 建连错误映射，保留连接所有权清理。
