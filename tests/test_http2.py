@@ -250,6 +250,12 @@ class Http2CapabilityTests(unittest.TestCase):
         _body_frames(connection,1,b'abcdefghij')
         self.assertEqual([call.args for call in connection.send_data.call_args_list], [(1,b'abcd'),(1,b'efgh'),(1,b'ij')])
 
+    def test_pseudo_headers_reject_userinfo_and_non_https(self):
+        from urllib.parse import urlsplit
+        from liutls._http2 import _pseudo_headers
+        with self.assertRaises(Exception): _pseudo_headers('GET',urlsplit('https://user:pass@example.test/'))
+        with self.assertRaises(Exception): _pseudo_headers('GET',urlsplit('http://example.test/'))
+
     def test_pseudo_headers_derive_from_url_and_method(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers

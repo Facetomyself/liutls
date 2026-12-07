@@ -6,7 +6,7 @@ from types import SimpleNamespace
 from time import monotonic
 from urllib.parse import urlsplit
 
-from .exceptions import ConnectionError, ConnectTimeout, ReadTimeout, SSLError
+from .exceptions import ConnectionError, ConnectTimeout, InvalidURL, ReadTimeout, SSLError
 
 try:
     from h2.connection import H2Connection
@@ -63,7 +63,11 @@ def _body_frames(connection, stream_id, body):
 
 
 def _pseudo_headers(method, parsed):
-    return [(':method', str(method).upper()), (':authority', parsed.netloc), (':scheme', parsed.scheme),
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+        raise InvalidURL('HTTP/2 URL must contain a clean HTTPS authority')
+    try: authority = parsed.netloc
+    except AttributeError as error: raise InvalidURL('Invalid HTTP/2 authority') from error
+    return [(':method', str(method).upper()), (':authority', authority), (':scheme', parsed.scheme),
             (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
 
 
