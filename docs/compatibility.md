@@ -237,3 +237,4 @@
 | HTTP/2 pool 尾点/path 组合 | E-TRANS-041，origin key 夹具 | 已验证 path 忽略、host trailing dot 保留分区差异 |
 | HTTP/2 pool 尾点 host case | E-TRANS-041，origin key 夹具 | 已验证 dotted host 内大小写归一化、尾点与无尾点分区差异 |
 | HTTP/2 pool URL 矩阵 | E-TRANS-041，origin key 矩阵夹具 | 已验证 scheme/host/443/path/query 组合稳定归一化 |
+| HTTP/2 pool key 维度正交性 | E-TRANS-041，key 矩阵夹具 | 已验证 TLS/CA/proxy/Profile 各单维变化均生成独立 key |

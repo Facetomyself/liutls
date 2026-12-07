@@ -696,3 +696,5 @@ E-TRANS-041 update: path changes do not alter origin key even when the host has 
 E-TRANS-041 update: trailing-dot host identity remains distinct from non-dotted names, while casing normalizes within the dotted identity (`EXAMPLE.TEST.` equals `example.test.`).
 
 E-TRANS-041 update: URL matrix covering scheme/host case, explicit default port, path and query produces one canonical origin partition `(https, example.test, 443)`.
+
+E-TRANS-041 update: changing verify, CA path, proxy route or Profile identity independently changes pool_key; the five partition dimensions are orthogonal in the current tuple model.

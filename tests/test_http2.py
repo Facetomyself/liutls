@@ -180,6 +180,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('https://example.test/',proxy=' http://proxy/ ',profile=' p1 ')[3:],('http://proxy','p1'))
 
+    def test_pool_key_dimensions_are_orthogonal(self):
+        from liutls._http2 import Http2Transport
+        base=Http2Transport.pool_key('https://example.test/',True,None,None,'p')
+        variants=[Http2Transport.pool_key('https://example.test/',False,None,None,'p'),Http2Transport.pool_key('https://example.test/',True,'ca',None,'p'),Http2Transport.pool_key('https://example.test/',True,None,'proxy','p'),Http2Transport.pool_key('https://example.test/',True,None,None,'q')]
+        self.assertEqual(len({base,*variants}),5)
+
     def test_pool_key_proxy_profile_partitions_are_distinct(self):
         from liutls._http2 import Http2Transport
         base=Http2Transport.pool_key('https://example.test/',proxy='http://proxy-a',profile='p1')
