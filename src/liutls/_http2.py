@@ -94,6 +94,8 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
     for key, value in headers or ():
         if value is None: continue
         key=str(key).lower(); value=str(value)
+        try: value.encode('utf-8')
+        except UnicodeEncodeError as error: raise ConnectionError('Invalid HTTP/2 request header value') from error
         if key.startswith(':'):
             raise ConnectionError('HTTP/2 request pseudo-headers are transport-owned')
         if key in _HOP_BY_HOP:

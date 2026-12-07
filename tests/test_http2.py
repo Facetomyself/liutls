@@ -359,6 +359,10 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1')),
                          [(':method','POST'),(':authority','example.test:8443'),(':scheme','https'),(':path','/a?q=1')])
 
+    def test_request_header_filter_accepts_unicode_values(self):
+        from liutls._http2 import _request_headers
+        self.assertEqual(_request_headers([('x-name','café')]), [('x-name','café')])
+
     def test_request_header_filter_rejects_invalid_name_tokens(self):
         from liutls._http2 import _request_headers
         for name in ('bad name','bad:name','éname',''):

@@ -468,3 +468,5 @@ cat >> docs/compatibility.md <<'EOF'
 Public response field names now require the ASCII HTTP token character set after decoding and lowercasing. Empty names, spaces, colon and non-ASCII names are rejected; pseudo-fields are filtered before this check.
 
 E-TRANS-034 update: outgoing HTTP/2 field names use the same ASCII token set as response field names; empty, whitespace, colon and non-ASCII field names are rejected.
+
+E-TRANS-034 update: request header values accept Unicode text that UTF-8 encodes successfully; field-name token rules and control-character rules remain unchanged. Transport does not silently coerce unencodable values.

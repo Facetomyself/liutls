@@ -138,3 +138,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 重复 trailer 字段保序回归。
 - 强化 HTTP/2 响应头名 ASCII token 校验。
 - 统一 HTTP/2 请求头名 ASCII token 校验规则。
+- 增加 HTTP/2 请求头 Unicode value UTF-8 可编码回归。

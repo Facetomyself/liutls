@@ -126,3 +126,4 @@
 | HTTP/2 trailers 时序 | E-TRANS-028，状态时序夹具 | 已验证 1xx 阶段 trailers 拒绝、最终响应后 trailers 追加 |
 | HTTP/2 响应头名 token | E-TRANS-039，纯转换夹具 | 已验证空名、空格、冒号、非 ASCII 字段名拒绝 |
 | HTTP/2 请求头名 token | E-TRANS-034，纯请求头夹具 | 已验证请求和响应两侧字段名采用相同 ASCII token 规则 |
+| HTTP/2 请求头 Unicode value | E-TRANS-034，纯请求头夹具 | 已验证 UTF-8 可编码 Unicode value 保留；不可编码值边界明确 |
