@@ -232,3 +232,5 @@ E-TRANS-010 stream loopback acceptance: the local ALPN h2 server now serves two 
 E-TRANS-010 request-body acceptance: the HTTP/2 loopback now uses POST with a `payload` body for the first request and verifies the server receives DATA bytes before END_STREAM. The second request retains the buffered stream path.
 
 E-TRANS-010 ALPN guard: the HTTP/2 adapter now checks the negotiated socket protocol before sending the HTTP/2 preface. A mocked `http/1.1` negotiation fails with a transport error and closes the raw connection.
+
+E-BUILD-004 optional protocol dependencies: `setup.cfg` exposes `http2` and `http3` extras. The CI installs h2 4.2.0 and aioquic 1.3.0 before audits and tests. The local environment passed the 85-test default suite and isolated wheel install; HTTP/3 remains a capability boundary.
