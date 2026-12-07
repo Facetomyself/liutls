@@ -173,6 +173,7 @@ class Http2Transport:
             normalized_profile=normalized_profile.strip()
             if not normalized_profile or len(normalized_profile)>255 or any(ord(char)<33 or ord(char)>126 for char in normalized_profile): raise ConnectionError('Invalid HTTP/2 pool profile key')
         normalized_ca = ca_bundle_path
+        if ca_bundle_path is not None and not isinstance(ca_bundle_path,str): raise ConnectionError('HTTP/2 pool CA key must be string or None')
         if isinstance(ca_bundle_path,str):
             normalized_ca=ca_bundle_path.strip()
             if any(ord(char)<32 for char in normalized_ca): raise ConnectionError('Invalid HTTP/2 CA bundle key')

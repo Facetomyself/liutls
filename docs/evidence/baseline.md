@@ -634,3 +634,5 @@ E-TRANS-041 update: string Profile identities require visible ASCII for pool key
 E-TRANS-041 update: visible ASCII Profile identities up to 255 characters are accepted; 256 or more are rejected. Because the alphabet is ASCII, character and byte budgets coincide.
 
 E-TRANS-041 update: pool_key requires a real bool verify partition; integer, string and None values are rejected rather than coerced through truthiness.
+
+E-TRANS-041 update: pool_key accepts CA bundle path as string or None only; PathLike and arbitrary objects are rejected before partition hashing to keep key representation explicit.
