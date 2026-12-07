@@ -212,3 +212,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool Profile identity hashability 回归。
 - 增加 HTTP/2 pool Profile identity 字符和长度校验。
 - 增加 HTTP/2 pool CA bundle key 规范化与控制字符回归。
+- 增加 HTTP/2 pool CA whitespace-only 与 None 分区差异回归。

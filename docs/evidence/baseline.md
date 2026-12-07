@@ -622,3 +622,5 @@ E-TRANS-041 update: profile partition input currently uses explicit hashable ide
 E-TRANS-041 update: string Profile partition identities are trimmed, require visible ASCII, and are limited to 255 characters; empty, control-containing and oversized identities are rejected before pool key hashing.
 
 E-TRANS-041 update: string CA bundle pool-key values are trimmed and reject control characters; None and empty path remain distinct partition values.
+
+E-TRANS-041 update: a whitespace-only CA path normalizes to empty string but remains distinct from None in pool_key, preserving explicit caller configuration as a separate partition.
