@@ -59,3 +59,4 @@
 | HTTP/2 读取超时 | E-TRANS-010，模拟 socket | 已验证 frame receive timeout 到 `ReadTimeout` 的映射和连接清理；真实线路差分待验 |
 | HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合、窗口确认和公开流读取；持续背压与原包差分待验 |
 | HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合与公开流读取；WINDOW_UPDATE/持续背压与原包差分待验 |
+| 上游同步检查 | E-SYNC-001，Git refs 与差异摘要 | 上游 main 未变化；持续同步流程已纳入维护约束 |

@@ -6,6 +6,8 @@
 - 文档更新与代码放在同一提交；回归记录包含实际命令、退出状态、平台与未验证项。
 - 基础门禁：`PYTHONPATH=src python3 -m unittest discover -s tests -v`、`python3 tools/verify_baseline.py`。实现新增后增加分层回归、离线构建与平台矩阵。证据校验的通过只说明归档身份。
 - 发布用独立版本名；记录构建输入、依赖锁、兼容矩阵、产物 SHA-256 和回滚提交。完成远端读回后再宣布发布。
+- 每轮维护先执行 `git fetch origin main`，记录 `origin/main` SHA、提交时间和与 `source-reconstruction` 的差异。上游有更新时先保存 wheel、README、demo 和 `_core.pyi` 的新样本证据，再把可合并文档与测试更新快进或单独提交；不得把上游二进制历史覆盖到重建实现。
+- 上游同步记录包含：检查时间、上游 SHA、旧 SHA、文件差异摘要、是否产生行为主张、受影响兼容矩阵条目和验证命令。没有更新也要记录一次检查结果。
 
 构建和验证 Python 重建包：`PYTHONPATH=src python3 -m unittest discover -s tests -v`；离线打包：`python3 -m pip wheel --no-deps --no-build-isolation --no-index . -w dist`。在独立目标目录安装新轮包后验证导出。
 

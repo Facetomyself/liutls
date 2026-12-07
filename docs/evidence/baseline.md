@@ -252,3 +252,7 @@ E-BUILD-004 latest readback: workflow run `47840774079` for commit `3d846ca` was
 E-BUILD-004 hosted readback for `47841350563`: Ubuntu x86_64/Python 3.12, Ubuntu ARM64/Python 3.12, Ubuntu 22.04/Python 3.10 and Windows/Python 3.12 completed successfully; macOS-15/Python 3.12 remained queued.
 
 E-BUILD-004 latest readback for `47842317604`: Ubuntu x86_64/Python 3.12, Ubuntu ARM64/Python 3.12, Ubuntu 22.04/Python 3.10 and Windows/Python 3.12 completed successfully; macOS-15/Python 3.12 remained queued. Commit `999accd` local final gates passed: transport contract, 61/61 export, signature audit, isolated wheel, 86 tests with loopback.
+
+## E-SYNC-001 — upstream synchronization check
+
+Checked 2026-12-07 Asia/Shanghai. `origin/main` remains `9a1b5bc81cef798cada10c64d74e336563324535`, unchanged from the pinned baseline. `source-reconstruction` is `668b3b12ed1a235ff3ad59315fd0dd332d1416f4` before this documentation change. `git diff origin/main..source-reconstruction --stat` reports the reconstruction-only implementation and maintenance files; no upstream file update required. Next check must fetch `origin/main` and record both SHAs before evaluating changes.
