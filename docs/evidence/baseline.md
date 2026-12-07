@@ -648,3 +648,5 @@ E-TRANS-041 update: origin_key lowercases hostname while preserving a trailing d
 E-TRANS-041 update: origin_key requires a clean HTTPS URL without userinfo or fragment, matching pseudo-header authority/path validation and preventing pool partitions from encoding hidden credentials or fragments.
 
 E-TRANS-041 update: origin_key excludes path and query by design; URLs differing only in path/query share the same origin partition, while fragments are rejected before key construction.
+
+E-TRANS-041 update: IPv6 origin keys normalize implicit and explicit HTTPS port 443 to the same `(https, host, 443)` tuple; bracket syntax is removed from the stored hostname key.

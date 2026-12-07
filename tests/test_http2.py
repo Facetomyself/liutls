@@ -235,6 +235,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for url in ('', 'https://', 'https://example.test:99999/'):
             with self.subTest(url=url), self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
 
+    def test_origin_key_ipv6_default_port_normalization(self):
+        from liutls._http2 import Http2Transport
+        self.assertEqual(Http2Transport.origin_key('https://[::1]/'),('https','::1',443))
+        self.assertEqual(Http2Transport.origin_key('https://[::1]:443/'),('https','::1',443))
+
     def test_origin_key_normalizes_default_https_port(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('https://example.test/path'), ('https','example.test',443))
