@@ -214,3 +214,4 @@
 | HTTP/2 pool clean URL | E-TRANS-041，origin key 夹具 | 已验证 userinfo/fragment 拒绝、与 pseudo-header URL 边界一致 |
 | HTTP/2 pool query partition | E-TRANS-041，origin key 夹具 | 已验证 path/query 不影响 origin key，fragment 仍拒绝 |
 | HTTP/2 pool IPv6 default port | E-TRANS-041，origin key 夹具 | 已验证隐式/显式 443 与 IPv6 authority key 一致 |
+| HTTP/2 pool IPv6 非默认端口 | E-TRANS-041，origin key 夹具 | 已验证 bracketed IPv6 host 与 explicit port 稳定保留 |
