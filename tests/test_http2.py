@@ -133,6 +133,11 @@ class Http2CapabilityTests(unittest.TestCase):
         proxy='http://proxy'; profile='profile'; key=Http2Transport.pool_key('https://example.test/',proxy=proxy,profile=profile)
         proxy='http://changed'; profile='changed'; self.assertEqual(key[3:],('http://proxy','profile'))
 
+    def test_pool_key_works_in_dict_and_set(self):
+        from liutls._http2 import Http2Transport
+        key=Http2Transport.pool_key('https://example.test/',profile='p'); table={key:'connection'}
+        self.assertEqual(table[Http2Transport.pool_key('https://example.test/',profile='p')],'connection'); self.assertEqual(len({key}),1)
+
     def test_pool_key_is_immutable_tuple(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/')

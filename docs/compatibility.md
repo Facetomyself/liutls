@@ -247,3 +247,4 @@
 | HTTP/2 pool 全维矩阵 | E-TRANS-041，key 矩阵夹具 | 已验证 verify/CA/proxy/Profile 四维二值组合 16 keys 全部独立 |
 | HTTP/2 pool matrix 诊断排序 | E-TRANS-041，key 诊断夹具 | 已验证混合 None/string key 通过 stable repr 排序输出 |
 | HTTP/2 pool key 重复构造 | E-TRANS-041，key 夹具 | 已验证相同规范输入重复构造 equality 稳定 |
+| HTTP/2 pool key hash map | E-TRANS-041，dict/set 夹具 | 已验证 key 可作 dict/set key、重复构造 hash/equality 一致 |

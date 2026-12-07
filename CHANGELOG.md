@@ -259,3 +259,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool verify/CA/proxy/Profile 全维 16-key 矩阵回归。
 - 记录 HTTP/2 pool matrix 混合 key 诊断排序边界。
 - 增加 HTTP/2 pool key 重复构造一致性回归。
+- 增加 HTTP/2 pool key dict/set hash 使用回归。
