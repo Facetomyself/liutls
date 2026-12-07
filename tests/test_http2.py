@@ -244,6 +244,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         with self.assertRaises(ConnectionError): _public_headers([('x-big','a'*65530),('x-more','b')])
 
+    def test_public_header_filter_normalizes_names_lowercase(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([('X-Name','value')]), [('x-name','value')])
+
     def test_public_header_filter_decodes_h2_byte_pairs_losslessly(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(b':status',b'200'),(b'x-name',bytes([99,97,102,233]))]), [('x-name','café')])

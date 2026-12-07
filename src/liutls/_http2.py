@@ -29,6 +29,7 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
     for key, value in headers:
         if isinstance(key, bytes): key=key.decode('latin-1')
         if key.startswith(':'): continue
+        key = key.lower()
         if any(ord(char) < 32 and char not in '\t' for char in key): raise ConnectionError('Invalid HTTP/2 response header name')
         if isinstance(value, bytes): value=value.decode('latin-1')
         if any(ord(char) in (0,10,13) for char in value): raise ConnectionError('Invalid HTTP/2 response header value')

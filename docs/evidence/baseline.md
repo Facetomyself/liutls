@@ -376,3 +376,5 @@ Public response-header conversion rejects control bytes in field names except HT
 The public header conversion applies a 65,536-byte combined Latin-1 name/value budget and raises ConnectionError when exceeded. This bounds reconstruction memory at the Response boundary; native h2 decoder limits and original-wheel values remain separate unknowns.
 
 E-TRANS-033 update: public header conversion now enforces both a 8,192-byte per-field budget and the 65,536-byte aggregate budget. The per-field check runs after byte decoding and pseudo-header filtering.
+
+E-TRANS-029 update: ordinary HTTP/2 public field names are lowercased after byte decoding and before validation/size accounting, matching HTTP/2 lowercase header semantics.
