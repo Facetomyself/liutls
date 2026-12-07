@@ -205,6 +205,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=[])
 
+    def test_origin_key_rejects_malformed_urls(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for url in ('', 'https://', 'https://example.test:99999/'):
+            with self.subTest(url=url), self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
+
     def test_origin_key_normalizes_default_https_port(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('https://example.test/path'), ('https','example.test',443))

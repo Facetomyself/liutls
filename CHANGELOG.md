@@ -219,3 +219,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool Profile identity 255 字符上限回归。
 - 增加 HTTP/2 pool verify bool 类型边界回归。
 - 增加 HTTP/2 pool CA key 类型边界回归。
+- 增加 HTTP/2 pool origin key malformed URL 拒绝回归。

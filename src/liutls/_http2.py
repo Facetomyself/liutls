@@ -157,8 +157,11 @@ class Http2Transport:
     def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock(); self._origins = set(); self.last_close_reason = None
     @staticmethod
     def origin_key(url):
-        parsed = urlsplit(url)
-        return str(parsed.scheme).lower(), parsed.hostname.lower() if parsed.hostname else None, parsed.port or 443
+        try: parsed = urlsplit(url); host = parsed.hostname; port = parsed.port
+        except ValueError as error: raise ConnectionError('Invalid HTTP/2 origin key URL') from error
+        if not parsed.scheme or not host: raise ConnectionError('HTTP/2 origin key requires scheme and host')
+        if port is not None and not 1 <= port <= 65535: raise ConnectionError('Invalid HTTP/2 origin key port')
+        return str(parsed.scheme).lower(), host.lower(), port or 443
 
     @staticmethod
     def pool_key(url, verify=True, ca_bundle_path=None, proxy=None, profile=None):

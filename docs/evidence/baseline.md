@@ -636,3 +636,5 @@ E-TRANS-041 update: visible ASCII Profile identities up to 255 characters are ac
 E-TRANS-041 update: pool_key requires a real bool verify partition; integer, string and None values are rejected rather than coerced through truthiness.
 
 E-TRANS-041 update: pool_key accepts CA bundle path as string or None only; PathLike and arbitrary objects are rejected before partition hashing to keep key representation explicit.
+
+E-TRANS-041 update: origin_key rejects missing scheme/host, malformed ports and urlsplit ValueError before returning a pool partition; it never emits a partial None origin key.
