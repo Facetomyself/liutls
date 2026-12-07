@@ -242,3 +242,7 @@ E-BUILD-004 latest hosted run `47837736726`: Linux ARM64, Windows and Ubuntu x86
 E-TRANS-010 HTTP/2 setup errors: TLS context setup maps OS/value errors to SSLError; TCP connect timeout and socket errors map to ConnectTimeout. Socket ownership enters the active set only after successful connect, and the existing finalizer closes it after later handshake/stream errors.
 
 E-TRANS-010 read timeout: socket timeout while waiting for HTTP/2 frames maps to the public ReadTimeout class; other receive OSErrors map to ConnectionError. The test injects a timeout after successful ALPN and confirms connection cleanup.
+
+E-TRANS-010 multi-frame DATA acceptance: the HTTP/2 loopback sends a 60,000-byte response in 16,384-byte DATA frames, requiring client frame aggregation and acknowledgements. `stream=True` returns the complete body through the public stream interface.
+
+E-TRANS-010 multi-frame DATA acceptance: loopback sends 60,000 bytes in 16,384-byte DATA frames. The client aggregates all frames into the buffered/stream response. This vector stays below the initial flow-control window; explicit WINDOW_UPDATE/backpressure scheduling remains pending.

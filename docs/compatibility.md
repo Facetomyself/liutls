@@ -57,3 +57,5 @@
 | 可选协议依赖 | E-BUILD-004 | `http2` / `http3` extra 和 CI 固定版本已登记；Python 3.10 CI 安装协议依赖；HTTP/3 完整实现待验 |
 | HTTP/2 连接错误映射 | E-TRANS-010，边界实现 | TLS 配置与 TCP 连接错误已分层映射；读取超时与原包差分待验 |
 | HTTP/2 读取超时 | E-TRANS-010，模拟 socket | 已验证 frame receive timeout 到 `ReadTimeout` 的映射和连接清理；真实线路差分待验 |
+| HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合、窗口确认和公开流读取；持续背压与原包差分待验 |
+| HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合与公开流读取；WINDOW_UPDATE/持续背压与原包差分待验 |
