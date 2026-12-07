@@ -65,7 +65,9 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
     for key, value in headers or ():
         if value is None: continue
         key=str(key).lower(); value=str(value)
-        if key.startswith(':') or any(ord(c)<32 and c not in '\\t' for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
+        if key.startswith(':'):
+            raise ConnectionError('HTTP/2 request pseudo-headers are transport-owned')
+        if any(ord(c)<32 and c not in '\\t' for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
         if any(ord(c) in (0,10,13) for c in value): raise ConnectionError('Invalid HTTP/2 request header value')
         field_bytes=len(key.encode('latin-1'))+len(value.encode('latin-1'))
         if field_bytes>max_field_bytes or total+field_bytes>max_bytes: raise ConnectionError('HTTP/2 request headers exceed size limit')

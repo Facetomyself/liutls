@@ -110,3 +110,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 提取 HTTP/2 pseudo-header 派生逻辑并验证 URL 与方法来源。
 - 提取 HTTP/2 请求体分帧 helper，避免一次 send_data 触发帧大小错误。
 - 增加 HTTP/2 请求体零窗口 fail-closed 回归。
+- 拒绝用户传入 HTTP/2 请求伪头，保持 transport 生成字段唯一。

@@ -394,3 +394,5 @@ E-TRANS-034 update: repeated ordinary request fields retain input order; entries
 Request bodies are split by the negotiated h2 outbound frame size and available stream window. A zero-length body ends the stream explicitly; exhausted window raises a reconstructed ConnectionError instead of leaking h2 FlowControlError.
 
 E-TRANS-036 update: zero outbound flow window fails closed before any `send_data` call, returning reconstructed ConnectionError. Automatic wait/retry on WINDOW_UPDATE is explicitly pending.
+
+E-TRANS-035 update: user-provided request pseudo-header names are rejected by `_request_headers`; method, authority, scheme and path remain transport-owned and are generated from request arguments.
