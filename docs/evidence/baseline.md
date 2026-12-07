@@ -90,3 +90,7 @@ Pinned `liutls/models.py:131–219,364–389` specifies fields before files, ord
 ## E-API-005 — buffered response adapter
 
 Pinned W2 `liutls/models.py:39–100,439–629,653–706,886–911` defines TLS metadata, response construction, header folding, status, redirect metadata and decoding. `tests/test_buffered_response.py` exercises synthetic core responses. Encoding detection uses deterministic UTF-8/Latin-1 fallback rather than optional detector packages. Streaming, cookie conversion and runtime comparison remain pending.
+
+## E-API-006 — stream ownership and decoding
+
+Pinned W2 `liutls/models.py:611–650,708–911` separates buffering from single-use iteration, handles incremental Unicode decoding, and releases the stream in cleanup. `tests/test_streaming_response.py` covers sync and async fake transports, cancellation during a pending read, and callback ownership. The reconstruction acquires the stream when iteration starts and propagates explicit iterator closure through its internal generators. Original-wheel runtime and server backpressure remain unverified.

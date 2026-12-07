@@ -1,4 +1,4 @@
-"""Buffered response adapter; independent of the native transport."""
+"""Buffered and streaming response adapter for transport results."""
 import codecs
 from dataclasses import dataclass
 from datetime import timedelta
@@ -9,7 +9,7 @@ import re
 from typing import Optional
 from urllib.parse import urljoin
 
-from .exceptions import HTTPError, JSONDecodeError
+from .exceptions import HTTPError, JSONDecodeError, StreamConsumedError
 from .structures import CaseInsensitiveDict
 
 
@@ -65,12 +65,12 @@ class Response:
         self.elapsed = timedelta()
         self.http_version = 'HTTP/1.1'
         self._content = b''
+        self._stream = None
+        self._consumed = False
         self._close_callback = None
 
     @classmethod
     def from_core(cls, core_resp, request=None, close_callback=None):
-        if getattr(core_resp, 'stream', None) is not None:
-            raise NotImplementedError('Streaming response adapter is pending')
         if getattr(core_resp, 'cookies', None):
             raise NotImplementedError('Core cookie conversion is pending')
         response = cls()
@@ -89,7 +89,8 @@ class Response:
         for key, value in response.raw_headers:
             response.headers[key] = f'{response.headers[key]}, {value}' if key in response.headers else value
         response.encoding = _charset(response.headers.get('content-type') or '')
-        response._content = bytes(getattr(core_resp, 'content', None) or b'')
+        response._stream = response.raw = getattr(core_resp, 'stream', None)
+        response._content = None if response._stream is not None else bytes(getattr(core_resp, 'content', None) or b'')
         response._close_callback = close_callback
         response.history = [cls.from_core(item, request) for item in (getattr(core_resp, 'history', None) or ())]
         if response.is_redirect:
@@ -123,10 +124,138 @@ class Response:
 
     @property
     def content(self):
+        if self._content is None:
+            if self._consumed:
+                raise RuntimeError('The content for this response was already consumed')
+            self._content = b''.join(self.iter_content(None))
         return self._content
 
     async def aread(self):
-        return self.content
+        if self._content is None:
+            if self._consumed:
+                raise RuntimeError('The content for this response was already consumed')
+            self._content = b''.join([chunk async for chunk in self.aiter_content(None)])
+        return self._content
+
+    @staticmethod
+    def _validate_chunk_size(size):
+        if size is not None and not isinstance(size, int):
+            raise TypeError(f'chunk_size must be an int or None, got {type(size).__name__}')
+        if size is not None and size <= 0:
+            raise ValueError('chunk_size must be a positive integer')
+
+    def _decoder(self, enabled):
+        if not enabled:
+            return None
+        try:
+            factory = codecs.getincrementaldecoder(self.encoding or 'utf-8')
+        except LookupError:
+            factory = codecs.getincrementaldecoder('utf-8')
+        return factory(errors='replace')
+
+    def _buffered_chunks(self, size):
+        body = self._content or b''
+        if body:
+            width = size or len(body)
+            for start in range(0, len(body), width):
+                yield body[start:start + width]
+
+    def _claim_stream(self):
+        if self._consumed:
+            raise StreamConsumedError()
+        self._consumed = True
+        return self._stream
+
+    def _sync_chunks(self, size):
+        if self._content is not None:
+            yield from self._buffered_chunks(size)
+            return
+        stream = self._claim_stream()
+        buffer = bytearray()
+        try:
+            while stream is not None and (chunk := stream.next_chunk()) is not None:
+                yield from _rechunk(buffer, chunk, size)
+            if buffer:
+                yield bytes(buffer)
+        finally:
+            self.close()
+
+    async def _async_chunks(self, size):
+        if self._content is not None:
+            for chunk in self._buffered_chunks(size):
+                yield chunk
+            return
+        stream = self._claim_stream()
+        buffer = bytearray()
+        try:
+            while stream is not None and (chunk := await stream.anext_chunk()) is not None:
+                for output in _rechunk(buffer, chunk, size):
+                    yield output
+            if buffer:
+                yield bytes(buffer)
+        finally:
+            self.close()
+
+    def iter_content(self, chunk_size=1, decode_unicode=False):
+        self._validate_chunk_size(chunk_size)
+        if self._content is None and self._consumed:
+            raise StreamConsumedError()
+        return self._iter_content(chunk_size, decode_unicode)
+
+    def _iter_content(self, chunk_size, decode_unicode):
+        decoder = self._decoder(decode_unicode)
+        source = self._sync_chunks(chunk_size)
+        try:
+            for chunk in source:
+                out = decoder.decode(chunk) if decoder else chunk
+                if out:
+                    yield out
+            if decoder and (tail := decoder.decode(b'', final=True)):
+                yield tail
+        finally:
+            source.close()
+
+    async def aiter_content(self, chunk_size=1, decode_unicode=False):
+        self._validate_chunk_size(chunk_size)
+        decoder = self._decoder(decode_unicode)
+        source = self._async_chunks(chunk_size)
+        try:
+            async for chunk in source:
+                out = decoder.decode(chunk) if decoder else chunk
+                if out:
+                    yield out
+            if decoder and (tail := decoder.decode(b'', final=True)):
+                yield tail
+        finally:
+            await source.aclose()
+
+    def iter_lines(self, chunk_size=512, decode_unicode=False, delimiter=None):
+        pending = None
+        source = self.iter_content(chunk_size, decode_unicode)
+        try:
+            for chunk in source:
+                lines, pending = _split_lines(chunk, pending, delimiter)
+                yield from lines
+            if pending is not None:
+                yield pending
+        finally:
+            source.close()
+
+    async def aiter_lines(self, chunk_size=512, decode_unicode=False, delimiter=None):
+        pending = None
+        source = self.aiter_content(chunk_size, decode_unicode)
+        try:
+            async for chunk in source:
+                lines, pending = _split_lines(chunk, pending, delimiter)
+                for line in lines:
+                    yield line
+            if pending is not None:
+                yield pending
+        finally:
+            await source.aclose()
+
+    def __iter__(self):
+        return self.iter_content(128)
 
     @property
     def apparent_encoding(self):
@@ -172,13 +301,21 @@ class Response:
             raise HTTPError(f'{self.status_code} {category} Error: {self.reason} for url: {self.url}', response=self)
 
     def close(self):
-        callback = self._close_callback
-        self._close_callback = None
+        stream, callback = self._stream, self._close_callback
+        self.raw = self._stream = self._close_callback = None
+        if stream is not None:
+            try:
+                stream.close()
+            except Exception:
+                pass
         if callback is not None:
             try:
                 callback()
             except Exception:
                 pass
+
+    def __del__(self):
+        self.close()
 
     async def aclose(self):
         self.close()
@@ -194,3 +331,24 @@ class Response:
 
     async def __aexit__(self, *args):
         await self.aclose()
+
+
+def _rechunk(buffer, chunk, size):
+    if not chunk:
+        return
+    if size is None:
+        yield chunk
+        return
+    buffer.extend(chunk)
+    end = len(buffer) - len(buffer) % size
+    for start in range(0, end, size):
+        yield bytes(buffer[start:start + size])
+    del buffer[:end]
+
+
+def _split_lines(chunk, pending, delimiter):
+    if pending is not None:
+        chunk = pending + chunk
+    lines = chunk.split(delimiter) if delimiter else chunk.splitlines()
+    carry = lines.pop() if lines and lines[-1] and chunk and lines[-1][-1] == chunk[-1] else None
+    return lines, carry
