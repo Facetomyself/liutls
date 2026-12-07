@@ -370,3 +370,7 @@ The response parser requires exactly one `:status` in the initial header block a
 ## E-TRANS-032 — HTTP/2 response header controls
 
 Public response-header conversion rejects control bytes in field names except HTAB, and rejects NUL/CR/LF in values. Pseudo-fields are filtered first; accepted byte names/values are Latin-1 decoded.
+
+## E-TRANS-033 — HTTP/2 response header size limit
+
+The public header conversion applies a 65,536-byte combined Latin-1 name/value budget and raises ConnectionError when exceeded. This bounds reconstruction memory at the Response boundary; native h2 decoder limits and original-wheel values remain separate unknowns.

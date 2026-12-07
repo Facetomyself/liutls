@@ -24,14 +24,16 @@ class _BufferedBody:
     def close(self): self._closed = True; self._chunks.clear()
 
 
-def _public_headers(headers):
-    result=[]
+def _public_headers(headers, max_bytes=65536):
+    result=[]; total=0
     for key, value in headers:
         if isinstance(key, bytes): key=key.decode('latin-1')
         if key.startswith(':'): continue
         if any(ord(char) < 32 and char not in '\t' for char in key): raise ConnectionError('Invalid HTTP/2 response header name')
         if isinstance(value, bytes): value=value.decode('latin-1')
         if any(ord(char) in (0,10,13) for char in value): raise ConnectionError('Invalid HTTP/2 response header value')
+        total += len(key.encode('latin-1')) + len(value.encode('latin-1'))
+        if total > max_bytes: raise ConnectionError('HTTP/2 response headers exceed size limit')
         result.append((str(key), str(value)))
     return result
 
