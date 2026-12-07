@@ -20,3 +20,7 @@ HTTP 正向代理的回环用例：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m 
 CONNECT 回环回归与普通正向代理共用 `test_proxy_loopback.py`；HTTPS 用例另需 OpenSSL CLI。
 
 HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_framing_loopback.py -v`。
+
+### Wheel 构建验收
+
+执行 `python3 tools/check_wheel.py`。工具复制源码和构建配置到临时目录，使用本机已安装的 pip、setuptools 和 wheel 离线构建，检查归档成员、隔离安装和导入路径，并打印产物 SHA-256。增加构建输入时同步更新工具的输入列表。

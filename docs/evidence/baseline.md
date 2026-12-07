@@ -170,3 +170,7 @@ E-TRANS-009 loopback acceptance: `tests/test_framing_loopback.py` verifies early
 ## E-API-011 — HTTP version normalization
 
 Pinned `liutls/sessions.py:29–48,62–68` defines canonical protocol modes. Tests compare alias behavior against all four wheel ASTs and verify constructor and request dispatch. HTTP/2 and HTTP/3 names identify API choices; actual higher-protocol transport remains pending.
+
+## E-BUILD-001 — isolated wheel smoke check
+
+`python3 tools/check_wheel.py` builds from an explicit set of packaging inputs, verifies the ZIP and package inventory, installs into a separate directory, and checks import origin, version metadata and offline request preparation. Local run: CPython 3.10.12, setuptools 59.6.0, wheel 0.37.1. This measures installability, not byte-for-byte reproducibility or cross-platform conformance.

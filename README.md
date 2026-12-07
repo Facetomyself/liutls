@@ -271,3 +271,5 @@ with liutls.Session(timeout=(5.0, 30.0)) as s:
 问题反馈可以联系 **cherished-89**，或者扫码进群：
 
 <img src="./assets/feedback_group_qr.png" alt="liutls 问题反馈群二维码" width="260" />
+
+重建版 wheel 的离线构建与隔离安装验收入口：`python3 tools/check_wheel.py`。
