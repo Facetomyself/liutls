@@ -282,3 +282,7 @@ Both `proxy=` and scheme-specific `proxies` now have regression coverage for `ht
 `Http2Transport.close()` is idempotent, atomically detaches active sockets, and rejects new requests after closure. Socket registration and removal are protected by a reentrant lock. The current request path still creates one direct connection per request; native-style pooling and ticket reuse remain pending.
 
 E-TRANS-012 limitation update: an attempted >65,535-byte server fixture did not complete because the experimental server-side h2 state machine did not advance its response window correctly. The fixture was restored to the last passing 30,000-byte vector. No client capability claim is made for the failed experiment; a dedicated server flow-control harness is still required.
+
+## E-TRANS-015 — HTTP/2 raw socket ownership
+
+The adapter retains the raw socket separately from the TLS-wrapped object. TLS wrap failure closes both references and removes both from the active set; close-before-registration closes the newly created socket and rejects the request. Two regression fixtures cover these ownership paths.

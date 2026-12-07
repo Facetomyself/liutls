@@ -52,3 +52,28 @@ class Http2CapabilityTests(unittest.TestCase):
             transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,
                                    proxies=None,verify=True,ca_bundle_path=None,
                                    connect_timeout_ms=None,read_timeout_ms=None)
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_tls_wrap_failure_closes_and_unregisters_raw_socket(self, create, context_factory):
+        from liutls._http2 import Http2Transport
+        raw=create.return_value; context_factory.return_value.wrap_socket.side_effect=OSError('fixture TLS failure')
+        transport=Http2Transport()
+        with self.assertRaises(OSError):
+            transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,
+                                   proxies=None,verify=True,ca_bundle_path=None,
+                                   connect_timeout_ms=None,read_timeout_ms=None)
+        raw.close.assert_called_once_with(); self.assertEqual(transport._sockets,set())
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_close_during_connect_closes_new_socket(self, create, context_factory):
+        from liutls._http2 import Http2Transport
+        raw=create.return_value; transport=Http2Transport()
+        # Establish a closed transport before a newly opened socket is registered.
+        transport.close()
+        with self.assertRaises(ConnectionError):
+            transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,
+                                   proxies=None,verify=True,ca_bundle_path=None,
+                                   connect_timeout_ms=None,read_timeout_ms=None)
+        raw.close.assert_called_once_with(); self.assertEqual(transport._sockets,set())

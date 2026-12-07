@@ -53,6 +53,7 @@ class Http2Transport:
             if self._closed:
                 sock.close(); raise ConnectionError('HTTP/2 transport is closed')
             self._sockets.add(sock)
+        raw_sock = sock
         try:
             sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
             if sock.selected_alpn_protocol() != 'h2':
@@ -88,7 +89,12 @@ class Http2Transport:
         finally:
             try: sock.close()
             finally:
-                with self._lock: self._sockets.discard(sock)
+                if sock is not raw_sock:
+                    try: raw_sock.close()
+                    except OSError: pass
+                with self._lock:
+                    self._sockets.discard(raw_sock)
+                    self._sockets.discard(sock)
     async def request_async(self, **kwargs):
         import asyncio
         return await asyncio.to_thread(self.request_sync, **kwargs)
