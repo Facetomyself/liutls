@@ -171,3 +171,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 Content-Length 与 trailers 边界回归。
 - 增加 HTTP/2 空 body 与非零 Content-Length 截断边界回归。
 - 增加 HTTP/2 多帧 DATA Content-Length 合计回归。
+- 增加 HTTP/2 空 DATA frame 与 Content-Length 合计回归。

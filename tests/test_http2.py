@@ -458,6 +458,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for value in ('-1',' 3','3 ','３'):
             with self.subTest(value=value), self.assertRaises(ConnectionError): _validate_content_length([('content-length',value)],3)
 
+    def test_content_length_ignores_empty_data_chunks(self):
+        from liutls._http2 import _validate_content_length
+        chunks=[b'',b'abc',b'',b'def',b'']
+        _validate_content_length([('content-length','6')],sum(map(len,chunks)))
+
     def test_content_length_matches_sum_of_multiple_data_chunks(self):
         from liutls._http2 import _validate_content_length
         _validate_content_length([('content-length','6')],len(b'abc')+len(b'def'))

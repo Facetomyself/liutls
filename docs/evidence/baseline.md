@@ -534,3 +534,5 @@ E-TRANS-040 update: Content-Length validation uses initial response headers and 
 E-TRANS-040 update: a nonzero Content-Length against zero aggregated DATA bytes is rejected, covering peer EOF/empty-body mismatch after stream completion.
 
 E-TRANS-040 update: Content-Length compares against the sum of all collected DATA chunks, not individual frame sizes; multi-frame aggregate consistency is covered by helper regression.
+
+E-TRANS-040 update: zero-length DATA events contribute zero bytes to Content-Length aggregation and do not by themselves end the target stream; StreamEnded remains the completion event.
