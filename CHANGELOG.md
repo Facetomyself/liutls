@@ -256,3 +256,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool proxy 显式端口差异回归。
 - 增加 HTTP/2 pool proxy scheme 分区回归。
 - 增加 HTTP/2 pool proxy None/empty/http/socks5 组合矩阵回归。
+- 增加 HTTP/2 pool verify/CA/proxy/Profile 全维 16-key 矩阵回归。

@@ -710,3 +710,5 @@ E-TRANS-041 update: normalized proxy key strings preserve explicit port differen
 E-TRANS-041 update: proxy scheme participates in pool identity; `http://proxy` and `socks5://proxy` remain distinct, while scheme casing normalizes.
 
 E-TRANS-041 update: proxy partition matrix distinguishes None, explicit empty token, HTTP proxy scheme and SOCKS5 proxy scheme; all four generate distinct keys.
+
+E-TRANS-041 update: full 2x2x2x2 matrix over verify, CA path, proxy token and Profile identity produces 16 distinct immutable pool keys.

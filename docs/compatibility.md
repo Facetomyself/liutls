@@ -244,3 +244,4 @@
 | HTTP/2 pool proxy port | E-TRANS-041，key 夹具 | 已验证显式 proxy port 差异生成不同 key |
 | HTTP/2 pool proxy scheme | E-TRANS-041，key 夹具 | 已验证 http/socks5 分区差异、scheme casing 归一化 |
 | HTTP/2 pool proxy key matrix | E-TRANS-041，key 矩阵夹具 | 已验证 None/empty/http/socks5 四种 proxy partition distinct |
+| HTTP/2 pool 全维矩阵 | E-TRANS-041，key 矩阵夹具 | 已验证 verify/CA/proxy/Profile 四维二值组合 16 keys 全部独立 |
