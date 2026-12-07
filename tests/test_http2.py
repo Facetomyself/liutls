@@ -32,3 +32,13 @@ class Http2CapabilityTests(unittest.TestCase):
             with self.assertRaisesRegex(Exception, 'ALPN'):
                 client.get('https://example.test')
         raw.close.assert_called_once_with()
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_read_timeout_maps_to_public_error(self, create, context_factory):
+        from socket import timeout
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='h2'; wrapped.recv.side_effect=timeout('fixture')
+        with Session(http_version='h2',trust_env=False) as client:
+            with self.assertRaises(Exception) as error: client.get('https://example.test')
+        self.assertIn('timeout', type(error.exception).__name__.lower()); raw.close.assert_called_once_with()

@@ -61,7 +61,12 @@ class Http2Transport:
             if body is not None: connection.send_data(stream_id, body, end_stream=True)
             sock.sendall(connection.data_to_send()); status=0; response_headers=[]; chunks=[]; started=monotonic(); ended=False
             while not ended:
-                data=sock.recv(65536)
+                try:
+                    data=sock.recv(65536)
+                except (TimeoutError, socket.timeout) as error:
+                    raise ReadTimeout(str(error)) from error
+                except OSError as error:
+                    raise ConnectionError(str(error)) from error
                 if not data: raise ConnectionError('HTTP/2 peer closed before stream end')
                 for event in connection.receive_data(data):
                     if isinstance(event, ResponseReceived): response_headers=list(event.headers); status=int(dict(event.headers).get(':status','0'))
