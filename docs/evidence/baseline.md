@@ -434,3 +434,5 @@ E-TRANS-035 update: authority derivation now rejects non-visible ASCII authority
 E-TRANS-035 update: HTTPS default port 443 is removed from `:authority`; explicit non-default ports remain. Bracketed IPv6 authorities follow the same effective-port rule.
 
 E-TRANS-038 update: the pseudo-header path rejects a raw fragment delimiter even when a synthetic parsed object leaves it in the path field; encoded ``%23` remains data and is preserved.
+
+E-TRANS-038 update: encoded path/query octets such as `%2F` and `%23` are preserved byte-for-byte in `:path`; the reconstruction does not decode and re-encode the URI before h2 transmission.
