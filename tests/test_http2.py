@@ -232,6 +232,10 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(response_headers[0],(':status','200'))
         self.assertEqual(response_headers[-1],('x-finish','yes'))
 
+    def test_public_header_filter_removes_pseudo_fields_in_mixed_order(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([(':status','200'),('x-a','1'),(':authority','x'),('x-b','2')]), [('x-a','1'),('x-b','2')])
+
     def test_trailer_pseudo_headers_are_filtered(self):
         from h2.events import TrailersReceived
         event=TrailersReceived(stream_id=1); event.headers=[(':status','500'),('x-end','yes')]
