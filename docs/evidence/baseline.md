@@ -684,3 +684,5 @@ E-TRANS-041 update: pool_key captures normalized scalar partition values at cons
 E-TRANS-041 update: normalized CA bundle path is captured as an immutable scalar in pool_key; later caller variable replacement cannot affect the key.
 
 E-TRANS-041 update: origin_key validates scheme and hostname visible-ASCII shape; the synthetic parser fixture covers control characters that Python urlsplit may sanitize before transport code receives them.
+
+E-TRANS-041 update: origin_key rejects synthetic parsed URL objects whose netloc does not contain the parsed hostname or contains userinfo, preventing inconsistent origin partitions.
