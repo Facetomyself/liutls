@@ -1,4 +1,4 @@
-"""Direct HTTP/1.1 transport powered by the Python standard library."""
+"""Standard-library HTTP/1.1 transport."""
 import asyncio
 from copy import copy
 from email.message import Message
@@ -89,7 +89,7 @@ class _Body:
 
 
 class Http1Transport:
-    """Direct-only baseline; unsupported routing fails before connecting."""
+    """HTTP/1.1 transport with explicit routing and no direct fallback."""
 
     def __init__(self):
         self._lock = RLock()
@@ -203,8 +203,20 @@ class Http1Transport:
     def _request_once(self, *, method, url, headers, body, cookies, proxies, connect_timeout_ms,
                       read_timeout_ms, verify, ca_bundle_path, cert, stream, http_version, **options):
         parsed = urlsplit(url)
+        proxy = None
         if proxies and any(k != 'no' and v for k, v in proxies.items()):
-            raise ProxyError('Proxy routing requires an explicit transport adapter')
+            address = proxies.get(parsed.scheme) or proxies.get('all')
+            if parsed.scheme != 'http' or not address:
+                raise ProxyError('This route requires a proxy transport adapter')
+            try:
+                proxy = urlsplit(address)
+                valid = (proxy.scheme == 'http' and proxy.hostname and proxy.path in {'', '/'}
+                         and proxy.username is None and not proxy.query and not proxy.fragment
+                         and (proxy.port is None or proxy.port > 0))
+            except ValueError:
+                valid = False
+            if not valid:
+                raise ProxyError('Expected an unauthenticated http:// proxy origin')
         if str(http_version).lower() not in {'auto', '1', '1.1', 'h1', 'http/1.1'}:
             raise NotImplementedError('The default transport implements HTTP/1.1')
         if cert is not None and parsed.scheme != 'https':
@@ -231,7 +243,8 @@ class Http1Transport:
             context.set_alpn_protocols(['http/1.1'])
             conn = http.client.HTTPSConnection(parsed.hostname, context=context, **opts)
         else:
-            conn = http.client.HTTPConnection(parsed.hostname, **opts)
+            peer = proxy if proxy is not None else parsed
+            conn = http.client.HTTPConnection(peer.hostname, **dict(opts, port=peer.port))
         with self._lock:
             if self._closed:
                 raise RuntimeError('Transport is closed')
@@ -248,7 +261,8 @@ class Http1Transport:
             if conn.sock is not None:
                 conn.sock.settimeout(None if read_timeout_ms is None else read_timeout_ms / 1000)
             tls_info = _tls_info(conn.sock) if parsed.scheme == 'https' else None
-            path = urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
+            authority = parsed.netloc.rsplit('@', 1)[-1]
+            path = urlunsplit(('http', authority, parsed.path or '/', parsed.query, '')) if proxy else urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
             conn.request(method, path, body=body, headers={k: v for k, v in (headers or ()) if v is not None})
             reply = conn.getresponse()
             result = SimpleNamespace(status_code=reply.status, reason=reply.reason, url=url,

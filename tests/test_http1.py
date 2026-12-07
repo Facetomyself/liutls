@@ -23,7 +23,7 @@ class Http1Tests(unittest.TestCase):
 
     @patch('liutls._http1.http.client.HTTPConnection')
     def test_proxy_settings_prevent_direct_connection(self, factory):
-        with Session(trust_env=False, proxy='http://proxy.test:8080') as client:
+        with Session(trust_env=False, proxy='socks5://proxy.test:8080') as client:
             with self.assertRaises(ProxyError):
                 client.get('http://example.test')
         factory.assert_not_called()

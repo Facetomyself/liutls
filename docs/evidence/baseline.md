@@ -146,3 +146,7 @@ E-TRANS-006 cross-origin acceptance: two loopback HTTPS listeners used separate 
 E-TRANS-005 CA setup failure: `tests/test_http1_tls.py` injects a missing CA file and verifies a public `SSLError` with its original cause before socket construction.
 
 E-API-008 timeout validation now rejects non-finite inputs and millisecond conversion overflow as ValueError. Regression vectors include NaN, infinity, tuple elements and large finite inputs whose conversion overflows. Socket-specific limits remain separate from normalization.
+
+## E-TRANS-007 — HTTP forward proxy routing
+
+For an HTTP destination, the reconstructed adapter selects the scheme-specific proxy before the `all` entry, connects to that peer, and sends an absolute-form request target without the fragment or URL userinfo. Mock fixtures check peer selection, target serialization, socket failure without direct retry, and early errors for unsupported schemes. HTTPS CONNECT and original-wheel runtime comparison remain pending.
