@@ -184,3 +184,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 可变 bytearray 请求体快照回归。
 - 增加 HTTP/2 memoryview backing buffer 生命周期隔离回归。
 - 增加 HTTP/2 immutable bytes 请求体稳定性回归。
+- 增加 HTTP/2 请求体 materialize 失败映射回归。

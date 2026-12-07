@@ -56,7 +56,8 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
 def _body_frames(connection, stream_id, body):
     if not isinstance(body, (bytes, bytearray, memoryview)):
         raise ConnectionError('HTTP/2 request body must be bytes-like')
-    data = bytes(body)
+    try: data = bytes(body)
+    except (TypeError, ValueError, BufferError) as error: raise ConnectionError('HTTP/2 request body could not be materialized') from error
     offset = 0
     while offset < len(data):
         window = connection.local_flow_control_window(stream_id)

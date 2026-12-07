@@ -271,6 +271,12 @@ class Http2CapabilityTests(unittest.TestCase):
         connection=Mock(); connection.local_flow_control_window.return_value=2; connection.max_outbound_frame_size=2
         _body_frames(connection,1,body); self.assertEqual(connection.send_data.call_args.args[1],b'ac')
 
+    def test_body_frames_materialization_failure_maps_to_connection_error(self):
+        from liutls._http2 import _body_frames
+        backing=bytearray(b'x'); broken=memoryview(backing); broken.release()
+        with self.assertRaises(ConnectionError) as error: _body_frames(None,1,broken)
+        self.assertIsInstance(error.exception.__cause__,ValueError)
+
     def test_body_frames_reject_non_bytes_body(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

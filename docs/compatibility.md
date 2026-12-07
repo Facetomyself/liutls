@@ -172,3 +172,4 @@
 | HTTP/2 可变 body 快照 | E-TRANS-036，body framing 夹具 | 已验证 bytearray 修改不影响已生成的 DATA payload |
 | HTTP/2 memoryview 生命周期 | E-TRANS-036，body framing 夹具 | 已验证 backing buffer 修改不影响已生成 payload |
 | HTTP/2 immutable bytes body | E-TRANS-036，body framing 夹具 | 已验证 bytes 稳定传输；可变 buffer 快照语义独立覆盖 |
+| HTTP/2 body materialize 错误 | E-TRANS-036，body framing 夹具 | 已验证 released memoryview/转换失败映射为 ConnectionError |

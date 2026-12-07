@@ -560,3 +560,5 @@ E-TRANS-036 update: `_body_frames` snapshots mutable bytearray/memoryview input 
 E-TRANS-036 update: memoryview bodies are materialized before scheduling; mutations to the backing buffer after framing do not affect queued DATA bytes.
 
 E-TRANS-036 update: immutable bytes bodies are passed through the same bytes-like framing path and remain stable; mutable bytearray/memoryview inputs are explicitly materialized, as covered by earlier snapshot regressions.
+
+E-TRANS-036 update: bytes-like materialization failures (including released memoryview) map to ConnectionError before flow-window access, with the underlying ValueError/BufferError retained as cause when provided.
