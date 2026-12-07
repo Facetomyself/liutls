@@ -652,3 +652,5 @@ E-TRANS-041 update: origin_key excludes path and query by design; URLs differing
 E-TRANS-041 update: IPv6 origin keys normalize implicit and explicit HTTPS port 443 to the same `(https, host, 443)` tuple; bracket syntax is removed from the stored hostname key.
 
 E-TRANS-041 update: bracketed IPv6 origin with nondefault port stores unbracketed hostname plus explicit port (`https`, `::1`, `8443`), keeping nondefault endpoint identity distinct.
+
+E-TRANS-041 update: origin_key preserves trailing-dot host identity; `example.test` and `example.test.` are distinct pool partitions because DNS canonicalization is outside this boundary.

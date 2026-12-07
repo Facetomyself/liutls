@@ -209,6 +209,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('https://[::1]:8443/'),('https','::1',8443))
 
+    def test_origin_key_trailing_dot_is_distinct(self):
+        from liutls._http2 import Http2Transport
+        self.assertNotEqual(Http2Transport.origin_key('https://example.test/'), Http2Transport.origin_key('https://example.test./'))
+
     def test_origin_key_preserves_trailing_dot_while_lowering_case(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('HTTPS://EXAMPLE.TEST./'),('https','example.test.',443))
