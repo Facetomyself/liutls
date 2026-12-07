@@ -112,3 +112,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 请求体零窗口 fail-closed 回归。
 - 拒绝用户传入 HTTP/2 请求伪头，保持 transport 生成字段唯一。
 - 拒绝 HTTP/2 请求中的 hop-by-hop 头，避免 HTTP/1.1 语义泄漏。
+- 对 HTTP/2 响应侧同步过滤 hop-by-hop 字段。

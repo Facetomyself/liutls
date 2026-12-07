@@ -400,3 +400,7 @@ E-TRANS-035 update: user-provided request pseudo-header names are rejected by `_
 ## E-TRANS-037 — HTTP/2 hop-by-hop request headers
 
 The request header boundary rejects Connection, Keep-Alive, Proxy-Connection, Transfer-Encoding and Upgrade. These HTTP/1.1 hop-by-hop fields cannot enter the h2 header block.
+
+## E-TRANS-037 update — HTTP/2 response hop-by-hop fields
+
+The public response converter drops Connection, Keep-Alive, Proxy-Connection, Transfer-Encoding, Upgrade and Trailer fields after pseudo-header filtering. Ordinary end-to-end fields remain ordered and bounded.
