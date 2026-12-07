@@ -97,3 +97,4 @@
 | HTTP/2 请求头校验 | E-TRANS-034，纯转换夹具 | 已验证小写化、伪头/控制字符拒绝和双重大小上限 |
 | HTTP/2 请求头顺序与删除 | E-TRANS-034，纯转换夹具 | 已验证重复头保序、None 值剔除、伪头由 transport 生成 |
 | HTTP/2 伪头构造 | E-TRANS-035，纯 URL 转换夹具 | 已验证方法大写、authority/ scheme/path 派生及 fragment 排除 |
+| HTTP/2 请求体分帧 | E-TRANS-036，纯 h2 connection 夹具 | 已验证按窗口/最大帧分块和空 body 结束；持续窗口更新发送待验 |

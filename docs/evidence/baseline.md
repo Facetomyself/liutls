@@ -388,3 +388,7 @@ E-TRANS-034 update: repeated ordinary request fields retain input order; entries
 ## E-TRANS-035 — HTTP/2 pseudo-header derivation
 
 `:method`, `:authority`, `:scheme`, and `:path` are built from the normalized request method and parsed URL. The fragment is excluded; user-supplied ordinary headers cannot override these transport-generated pseudo-fields.
+
+## E-TRANS-036 — HTTP/2 request body framing
+
+Request bodies are split by the negotiated h2 outbound frame size and available stream window. A zero-length body ends the stream explicitly; exhausted window raises a reconstructed ConnectionError instead of leaking h2 FlowControlError.

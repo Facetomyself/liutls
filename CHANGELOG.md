@@ -108,3 +108,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 提取 HTTP/2 请求头规范化与大小校验，阻断非法头进入 h2 编码器。
 - 保留 HTTP/2 重复请求头顺序并剔除 None 删除项。
 - 提取 HTTP/2 pseudo-header 派生逻辑并验证 URL 与方法来源。
+- 提取 HTTP/2 请求体分帧 helper，避免一次 send_data 触发帧大小错误。
