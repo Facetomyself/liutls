@@ -69,3 +69,14 @@ class Http1TlsTests(unittest.TestCase):
         with Session(trust_env=False, cert='identity.pem') as client, self.assertRaises(SSLError):
             client.get('https://fixture.test/')
         factory.assert_not_called()
+
+    @patch('liutls._http1.ssl.create_default_context')
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_ca_load_failure_preserves_cause_before_socket_creation(self, factory, make_context):
+        failure = FileNotFoundError('fixture CA')
+        make_context.side_effect = failure
+        with Session(trust_env=False, verify='fixture-ca.pem') as client, self.assertRaises(SSLError) as error:
+            client.get('https://fixture.test/')
+        self.assertIs(error.exception.__cause__, failure)
+        make_context.assert_called_once_with(cafile='fixture-ca.pem')
+        factory.assert_not_called()

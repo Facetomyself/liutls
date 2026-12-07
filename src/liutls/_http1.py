@@ -213,7 +213,10 @@ class Http1Transport:
             raise InvalidURL('A valid HTTP origin is required')
         opts = {'port': parsed.port, 'timeout': None if connect_timeout_ms is None else connect_timeout_ms / 1000}
         if parsed.scheme == 'https':
-            context = ssl.create_default_context(cafile=ca_bundle_path)
+            try:
+                context = ssl.create_default_context(cafile=ca_bundle_path)
+            except (OSError, ValueError) as error:
+                raise SSLError('Could not load the configured CA trust store') from error
             if not verify:
                 context.check_hostname = False
                 context.verify_mode = ssl.CERT_NONE

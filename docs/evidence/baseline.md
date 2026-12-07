@@ -142,3 +142,5 @@ The HTTP/1.1 adapter loads a combined PEM or a certificate/key pair before const
 E-TRANS-006 repeatable acceptance: `tests/test_tls_loopback.py` generates separate ephemeral server and client identities. On CPython 3.10.12 / OpenSSL 3.0.2 the loopback server required client authentication, received zero requests from the unauthenticated call, and observed the expected client certificate subject on the authenticated call. Cross-origin certificate isolation remains covered by mocked TLS connections.
 
 E-TRANS-006 cross-origin acceptance: two loopback HTTPS listeners used separate ports. The first required the client certificate; the redirect target requested it optionally and trusted the same client certificate. The first observed the expected subject, the target reported no peer certificate, and the final HTTP response was 200 with one 302 history entry. CPython 3.10.12 / OpenSSL 3.0.2. Scope: direct HTTPS, port change, reconstructed client.
+
+E-TRANS-005 CA setup failure: `tests/test_http1_tls.py` injects a missing CA file and verifies a public `SSLError` with its original cause before socket construction.
