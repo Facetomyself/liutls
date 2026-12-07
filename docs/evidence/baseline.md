@@ -556,3 +556,5 @@ E-TRANS-036 update: bytearray and memoryview request bodies are converted to byt
 E-TRANS-036 update: non-contiguous memoryview bodies are materialized with `bytes()` before h2 framing; a strided view produces the expected selected-byte payload.
 
 E-TRANS-036 update: `_body_frames` snapshots mutable bytearray/memoryview input with `bytes()` before frame scheduling; caller mutations after the call do not alter queued DATA payloads.
+
+E-TRANS-036 update: memoryview bodies are materialized before scheduling; mutations to the backing buffer after framing do not affect queued DATA bytes.
