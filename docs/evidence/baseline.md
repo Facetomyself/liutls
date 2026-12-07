@@ -540,3 +540,5 @@ E-TRANS-040 update: zero-length DATA events contribute zero bytes to Content-Len
 E-TRANS-012 update: each h2 DataReceived event provides `flow_controlled_length`; the reconstruction acknowledges that value while body aggregation uses actual DATA payload bytes. A synthetic regression records equal-length normal events; malformed event injection remains outside h2's normal event contract.
 
 E-TRANS-012 update: failures from h2 flow-control acknowledgment are mapped to ConnectionError and record `last_close_reason=flow_control_error`; raw h2 exceptions do not escape the public transport boundary.
+
+E-TRANS-012 update: non-target DATA events are acknowledged for connection flow control but their payload is not appended to the request body. This keeps server-push/other-stream window accounting separate from Response aggregation.

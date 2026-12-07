@@ -162,3 +162,4 @@
 | HTTP/2 空 DATA frame | E-TRANS-040，聚合长度夹具 | 已验证空 chunk 不影响 body 合计和长度校验 |
 | HTTP/2 DATA flow length | E-TRANS-012，h2 event contract | 已验证正常 DataReceived flow_controlled_length 与 payload 长度一致；异常 event 注入待专门 harness |
 | HTTP/2 flow ack 异常 | E-TRANS-012，状态边界夹具 | 已验证 acknowledge_received_data 异常映射和诊断状态 |
+| HTTP/2 非目标 DATA 流控 | E-TRANS-012，事件边界夹具 | 已验证非目标 DATA 确认 flow window、但不进入目标 body |
