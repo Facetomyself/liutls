@@ -29,3 +29,4 @@
 | HTTP/1.1 Cookie 删除同步 | E-TRANS-004，模拟逐跳回执 | 已验证 Max-Age=0、路径隔离、下一跳与公开容器同步；原包差分待验 |
 | HTTPS 信任校验与 TLS 元数据 | E-TRANS-005，模拟与本地回环 | 已验证 CA 信任、主机名校验、TLS 版本、密码套件及 ALPN；会话复用和原包差分待验 |
 | HTTPS 回环复验 | E-TRANS-005 | 通过 `LIUTLS_LOOPBACK=1` 复现，默认离线套件跳过 |
+| HTTPS 客户端证书 | E-TRANS-006，模拟 TLS 边界 | 已验证 PEM 加载、加载失败与跨源身份隔离；真实双向 TLS 待验 |

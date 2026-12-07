@@ -41,3 +41,5 @@ HTTP/1.1 适配器管理线路 Cookie；每跳按当前 URL 计算请求头并�
 HTTPS 直连由标准库 TLS 实现；适配器在握手后采集协商元数据并交给 `TlsInfo`。
 
 `tests/test_tls_loopback.py` 使用临时证书及回环服务器，独立验证默认 HTTPS 适配器的信任与握手行为。
+
+HTTPS 适配器加载调用方配置的 PEM 客户端证书；跨源重定向清除客户端身份配置。

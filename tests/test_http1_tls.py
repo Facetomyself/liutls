@@ -36,3 +36,36 @@ class Http1TlsTests(unittest.TestCase):
             client.get('https://fixture.test/')
         connection.request.assert_not_called()
         connection.close.assert_called_once_with()
+
+    @patch('liutls._http1.ssl.create_default_context')
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_client_identity_is_loaded_only_for_initial_origin(self, factory, make_context):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+
+        first, second = Mock(), Mock()
+        factory.side_effect = [first, second]
+        for connection, status, headers in [(first, 302, [('Location', 'https://other.test/')]),
+                                            (second, 200, [])]:
+            connection.sock = None
+            connection.getresponse.return_value = SimpleNamespace(
+                status=status, reason='', version=11, getheaders=lambda headers=headers: headers,
+                read=lambda: b'',
+            )
+        a, b = Mock(), Mock()
+        make_context.side_effect = [a, b]
+        with Session(trust_env=False, cert=('identity.pem', 'key.pem')) as client:
+            self.assertEqual(client.get('https://fixture.test/').status_code, 200)
+        args = a.load_cert_chain.call_args
+        self.assertEqual(args.args, ('identity.pem', 'key.pem'))
+        self.assertEqual(args.kwargs['password'](), '')
+        b.load_cert_chain.assert_not_called()
+        self.assertEqual([c.args[0] for c in factory.call_args_list], ['fixture.test', 'other.test'])
+
+    @patch('liutls._http1.ssl.create_default_context')
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_certificate_load_error_precedes_socket_creation(self, factory, make_context):
+        make_context.return_value.load_cert_chain.side_effect = FileNotFoundError('fixture')
+        with Session(trust_env=False, cert='identity.pem') as client, self.assertRaises(SSLError):
+            client.get('https://fixture.test/')
+        factory.assert_not_called()

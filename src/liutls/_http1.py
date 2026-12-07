@@ -49,6 +49,7 @@ def _redirect_options(options, status, target):
         result['body'] = None
     if _origin(options['url']) != _origin(target):
         excluded.update(_ORIGIN_HEADERS)
+        result['cert'] = None
     result['headers'] = [(key, value) for key, value in (options['headers'] or ())
                          if key.lower() not in excluded]
     return result
@@ -206,8 +207,8 @@ class Http1Transport:
             raise ProxyError('Proxy routing requires an explicit transport adapter')
         if str(http_version).lower() not in {'auto', '1', '1.1', 'h1', 'http/1.1'}:
             raise NotImplementedError('The default transport implements HTTP/1.1')
-        if cert is not None:
-            raise NotImplementedError('The default transport client certificate handling is pending')
+        if cert is not None and parsed.scheme != 'https':
+            raise InvalidURL('Client certificates require an HTTPS origin')
         if parsed.scheme not in {'http', 'https'} or not parsed.hostname:
             raise InvalidURL('A valid HTTP origin is required')
         opts = {'port': parsed.port, 'timeout': None if connect_timeout_ms is None else connect_timeout_ms / 1000}
@@ -216,6 +217,14 @@ class Http1Transport:
             if not verify:
                 context.check_hostname = False
                 context.verify_mode = ssl.CERT_NONE
+            if cert is not None:
+                if isinstance(cert, tuple) and len(cert) != 2:
+                    raise ValueError('cert must be a PEM path or a pair of PEM paths')
+                certfile, keyfile = cert if isinstance(cert, tuple) else (cert, None)
+                try:
+                    context.load_cert_chain(certfile, keyfile, password=lambda: '')
+                except (OSError, ValueError) as error:
+                    raise SSLError('Could not load the configured client certificate') from error
             context.set_alpn_protocols(['http/1.1'])
             conn = http.client.HTTPSConnection(parsed.hostname, context=context, **opts)
         else:
