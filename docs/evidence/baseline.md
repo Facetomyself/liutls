@@ -264,3 +264,11 @@ Checked 2026-12-07 Asia/Shanghai. `origin/main` remains `9a1b5bc81cef798cada10c6
 ## E-TRANS-012 — HTTP/2 flow-control acknowledgment
 
 The client acknowledges each DataReceived event with `acknowledge_received_data`; the loopback server responds in flow-window-sized chunks and waits for client WINDOW_UPDATE before continuing. The stable vector transfers 30,000 bytes across multiple DATA frames. Larger bodies and sustained asynchronous backpressure remain pending.
+
+## E-SYNC-003 — upstream check after flow-control work
+
+Checked 2026-12-07 Asia/Shanghai at reconstruction `b17805da94118f346584f956ff802f1a1415df77`: after `git fetch origin main`, upstream remains pinned at `9a1b5bc81cef798cada10c64d74e336563324535`; no upstream delta.
+
+## E-TRANS-012 verification update
+
+The multi-frame flow-control vector passed with the full loopback suite. Local gates also passed transport-stub audit, public exports (61/61), signature audit, wheel build/install and baseline hashes.
