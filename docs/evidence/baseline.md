@@ -382,3 +382,5 @@ E-TRANS-029 update: ordinary HTTP/2 public field names are lowercased after byte
 ## E-TRANS-034 — HTTP/2 request header validation
 
 Outgoing request headers are lowercased, reject pseudo-fields and control characters, and use the same 8,192-byte per-field / 65,536-byte aggregate limits as response conversion. Values are normalized before h2 encoding.
+
+E-TRANS-034 update: repeated ordinary request fields retain input order; entries with `None` values are removed before serialization, matching wrapper-level header deletion behavior. Pseudo-fields remain exclusively transport-generated.

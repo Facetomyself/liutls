@@ -44,6 +44,7 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
 def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
     result=[]; total=0
     for key, value in headers or ():
+        if value is None: continue
         key=str(key).lower(); value=str(value)
         if key.startswith(':') or any(ord(c)<32 and c not in '\\t' for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
         if any(ord(c) in (0,10,13) for c in value): raise ConnectionError('Invalid HTTP/2 request header value')

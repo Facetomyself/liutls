@@ -241,7 +241,7 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ConnectionError): _request_headers([('x\n','value')])
         with self.assertRaises(ConnectionError): _request_headers([('x','bad\rvalue')])
         with self.assertRaises(ConnectionError): _request_headers([('x','a'*8192)])
-        self.assertEqual(_request_headers([('X-Test','ok')]), [('x-test','ok')])
+        self.assertEqual(_request_headers([('X-Test','ok'),('x-test','again'),('remove',None)]), [('x-test','ok'),('x-test','again')])
 
     def test_public_header_filter_rejects_oversized_single_field(self):
         from liutls._http2 import _public_headers
