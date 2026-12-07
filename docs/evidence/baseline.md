@@ -614,3 +614,5 @@ E-TRANS-041 update: pool_key canonicalizes scheme/host casing and effective defa
 E-TRANS-041 update: pool_key preserves None versus empty-string CA bundle as distinct partition values; proxy and profile values remain explicit hashable partition inputs.
 
 E-TRANS-041 update: string proxy partition values are normalized by trim, lowercase and trailing-slash removal for key stability; non-string proxy values remain explicit hashable inputs.
+
+E-TRANS-041 update: string proxy partition values with control characters are rejected before hashability/key construction; normalized empty strings remain distinct explicit values unless caller passes None.

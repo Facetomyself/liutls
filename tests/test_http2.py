@@ -133,6 +133,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',True,None,'proxy','profile-a'))
         self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',True,None,None,'profile-b'))
 
+    def test_pool_key_rejects_control_proxy_string(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',proxy='http://proxy\n.test')
+
     def test_pool_key_normalizes_string_proxy(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('https://example.test/',proxy=' HTTP://Proxy.test/ '), Http2Transport.pool_key('https://example.test/',proxy='http://proxy.test'))

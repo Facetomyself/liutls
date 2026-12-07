@@ -163,7 +163,9 @@ class Http2Transport:
     @staticmethod
     def pool_key(url, verify=True, ca_bundle_path=None, proxy=None, profile=None):
         normalized_proxy = proxy
-        if isinstance(proxy,str): normalized_proxy=proxy.strip().lower().rstrip('/')
+        if isinstance(proxy,str):
+            normalized_proxy=proxy.strip().lower().rstrip('/')
+            if any(ord(char)<33 or ord(char)>126 for char in normalized_proxy): raise ConnectionError('Invalid HTTP/2 pool proxy key')
         key=(Http2Transport.origin_key(url), bool(verify), ca_bundle_path, normalized_proxy, profile)
         try: hash(key)
         except TypeError as error: raise ConnectionError('HTTP/2 pool key values must be hashable') from error
