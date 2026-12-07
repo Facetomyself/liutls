@@ -482,3 +482,5 @@ E-TRANS-032 update: response header size accounting now uses ASCII bytes for nam
 E-TRANS-037 update: Connection-nominated response field tokens must themselves be ASCII HTTP tokens. Invalid token lists raise ConnectionError before custom hop-by-hop removal proceeds.
 
 E-TRANS-037 update: fields nominated by Connection are removed before public field validation and size accounting, so their bytes do not consume the end-to-end response header budget.
+
+E-TRANS-037 update: Connection nominated tokens split on commas, trim surrounding optional whitespace and ignore empty entries; non-token characters still raise ConnectionError.
