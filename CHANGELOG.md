@@ -215,3 +215,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool CA whitespace-only 与 None 分区差异回归。
 - 增加 HTTP/2 pool string-valued enum Profile identity 规范化。
 - 增加 HTTP/2 pool 非字符串 enum Profile identity 拒绝回归。
+- 增加 HTTP/2 pool 非 ASCII Profile identity 拒绝回归。

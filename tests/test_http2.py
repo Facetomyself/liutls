@@ -156,6 +156,11 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertNotEqual(Http2Transport.pool_key('https://example.test/',True,None,None,None), Http2Transport.pool_key('https://example.test/',True,'',None,None))
 
+    def test_pool_key_rejects_nonascii_profile_identity(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile='配置')
+
     def test_pool_key_rejects_invalid_string_profile_identity(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport

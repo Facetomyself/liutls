@@ -628,3 +628,5 @@ E-TRANS-041 update: a whitespace-only CA path normalizes to empty string but rem
 E-TRANS-041 update: enum-like Profile values with a string `.value` normalize to that canonical string before pool key hashing; this avoids enum repr-based partition drift.
 
 E-TRANS-041 update: enum-like Profile values with non-string `.value` are rejected before pool key hashing; only canonical string identities participate in partition keys.
+
+E-TRANS-041 update: string Profile identities require visible ASCII for pool keys; non-ASCII display labels are rejected until a canonical serialization contract is defined.

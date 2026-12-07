@@ -203,3 +203,4 @@
 | HTTP/2 pool CA None/empty | E-TRANS-041，key 夹具 | 已验证 whitespace-only path -> empty 与 None 保持不同 key |
 | HTTP/2 pool enum Profile | E-TRANS-041，key 夹具 | 已验证 string-valued enum 与 canonical string identity 生成相同 key |
 | HTTP/2 pool 非字符串 enum Profile | E-TRANS-041，key 夹具 | 已验证非字符串 `.value` 拒绝、字符串 `.value` 归一化 |
+| HTTP/2 pool Profile 非 ASCII | E-TRANS-041，key 夹具 | 已验证非 ASCII identity 拒绝，避免未定义序列化分区 |
