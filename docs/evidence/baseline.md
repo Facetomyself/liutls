@@ -124,3 +124,7 @@ Pinned W2 `sessions.py:424–425` passes redirect options to the native transpor
 ## E-TRANS-003 — direct HTTP Cookie transport
 
 The reconstruction uses a stdlib CookieJar with host-only checks. Each hop extracts accepted response cookies and recomputes the outgoing header, honoring path and Secure. Caller-supplied cookies without a domain apply to the initial origin of each call. A scoped row without a leading dot is treated as host-only because the adapter row has no separate domain flag. Fake-hop fixtures plus a CPython loopback server passed. Response-side deletion propagation to the public jar, browser SameSite behavior and native parity remain open.
+
+## E-TRANS-004 — scoped Cookie removal
+
+The default adapter records removed `(domain, path, name)` keys by comparing the transport jar before and after extraction. The public session applies each hop in order without marking the jar dirty. The regression covers a Max-Age=0 redirect, retaining the root-path cookie while removing the scoped entry. The test uses synthetic replies; browser policy and original-wheel runtime parity remain open.

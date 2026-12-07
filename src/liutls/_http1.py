@@ -134,17 +134,15 @@ class Http1Transport:
             if name.lower() in {'set-cookie', 'set-cookie2'}:
                 message[name] = value
         if not message:
-            return []
+            return [], ()
         source = Request(url)
         with self._lock:
             before = {(c.domain, c.path, c.name): c for c in self._cookies}
             self._cookies.extract_cookies(SimpleNamespace(info=lambda: message), source)
-            accepted = []
-            for cookie in self._cookies:
-                previous = before.get((cookie.domain, cookie.path, cookie.name))
-                if cookie is not previous:
-                    accepted.append(cookie_to_core_dict(cookie))
-            return accepted
+            after = {(c.domain, c.path, c.name): c for c in self._cookies}
+            accepted = [cookie_to_core_dict(c) for key, c in after.items() if before.get(key) is not c]
+            removed = tuple(key for key in before if key not in after)
+            return accepted, removed
 
     def _release(self, conn):
         with self._lock:
@@ -169,7 +167,7 @@ class Http1Transport:
             cookie_header = self._cookie_header(options['url'], start, scoped, headers)
             actual = dict(options, headers=[*(headers or ()), ('Cookie', cookie_header)]) if cookie_header else options
             reply = self._request_once(**actual)
-            reply.cookies = self._extract_cookies(reply.url, reply.headers)
+            reply.cookies, reply.cookie_removals = self._extract_cookies(reply.url, reply.headers)
             location = next((value for key, value in reply.headers if key.lower() == 'location'), '')
             if not allow_redirects or reply.status_code not in _REDIRECT_CODES or not location:
                 reply.history = history

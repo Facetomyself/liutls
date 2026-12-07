@@ -62,6 +62,7 @@ class Response:
         self.raw = self.encoding = self.request = self.tls_info = self._next = None
         self.history = []
         self.cookies = RequestsCookieJar()
+        self._cookie_removals = ()
         self.elapsed = timedelta()
         self.http_version = 'HTTP/1.1'
         self._content = b''
@@ -84,6 +85,7 @@ class Response:
         for item in getattr(core_resp, 'cookies', None) or ():
             response.cookies.set_cookie(core_cookie_to_stdlib(item))
         response.cookies._dirty = response.cookies._cleared = False
+        response._cookie_removals = tuple(getattr(core_resp, 'cookie_removals', ()) or ())
         response.request = request
         response.tls_info = TlsInfo.from_core(getattr(core_resp, 'tls_info', None))
         response.raw_headers = list(core_resp.headers)

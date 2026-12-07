@@ -75,5 +75,10 @@ class CookieSync:
     def accept_response(self, response):
         from http.cookiejar import CookieJar
         for item in (*response.history, response):
+            for scope in getattr(item, '_cookie_removals', ()):
+                try:
+                    CookieJar.clear(self.jar, *scope)
+                except KeyError:
+                    pass
             for cookie in item.cookies:
                 CookieJar.set_cookie(self.jar, cookie)
