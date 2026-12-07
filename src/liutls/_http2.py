@@ -162,6 +162,7 @@ class Http2Transport:
 
     @staticmethod
     def pool_key(url, verify=True, ca_bundle_path=None, proxy=None, profile=None):
+        if not isinstance(verify,bool): raise ConnectionError('HTTP/2 pool verify partition must be bool')
         normalized_proxy = proxy
         if isinstance(proxy,str):
             normalized_proxy=proxy.strip().lower().rstrip('/')

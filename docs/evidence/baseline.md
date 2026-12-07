@@ -632,3 +632,5 @@ E-TRANS-041 update: enum-like Profile values with non-string `.value` are reject
 E-TRANS-041 update: string Profile identities require visible ASCII for pool keys; non-ASCII display labels are rejected until a canonical serialization contract is defined.
 
 E-TRANS-041 update: visible ASCII Profile identities up to 255 characters are accepted; 256 or more are rejected. Because the alphabet is ASCII, character and byte budgets coincide.
+
+E-TRANS-041 update: pool_key requires a real bool verify partition; integer, string and None values are rejected rather than coerced through truthiness.

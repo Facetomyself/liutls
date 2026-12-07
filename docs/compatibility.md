@@ -205,3 +205,4 @@
 | HTTP/2 pool 非字符串 enum Profile | E-TRANS-041，key 夹具 | 已验证非字符串 `.value` 拒绝、字符串 `.value` 归一化 |
 | HTTP/2 pool Profile 非 ASCII | E-TRANS-041，key 夹具 | 已验证非 ASCII identity 拒绝，避免未定义序列化分区 |
 | HTTP/2 pool Profile length | E-TRANS-041，key 夹具 | 已验证 255 字符上限和超限拒绝 |
+| HTTP/2 pool verify 类型 | E-TRANS-041，key 夹具 | 已验证仅接受 bool，拒绝 int/string/None 隐式分区 |

@@ -188,6 +188,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('https://example.test/',profile='profile-a')[-1],'profile-a')
 
+    def test_pool_key_rejects_nonbool_verify(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for verify in (0,1,'true',None):
+            with self.subTest(verify=verify), self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',verify=verify)
+
     def test_pool_key_rejects_unhashable_partition_values(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
