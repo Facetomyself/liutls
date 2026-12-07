@@ -318,7 +318,51 @@ asyncio.run(ws_demo())
 
 ---
 
-## 四、问题反馈与交流
+## 四、Rust 直接调用
+
+除 Python 外，`liutls` 同时提供轻量级 **Rust SDK（`liutls`）**，基于预编译原生动态库运行，**无需本地编译 C/C++ 依赖**（~1.5s 编译完成），支持 macOS arm64、Linux x86_64/aarch64 与 Windows x86_64：
+
+```toml
+# 方式 1：从 crates.io 安装（构建时自动下载对应平台二进制并严格校验 SHA-256）
+[dependencies]
+liutls = "0.1"
+
+# 方式 2：从 GitHub 仓库直接依赖（已内置全平台动态库，支持离线构建）
+# liutls = { git = "https://github.com/cherished-liuxu/liutls.git" }
+```
+
+```rust
+use std::time::Duration;
+use liutls::Session;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let session = Session::builder()
+        .impersonate("safari_18_4_macos")
+        .http_version("auto")
+        .build()?;
+
+    let resp = session
+        .get("https://tls.peet.ws/api/all")
+        .header("Accept-Language", "zh-CN,zh;q=0.9")
+        .timeout(Duration::from_secs(10))
+        .send()?
+        .raise_for_status()?;
+    println!("status={} proto={} tls={:?}", resp.status_code, resp.http_version, resp.tls_info);
+
+    // Safari TLS WebSocket
+    let mut ws = session.ws_connect("wss://echo.websocket.events")?;
+    ws.send_text("hello from rust")?;
+    println!("{:?}", ws.recv_timeout(Duration::from_secs(5))?);
+    ws.close(1000, "bye")?;
+    Ok(())
+}
+```
+
+> 生产部署如需移动动态库路径，可通过环境变量 `LIUTLS_LIB_PATH=/path/to/libliutls.{dylib,so,dll}` 覆盖加载路径。
+
+---
+
+## 五、问题反馈与交流
 
 问题反馈可以联系 **cherished-89**，或者扫码进群：
 
