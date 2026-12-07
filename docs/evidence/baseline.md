@@ -566,3 +566,5 @@ E-TRANS-036 update: bytes-like materialization failures (including released memo
 E-TRANS-036 update: empty bytes, empty bytearray and empty memoryview all emit exactly one END_STREAM via the common body framing helper; no DATA frame is emitted.
 
 E-TRANS-036 update: a multidimensional memoryview that can be materialized to bytes enters the common snapshot path; unsupported/released views remain mapped to ConnectionError before flow access.
+
+E-TRANS-036 update: non-byte-format memoryviews are converted with Python `bytes(view)` semantics before framing; the resulting raw buffer bytes, rather than typed element formatting, are sent.
