@@ -44,3 +44,11 @@ class Http2CapabilityTests(unittest.TestCase):
         with Session(http_version='h2',trust_env=False) as client:
             with self.assertRaises(Exception) as error: client.get('https://example.test')
         self.assertIn('timeout', type(error.exception).__name__.lower()); raw.close.assert_called_once_with()
+
+    def test_close_is_idempotent_and_rejects_later_requests(self):
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport(); transport.close(); transport.close()
+        with self.assertRaises(ConnectionError):
+            transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,
+                                   proxies=None,verify=True,ca_bundle_path=None,
+                                   connect_timeout_ms=None,read_timeout_ms=None)

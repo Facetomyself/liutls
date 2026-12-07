@@ -63,3 +63,4 @@
 | 可重复上游 ref 审计 | E-SYNC-002，Git ref 与差异脚本 | pinned main 与 origin/main 一致；脚本已接入 CI |
 | HTTP/2 WINDOW_UPDATE | E-TRANS-012，本地 ALPN h2 服务 | 已验证 DATA 确认、窗口更新和多帧响应；持续背压、大体量和原包差分待验 |
 | HTTP/2 代理失败闭环 | E-TRANS-013，离线适配器夹具 | 已验证 proxy 与 proxies 配置在 h2 下提前报错且不直连；代理传输待实现 |
+| HTTP/2 传输生命周期 | E-TRANS-014，离线状态夹具 | 已验证幂等关闭、关闭后拒绝新请求和活动 socket 清理；连接池复用待验 |

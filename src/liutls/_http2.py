@@ -1,6 +1,7 @@
 """Minimal HTTP/2 transport seam using the optional hyper-h2 package."""
 import socket
 import ssl
+from threading import RLock
 from types import SimpleNamespace
 from time import monotonic
 from urllib.parse import urlsplit
@@ -25,11 +26,12 @@ class _BufferedBody:
 
 class Http2Transport:
     """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
-    def __init__(self): self._closed = False; self._sockets = set()
+    def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock()
     def close(self):
-        self._closed = True
-        for sock in list(self._sockets): sock.close()
-        self._sockets.clear()
+        with self._lock:
+            self._closed = True
+            sockets, self._sockets = list(self._sockets), set()
+        for sock in sockets: sock.close()
     def request_sync(self, *, method, url, headers, body, proxies, verify, ca_bundle_path,
                      connect_timeout_ms, read_timeout_ms, stream=False, **kwargs):
         if H2Connection is None: raise ImportError('HTTP/2 support requires the h2 package')
@@ -47,7 +49,10 @@ class Http2Transport:
             sock = socket.create_connection((parsed.hostname, parsed.port or 443), None if connect_timeout_ms is None else connect_timeout_ms / 1000)
         except (OSError, TimeoutError, socket.timeout) as error:
             raise ConnectTimeout(str(error)) from error
-        self._sockets.add(sock)
+        with self._lock:
+            if self._closed:
+                sock.close(); raise ConnectionError('HTTP/2 transport is closed')
+            self._sockets.add(sock)
         try:
             sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
             if sock.selected_alpn_protocol() != 'h2':
@@ -82,7 +87,8 @@ class Http2Transport:
             return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
-            finally: self._sockets.discard(sock)
+            finally:
+                with self._lock: self._sockets.discard(sock)
     async def request_async(self, **kwargs):
         import asyncio
         return await asyncio.to_thread(self.request_sync, **kwargs)

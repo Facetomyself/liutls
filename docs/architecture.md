@@ -69,3 +69,5 @@ CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源�
 HTTP/2 当前先完成缓冲 DATA 到公开 Response 流接口的适配，保留后续窗口和背压实现边界。
 
 HTTP/2 客户端对每个 DATA frame 发送流控确认；回环夹具按当前窗口分块发送响应。
+
+HTTP/2 传输对象用锁保护活动 socket 集合，关闭后拒绝新请求；当前保留每请求新连接的明确边界。

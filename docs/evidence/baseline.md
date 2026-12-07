@@ -276,3 +276,7 @@ The multi-frame flow-control vector passed with the full loopback suite. Local g
 ## E-TRANS-013 — HTTP/2 proxy fail-closed boundary
 
 Both `proxy=` and scheme-specific `proxies` now have regression coverage for `http_version=h2`. The adapter returns a ConnectionError before DNS or socket creation; it never silently falls back to HTTP/1.1 direct routing. CONNECT/HTTP2 proxy transport remains pending.
+
+## E-TRANS-014 — HTTP/2 transport lifecycle
+
+`Http2Transport.close()` is idempotent, atomically detaches active sockets, and rejects new requests after closure. Socket registration and removal are protected by a reentrant lock. The current request path still creates one direct connection per request; native-style pooling and ticket reuse remain pending.
