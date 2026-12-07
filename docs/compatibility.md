@@ -227,3 +227,4 @@
 | HTTP/2 pool Profile trim/空值 | E-TRANS-041，key 夹具 | 已验证 trim 规范化、空字符串拒绝、None absence 分区 |
 | HTTP/2 pool proxy/Profile trim 组合 | E-TRANS-041，key 夹具 | 已验证两个分区槽独立 trim、无跨槽碰撞 |
 | HTTP/2 pool proxy key/URL 边界 | E-TRANS-041，key 与 transport 分层 | pool key 保持 token 分区，proxy URL 语法由 transport 单独校验 |
+| HTTP/2 pool proxy None/empty token | E-TRANS-041，key 夹具 | 已验证 absence 与显式空 token 分区不同 |

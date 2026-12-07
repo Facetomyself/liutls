@@ -676,3 +676,5 @@ E-TRANS-041 update: Profile string identities trim before validation; whitespace
 E-TRANS-041 update: proxy strings and Profile strings normalize independently by trim; their normalized values occupy separate pool-key slots and remain independently partitioned.
 
 E-TRANS-041 correction: pool_key treats proxy as an auditable partition token and does not enforce URL syntax; actual proxy URL validation remains in the transport boundary. Empty/control string and hashability checks remain applicable.
+
+E-TRANS-041 update: pool proxy token None (absence) and explicit empty string remain distinct partition values; transport proxy parsing is a separate later boundary.
