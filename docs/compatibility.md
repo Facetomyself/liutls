@@ -194,3 +194,4 @@
 | HTTP/2 pool key 分区 | E-TRANS-041，纯 key 夹具 | 已验证 origin/TLS/CA/proxy/profile 差异隔离；实际连接复用待实现 |
 | HTTP/2 pool key hashability | E-TRANS-041，key 夹具 | 已验证不可哈希 Profile/proxy 分区值拒绝 |
 | HTTP/2 pool key origin 规范化 | E-TRANS-041，key 夹具 | 已验证 scheme/host 大小写与默认 443 归一化 |
+| HTTP/2 pool optional 分区值 | E-TRANS-041，key 夹具 | 已验证 None/空 CA 值隔离、proxy/Profile 显式参与 key |
