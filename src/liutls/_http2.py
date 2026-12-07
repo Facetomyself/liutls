@@ -166,9 +166,9 @@ class Http2Transport:
         if isinstance(proxy,str):
             normalized_proxy=proxy.strip().lower().rstrip('/')
             if any(ord(char)<33 or ord(char)>126 for char in normalized_proxy): raise ConnectionError('Invalid HTTP/2 pool proxy key')
-        normalized_profile=profile
-        if isinstance(profile,str):
-            normalized_profile=profile.strip()
+        normalized_profile=profile.value if hasattr(profile,'value') and isinstance(profile.value,str) else profile
+        if isinstance(normalized_profile,str):
+            normalized_profile=normalized_profile.strip()
             if not normalized_profile or len(normalized_profile)>255 or any(ord(char)<33 or ord(char)>126 for char in normalized_profile): raise ConnectionError('Invalid HTTP/2 pool profile key')
         normalized_ca = ca_bundle_path
         if isinstance(ca_bundle_path,str):

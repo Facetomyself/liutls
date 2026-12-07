@@ -162,6 +162,12 @@ class Http2CapabilityTests(unittest.TestCase):
         for profile in ('', 'bad\nprofile', 'x'*256):
             with self.subTest(profile=profile), self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=profile)
 
+    def test_pool_key_normalizes_enum_profile_identity(self):
+        from enum import Enum
+        from liutls._http2 import Http2Transport
+        class Profile(Enum): VALUE='profile-a'
+        self.assertEqual(Http2Transport.pool_key('https://example.test/',profile=Profile.VALUE), Http2Transport.pool_key('https://example.test/',profile='profile-a'))
+
     def test_pool_key_accepts_hashable_profile_identity(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('https://example.test/',profile='profile-a')[-1],'profile-a')
