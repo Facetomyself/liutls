@@ -169,3 +169,4 @@
 | HTTP/2 请求体类型 | E-TRANS-036，body framing 夹具 | 已验证 bytes-like 接受、文本/任意对象拒绝 |
 | HTTP/2 bytes-like body 内容 | E-TRANS-036，body framing 夹具 | 已验证 bytearray/memoryview 转 bytes 后 payload 保持一致 |
 | HTTP/2 非连续 memoryview body | E-TRANS-036，body framing 夹具 | 已验证 strided memoryview materialize 后 payload 正确 |
+| HTTP/2 可变 body 快照 | E-TRANS-036，body framing 夹具 | 已验证 bytearray 修改不影响已生成的 DATA payload |

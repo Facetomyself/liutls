@@ -181,3 +181,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 请求体 bytes-like 类型边界回归。
 - 增加 HTTP/2 bytearray/memoryview 请求体内容保持回归。
 - 增加 HTTP/2 非连续 memoryview 请求体回归。
+- 增加 HTTP/2 可变 bytearray 请求体快照回归。
