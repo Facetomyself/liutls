@@ -144,3 +144,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 修正 HTTP/2 Unicode 请求头按 UTF-8 字节计数，防止大小上限绕过。
 - 修正 HTTP/2 Unicode 响应头按 UTF-8 字节计数。
 - 增加 HTTP/2 Connection nominated token ASCII 校验。
+- 验证 HTTP/2 Connection nominated 字段不计入公共响应头大小预算。

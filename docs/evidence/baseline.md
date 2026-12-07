@@ -480,3 +480,5 @@ E-TRANS-034 update: request header size accounting now uses ASCII bytes for fiel
 E-TRANS-032 update: response header size accounting now uses ASCII bytes for names and UTF-8 bytes for decoded values; unencodable values become ConnectionError. Unicode values therefore obey the same per-field and aggregate limits as request values.
 
 E-TRANS-037 update: Connection-nominated response field tokens must themselves be ASCII HTTP tokens. Invalid token lists raise ConnectionError before custom hop-by-hop removal proceeds.
+
+E-TRANS-037 update: fields nominated by Connection are removed before public field validation and size accounting, so their bytes do not consume the end-to-end response header budget.
