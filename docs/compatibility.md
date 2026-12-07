@@ -219,3 +219,4 @@
 | HTTP/2 pool query/fragment 组合 | E-TRANS-041，origin key 夹具 | 已验证 query 忽略、fragment 拒绝 |
 | HTTP/2 pool TLS 分区组合 | E-TRANS-041，key 夹具 | 已验证 verify/CA 变化生成不同 pool key |
 | HTTP/2 pool proxy/Profile 分区 | E-TRANS-041，key 夹具 | 已验证 proxy route 与 Profile identity 变化分别隔离 pool key |
+| HTTP/2 pool key tuple shape | E-TRANS-041，key 夹具 | 已验证 key 五元组字段顺序与长度固定 |

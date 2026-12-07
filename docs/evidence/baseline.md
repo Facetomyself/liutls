@@ -660,3 +660,5 @@ E-TRANS-041 update: origin_key ignores path/query for origin partitioning but re
 E-TRANS-041 update: pool keys remain distinct when verify changes or when CA bundle changes from None to an explicit path; TLS trust configuration cannot cross-reuse a pool partition.
 
 E-TRANS-041 update: differing proxy routes and Profile identities produce distinct pool keys even when origin/TLS settings match; pool reuse cannot cross route or fingerprint identity.
+
+E-TRANS-041 update: pool_key returns a stable five-element tuple `(origin, verify, ca_bundle, proxy, profile)`; tuple order and arity are regression-checked for future pool-map integration.
