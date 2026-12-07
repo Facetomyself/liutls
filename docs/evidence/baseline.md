@@ -496,3 +496,5 @@ E-TRANS-037 update: Content-Length is an end-to-end response field and is preser
 E-TRANS-037 update: Content-Type and Content-Encoding remain public end-to-end response fields and pass through the same token/control/size validation as other ordinary fields.
 
 E-TRANS-037 update: ETag and Last-Modified remain public end-to-end response fields under the HTTP/2 converter; quote and date syntax are not rewritten at this layer.
+
+E-TRANS-037 update: Location remains an end-to-end response field; relative paths and percent-encoded query values pass through without transport rewriting. Redirect resolution belongs to the response/session layer.
