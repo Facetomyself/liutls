@@ -382,6 +382,12 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ConnectionError): _body_frames(connection,1,b'abcdef')
         self.assertEqual(connection.send_data.call_count,1)
 
+    def test_body_frames_follow_growing_window_sequence(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.side_effect=[2,4,4]; connection.max_outbound_frame_size=4
+        _body_frames(connection,1,b'abcdef'); self.assertEqual([call.args[1] for call in connection.send_data.call_args_list],[b'ab',b'cdef'])
+
     def test_body_frames_split_by_smaller_stream_window(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

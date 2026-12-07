@@ -588,3 +588,5 @@ E-TRANS-036 update: if the stream window becomes zero between request-body DATA 
 E-TRANS-036 update: body framing validates h2 flow-window and max-frame-size configuration types and ranges before `min()`; None, strings, negative windows and nonpositive frame sizes map to ConnectionError.
 
 E-TRANS-036 update: stream-window values None, negative, non-integer float and string are rejected alongside invalid max-frame-size values before any DATA frame is emitted.
+
+E-TRANS-036 update: body framing re-reads stream window per frame, so a growing window sequence allows larger subsequent DATA chunks while preserving body order and final END_STREAM.
