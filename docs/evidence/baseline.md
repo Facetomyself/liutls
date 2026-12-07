@@ -712,3 +712,5 @@ E-TRANS-041 update: proxy scheme participates in pool identity; `http://proxy` a
 E-TRANS-041 update: proxy partition matrix distinguishes None, explicit empty token, HTTP proxy scheme and SOCKS5 proxy scheme; all four generate distinct keys.
 
 E-TRANS-041 update: full 2x2x2x2 matrix over verify, CA path, proxy token and Profile identity produces 16 distinct immutable pool keys.
+
+E-TRANS-041 update: mixed None/string pool keys are not directly orderable; diagnostic comparisons must sort their stable `repr` strings. The key structure itself remains immutable and hashable.
