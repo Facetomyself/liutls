@@ -240,3 +240,4 @@
 | HTTP/2 pool key 维度正交性 | E-TRANS-041，key 矩阵夹具 | 已验证 TLS/CA/proxy/Profile 各单维变化均生成独立 key |
 | HTTP/2 pool proxy userinfo | E-TRANS-041，key 夹具 | 已验证 proxy URL userinfo/credentials 拒绝，避免进入 pool key |
 | HTTP/2 pool proxy query/fragment | E-TRANS-041，key 夹具 | 已验证 proxy token `?`/`#` delimiters 拒绝 |
+| HTTP/2 pool proxy authority 字符 | E-TRANS-041，key 夹具 | 已验证空格/不可见字符拒绝、transport URL 解析分层 |

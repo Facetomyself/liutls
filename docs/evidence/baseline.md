@@ -702,3 +702,5 @@ E-TRANS-041 update: changing verify, CA path, proxy route or Profile identity in
 E-TRANS-041 update: pool proxy key strings reject `@` userinfo so credentials never enter hashable/printable pool partition tokens; proxy authentication remains transport-layer configuration.
 
 E-TRANS-041 update: proxy pool key strings reject query/fragment delimiters in addition to userinfo and controls; route selection parameters stay outside the auditable proxy identity token.
+
+E-TRANS-041 update: proxy pool key strings reject spaces and other non-visible characters, keeping the normalized route token suitable for auditing; actual URL authority parsing remains transport-owned.
