@@ -17,3 +17,5 @@
 `src/liutls/structures.py` 独立实现映射契约。`pyproject.toml` 和 `setup.cfg` 将新实现打包为 `liutls-reconstruction`，导入名为 `liutls`；构建范围仅含 `src/`，参考 wheel 留在仓库，安装验证使用独立目标目录。
 
 `src/liutls/status_codes.py` 集中维护公开状态别名，`src/liutls/exceptions.py` 集中维护公开异常及请求上下文；两者由包入口统一导出。
+
+`src/liutls/models.py` 增加离线请求准备，独立于后续会话与传输；当前 multipart 入口显式报告待实现。

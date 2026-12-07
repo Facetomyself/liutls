@@ -78,3 +78,7 @@ The pinned W2 `liutls/structures.py:11–59` and `:62–76` define two independe
 ## E-API-002 — status aliases and exception API
 
 The public alias table at `liutls/structures.py:79` and its case registration are statically observed. `liutls/exceptions.py:9–127` supplies the direct base-class list and the request/response and JSON error methods. `tests/test_public_contracts.py` compares aliases and direct bases against the AST of all four archived wrappers, without executing them. Reconstruction-only tests cover response-to-request inheritance and JSON error coordinate serialization. Mapping actual transport failures to these classes remains pending.
+
+## E-API-003 — offline request preparation
+
+Pinned `liutls/models.py:103–128,222–226,229–436` describes URL parsing and query ordering, method and header normalization, body encoding, basic authentication, hook filtering, and copy behavior. The tests compare method names to all four archives via AST and exercise synthetic vectors against the reconstruction. Multipart, actual send behavior and original-wheel runtime parity remain pending.
