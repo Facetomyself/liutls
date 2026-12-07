@@ -59,3 +59,4 @@
 - 增加 HTTP/2 ALPN 协商检查，非 h2 时在发送 preface 前失败。
 - 固定 h2 与 aioquic 的可选依赖入口，并纳入 CI 安装步骤。
 - 根据 Python 3.9 托管回执调整可选协议依赖安装条件，保留核心矩阵验收。
+- 将不稳定的 Python 3.9 hosted unit job切换为 Ubuntu 22.04/Python 3.10，并保留包元数据的 3.9 下限。

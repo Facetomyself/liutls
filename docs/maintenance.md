@@ -27,7 +27,7 @@ HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unitt
 
 ### 跨平台 CI
 
-重建分支的 push 和面向该分支的 PR 触发 `.github/workflows/reconstruction.yml`。矩阵包含 Linux x86_64（Ubuntu 22.04/Python 3.9 与 ubuntu-latest/Python 3.12）、Linux ARM64、macOS ARM64（macos-15）和 Windows x64（Python 3.12）。每项运行样本校验、单元回归及隔离 wheel 验收；Linux x86_64/Python 3.12 额外运行回环用例。构建依赖版本在工作流中固定，矩阵结果以对应提交的 Actions 回执为准。
+重建分支的 push 和面向该分支的 PR 触发 `.github/workflows/reconstruction.yml`。矩阵包含 Linux x86_64（Ubuntu 22.04/Python 3.10 与 ubuntu-latest/Python 3.12）、Linux ARM64、macOS ARM64（macos-15）和 Windows x64（Python 3.12）。每项运行样本校验、单元回归及隔离 wheel 验收；Linux x86_64/Python 3.12 额外运行回环用例。构建依赖版本在工作流中固定，矩阵结果以对应提交的 Actions 回执为准。
 
 执行 `python3 tools/check_public_api.py` 生成四平台公开导出差异报告；更新公开 API 时同步核对该报告和兼容矩阵。
 
