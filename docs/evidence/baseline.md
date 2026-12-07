@@ -544,3 +544,5 @@ E-TRANS-012 update: failures from h2 flow-control acknowledgment are mapped to C
 E-TRANS-012 update: non-target DATA events are acknowledged for connection flow control but their payload is not appended to the request body. This keeps server-push/other-stream window accounting separate from Response aggregation.
 
 E-TRANS-036 update: an empty HTTP/2 request body emits exactly one END_STREAM via `end_stream`, without a zero-length DATA frame; nonempty bodies mark END_STREAM on their final DATA frame.
+
+E-TRANS-036 update: when request body length exactly equals both stream window and max outbound frame size, one DATA frame carries END_STREAM; no extra empty frame is emitted.

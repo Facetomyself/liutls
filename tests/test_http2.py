@@ -236,6 +236,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(':status','200'),('x-a','1'),(':authority','x'),('x-b','2')]), [('x-a','1'),('x-b','2')])
 
+    def test_body_frames_exact_window_ends_on_single_frame(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
+        _body_frames(connection,1,b'abcd'); connection.send_data.assert_called_once_with(1,b'abcd',end_stream=True)
+
     def test_body_frames_empty_ends_stream_once(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames
