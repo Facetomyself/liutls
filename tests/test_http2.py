@@ -122,6 +122,11 @@ class Http2CapabilityTests(unittest.TestCase):
                 self.assertTrue(transport._closed); self.assertEqual(transport.last_close_reason,'cancelled')
         asyncio.run(run())
 
+    def test_pool_key_tuple_has_stable_repr_for_strings(self):
+        from liutls._http2 import Http2Transport
+        key=Http2Transport.pool_key('https://example.test/',True,None,'http://proxy.test','profile')
+        self.assertEqual(repr(key),"(('https', 'example.test', 443), True, None, 'http://proxy.test', 'profile')")
+
     def test_pool_key_tuple_shape_is_stable(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/',True,None,None,'profile')

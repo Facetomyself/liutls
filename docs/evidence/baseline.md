@@ -662,3 +662,5 @@ E-TRANS-041 update: pool keys remain distinct when verify changes or when CA bun
 E-TRANS-041 update: differing proxy routes and Profile identities produce distinct pool keys even when origin/TLS settings match; pool reuse cannot cross route or fingerprint identity.
 
 E-TRANS-041 update: pool_key returns a stable five-element tuple `(origin, verify, ca_bundle, proxy, profile)`; tuple order and arity are regression-checked for future pool-map integration.
+
+E-TRANS-041 update: string-only pool_key representations are stable and do not depend on object repr; this makes diagnostics and serialized evidence comparable across runs.
