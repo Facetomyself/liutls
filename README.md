@@ -1,14 +1,22 @@
 # `liutls`
 
-高性能 **Safari 全栈指纹模拟 HTTP 客户端**（支持 TLS 1.2/1.3 + HTTP/2 + HTTP/3），在 Python 侧提供 **100% `requests` 风格 API**（支持一行 `import liutls as requests` 无缝替换）以及对等的异步高并发接口 `AsyncSession`。
+高性能 **Safari 全栈指纹模拟 HTTP & WebSocket 客户端**（支持 TLS 1.2/1.3 + HTTP/2 + HTTP/3 + WebSocket），在 Python 侧提供 **兼容 `requests` 主流 API 的接口**（支持 `Session`、`mTLS cert`、`mount`/`adapters`、`prepare_request`/`send` 及对等的异步高并发 `AsyncSession`）。
 
-本仓库提供 **macOS / Linux / Windows 预编译二进制 `.whl` 安装包** 与完整运行示例（`demo/`），支持 **Python 3.9 – 3.14**（`abi3-py39` 单包跨版本通用），开箱即用，无需本地配置编译环境。
+支持通过 **PyPI 一键 `pip install liutls`** 或下载本仓库 `wheels/` 目录的预编译二进制包安装，覆盖 **macOS / Linux / Windows** 与 **Python 3.9 – 3.14**（`abi3-py39` 单包跨版本通用），开箱即用，无需本地配置编译环境。
 
 ---
 
-## 一、快速安装（预编译 Wheel）
+## 一、快速安装
 
-从本仓库 `wheels/` 目录（或 Releases 页面）按平台选择对应的 `.whl` 文件，直接使用 `pip` 安装：
+### 方式 1：从 PyPI 直接安装（推荐）
+
+```bash
+pip install liutls
+```
+
+### 方式 2：从本仓库 `wheels/` 离线安装
+
+如需离线部署，可从本仓库 `wheels/` 目录按平台选择对应的 `.whl` 文件安装：
 
 | 操作系统与架构 | 对应 Wheel 文件名模式 | Python 版本 |
 | :--- | :--- | :--- |
@@ -103,6 +111,7 @@ python3 -c "import liutls; print(liutls.__version__, liutls._core.list_presets()
 - [`demo/02_async_concurrency.py`](./demo/02_async_concurrency.py)：`AsyncSession` 高并发与异步背压流式下载
 - [`demo/03_proxy_verify_redirects.py`](./demo/03_proxy_verify_redirects.py)：代理、零 UDP 泄漏守卫、证书校验、重定向与原位请求头融合
 - [`demo/04_custom_profile.py`](./demo/04_custom_profile.py)：多版本 Safari 预设切换与 `SafariProfile.override()` 深度微调
+- [`demo/05_websocket.py`](./demo/05_websocket.py)：Safari TLS 同步 `WebSocket` 与异步 `AsyncWebSocket` 通信示例
 
 ### 1. 零改动替换 `requests`
 
@@ -222,7 +231,7 @@ with liutls.Session(proxy="socks5h://user:pass@127.0.0.1:1080") as s:
     r = s.get("https://httpbin.org/ip")
 ```
 
-#### 证书校验、重定向、超时与流式下载
+#### 证书校验、mTLS 客户端证书、重定向、超时与流式下载
 
 ```python
 import liutls
@@ -231,6 +240,14 @@ import liutls
 r1 = liutls.get("https://httpbin.org/get", verify=True)
 r2 = liutls.get("https://localhost:8443/test", verify=False)
 r3 = liutls.get("https://internal.corp/api", verify="/path/to/ca.pem")
+
+# mTLS 双向认证客户端证书（支持单文件合并 PEM 或 (cert, key) 二元组，支持 HTTP/1.1、H2、H3 与 wss://）
+with liutls.Session(cert="/path/to/client_combined.pem", verify="/path/to/ca.pem") as s:
+    r_mtls = s.get("https://mtls.internal.corp/api")
+    r_mtls_alt = s.get(
+        "https://mtls.internal.corp/admin",
+        cert=("/path/to/admin.crt", "/path/to/admin.key"),
+    )
 
 # 重定向控制（跨域自动剥离 Authorization 与原域 Cookie）
 r4 = liutls.get("https://httpbin.org/redirect/2", allow_redirects=True, max_redirects=5)
@@ -244,12 +261,53 @@ with liutls.Session(timeout=(5.0, 30.0)) as s:
             process(chunk)  # noqa
 ```
 
+#### `Session` 适配器与底层发送接口（`mount` / `prepare_request` / `send`）
+
+支持 `Session.adapters`、`mount()`、`get_adapter()`、`prepare_request()`、`merge_environment_settings()`、`send()` 以及 `HTTPAdapter` / `BaseAdapter`：
+
+```python
+import liutls
+from liutls import Request, HTTPAdapter
+
+with liutls.Session(impersonate="safari_26_macos") as s:
+    s.mount("https://", HTTPAdapter(max_retries=2))
+
+    req = Request("GET", "https://httpbin.org/get", params={"k": "v"})
+    prepped = s.prepare_request(req)
+    env_cfg = s.merge_environment_settings(prepped.url, {}, False, True, None)
+    resp = s.send(prepped, timeout=(5.0, 15.0), **env_cfg)
+```
+
+#### Safari TLS WebSocket（`ws://` 与 `wss://`）
+
+支持同步 `WebSocket`（`liutls.ws_connect` / `Session.ws_connect`）与异步 `AsyncWebSocket`（`AsyncSession.ws_connect`，同时支持 `async with` 与 `await`），`wss://` 完整复用 Safari TLS 指纹、代理、Cookie 与 mTLS 客户端证书：
+
+```python
+import asyncio
+import liutls
+
+# 同步 WebSocket
+with liutls.Session(impersonate="safari_26_macos") as s:
+    with s.ws_connect("wss://echo.websocket.events") as ws:
+        ws.send_str("hello liutls")
+        print(ws.recv(timeout=5.0), ws.tls_info)
+
+# 异步 AsyncWebSocket
+async def ws_demo():
+    async with liutls.AsyncSession(impersonate="safari_26_macos") as s:
+        async with s.ws_connect("wss://echo.websocket.events") as ws:
+            await ws.send_json({"client": "liutls"})
+            print(await ws.recv(timeout=5.0))
+
+asyncio.run(ws_demo())
+```
+
 #### 异常处理（兼容 `requests.exceptions`）
 
 所有异常均继承自 `liutls.exceptions.RequestException`（即 `IOError`）：
 
 - `HTTPError`（`resp.raise_for_status()`）
-- `ConnectionError` $\rightarrow$ `ProxyError`、`SSLError`、`QuicProtocolError`、`ConnectTimeout`
+- `ConnectionError` $\rightarrow$ `ProxyError`、`SSLError`、`QuicProtocolError`、`WebSocketError`、`ConnectTimeout`
 - `Timeout` $\rightarrow$ `ConnectTimeout`、`ReadTimeout`
 - `TooManyRedirects`、`ContentDecodingError`、`JSONDecodeError`、`InvalidURL`、`InvalidHeader`、`StreamConsumedError`
 
@@ -264,4 +322,4 @@ with liutls.Session(timeout=(5.0, 30.0)) as s:
 
 问题反馈可以联系 **cherished-89**，或者扫码进群：
 
-<img src="./assets/feedback_group_qr.png" alt="liutls 问题反馈群二维码" width="260" />
+<img src="https://raw.githubusercontent.com/cherished-liuxu/liutls/main/assets/feedback_group_qr.png" alt="liutls 问题反馈群二维码" width="260" />
