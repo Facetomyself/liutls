@@ -69,3 +69,4 @@
 | HTTP/2 TLS wrap 异常 | E-TRANS-016，模拟 TLS 边界 | 已验证 ssl 错误到 `SSLError` 的映射、异常链和原始 socket 清理 |
 | HTTP/2 frame 发送错误 | E-TRANS-017，模拟 socket | 已验证 preface 写入失败映射、异常链和 socket 清理 |
 | HTTP/2 TLS socket 所有权交换 | E-TRANS-018，模拟并发边界 | 已验证 raw TCP 到 SSLSocket 的原子替换、失败清理和关闭对象覆盖 |
+| HTTP/2 异步取消 | E-TRANS-019，异步状态夹具 | 已验证取消关闭传输并重新抛出 CancelledError；线程内请求中止通道待验 |

@@ -298,3 +298,7 @@ HTTP/2 preface and request frame `sendall` failures map to ConnectionError with 
 ## E-TRANS-018 — HTTP/2 TLS socket ownership swap
 
 After TLS wrapping, the active socket set atomically replaces the raw TCP socket with the SSLSocket. A close during or after the swap can therefore close the object currently used for reads. The regression checks both raw and wrapped close calls on a controlled receive failure.
+
+## E-TRANS-019 — HTTP/2 async cancellation
+
+`request_async` shields the worker thread from immediate task cancellation, closes the transport on cancellation, and re-raises `CancelledError`. The regression verifies transport closure after cancellation. A production-grade per-request cancellation channel remains pending.

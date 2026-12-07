@@ -108,3 +108,16 @@ class Http2CapabilityTests(unittest.TestCase):
         with Session(http_version='h2',trust_env=False) as client:
             with self.assertRaises(Exception): client.get('https://example.test')
         raw.close.assert_called_once_with(); wrapped.close.assert_called_once_with()
+
+    def test_async_cancel_closes_transport(self):
+        import asyncio
+        from unittest.mock import patch
+        from liutls._http2 import Http2Transport
+        async def run():
+            transport=Http2Transport()
+            with patch.object(transport,'request_sync',side_effect=lambda **kw: None):
+                task=asyncio.create_task(transport.request_async(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None))
+                await asyncio.sleep(0); task.cancel()
+                with self.assertRaises(asyncio.CancelledError): await task
+                self.assertTrue(transport._closed)
+        asyncio.run(run())

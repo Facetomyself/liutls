@@ -112,4 +112,9 @@ class Http2Transport:
                     self._sockets.discard(sock)
     async def request_async(self, **kwargs):
         import asyncio
-        return await asyncio.to_thread(self.request_sync, **kwargs)
+        task = asyncio.create_task(asyncio.to_thread(self.request_sync, **kwargs))
+        try:
+            return await asyncio.shield(task)
+        except asyncio.CancelledError:
+            self.close()
+            raise
