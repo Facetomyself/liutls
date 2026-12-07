@@ -146,3 +146,27 @@ class Http2CapabilityTests(unittest.TestCase):
         transport=Http2Transport()
         with self.assertRaises(ConnectionError): transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
         self.assertEqual(transport.last_close_reason,'alpn_mismatch')
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_stream_end_without_response_headers_is_protocol_error(self, create, context_factory):
+        from liutls import ConnectionError as ProtocolError
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='h2'
+        from h2.connection import H2Connection
+        from h2.config import H2Configuration
+        from h2.events import StreamEnded
+        peer=H2Connection(config=H2Configuration(client_side=False)); peer.initiate_connection()
+        peer.receive_data(b'') if False else None
+        # Construct a stream-ended event by returning frames with no response header block.
+        client=H2Connection(config=H2Configuration(client_side=True)); client.initiate_connection(); client.get_next_available_stream_id()
+        response=H2Connection(config=H2Configuration(client_side=False)); response.initiate_connection()
+        response.receive_data(client.data_to_send()); sid=response.get_next_available_stream_id()
+        response.send_headers(sid,[(':method','GET'),(':scheme','https'),(':authority','example.test'),(':path','/')] ,end_stream=True)
+        frames=response.data_to_send()
+        # Strip the HEADERS frame to exercise the missing-header state transition.
+        wrapped.recv.side_effect=[frames[-1:], b'']
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport()
+        with self.assertRaises(ProtocolError):
+            transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)

@@ -113,6 +113,9 @@ class Http2Transport:
                     try: sock.sendall(pending)
                     except ssl.SSLEOFError:
                         break
+            if status == 0:
+                self.last_close_reason = 'missing_response_headers'
+                raise ConnectionError('HTTP/2 stream ended without response headers')
             return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
