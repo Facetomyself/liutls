@@ -150,3 +150,4 @@
 | HTTP/2 重复 Content-Length | E-TRANS-040，纯聚合长度夹具 | 已验证同值重复通过、不同值拒绝 |
 | HTTP/2 零 Content-Length | E-TRANS-040，纯长度夹具 | 已验证空 body/0 声明通过、非空 body/0 声明拒绝 |
 | HTTP/2 Content-Length 值格式 | E-TRANS-040，纯长度夹具 | 已验证仅接受无空白/无符号 ASCII 十进制数字 |
+| HTTP/2 超大 Content-Length | E-TRANS-040，纯长度夹具 | 已验证超过 int64 范围的声明拒绝 |

@@ -162,3 +162,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 重复 Content-Length 同值/冲突回归。
 - 增加 HTTP/2 Content-Length 0 与空 body 一致性回归。
 - 强化 HTTP/2 Content-Length ASCII 十进制值校验。
+- 增加 HTTP/2 超大 Content-Length int64 边界回归。

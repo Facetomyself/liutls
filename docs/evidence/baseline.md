@@ -516,3 +516,5 @@ E-TRANS-040 update: repeated identical Content-Length declarations are accepted 
 E-TRANS-040 update: Content-Length 0 is valid only with zero aggregated DATA bytes; a nonempty body against a zero declaration raises ConnectionError.
 
 E-TRANS-040 update: Content-Length values must be ASCII decimal digits without surrounding whitespace, sign or Unicode numeral forms; negative, blank, padded and non-ASCII forms are rejected.
+
+E-TRANS-040 update: Content-Length values above signed 64-bit range are rejected before body comparison, avoiding unbounded integer semantics in the reconstructed boundary.

@@ -124,7 +124,8 @@ def _validate_content_length(headers, body_length):
     if any(value != value.strip() or not value.isascii() or not value.isdigit() for value in values):
         raise ConnectionError('Invalid HTTP/2 Content-Length')
     try: declared={int(value) for value in values}
-    except ValueError as error: raise ConnectionError('Invalid HTTP/2 Content-Length') from error
+    except (ValueError, OverflowError) as error: raise ConnectionError('Invalid HTTP/2 Content-Length') from error
+    if any(value > 2**63-1 for value in declared): raise ConnectionError('HTTP/2 Content-Length is too large')
     if len(declared)!=1 or next(iter(declared)) != body_length: raise ConnectionError('HTTP/2 Content-Length does not match body')
 
 
