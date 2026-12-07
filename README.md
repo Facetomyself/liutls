@@ -1,6 +1,6 @@
 # `liutls`
 
-> **源码语义重建分支 `source-reconstruction`**：当前发布了首批 Python 映射类型、状态别名和异常，网络客户端仍在重建。以下上游 README 和 `wheels/` 保留用于行为对照。
+> **源码语义重建分支 `source-reconstruction`**：当前分支已包含可安装的 Python API、HTTP/1.1、HTTPS、代理和 HTTP/2 直连基线；HTTP/3 与原生指纹实现按兼容矩阵推进。以下上游 README 和 `wheels/` 保留用于行为对照。
 >
 > [逆向约束](docs/reverse-engineering.md) · [仓库维护](docs/maintenance.md) · [架构](docs/architecture.md) · [兼容矩阵](docs/compatibility.md) · [样本清单](docs/evidence/baseline.json) · [变更记录](CHANGELOG.md)
 >
