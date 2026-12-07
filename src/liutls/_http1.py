@@ -14,7 +14,10 @@ from urllib.request import Request
 
 from .cookies import cookie_to_core_dict, core_cookie_to_stdlib
 
-from .exceptions import ConnectTimeout, ConnectionError, InvalidURL, ProxyError, ReadTimeout, SSLError, TooManyRedirects
+from .exceptions import (
+    ChunkedEncodingError, ConnectTimeout, ConnectionError, InvalidURL, ProxyError,
+    ReadTimeout, SSLError, TooManyRedirects,
+)
 
 _REDIRECT_CODES = {301, 302, 303, 307, 308}
 _ENTITY_HEADERS = {'content-length', 'content-type', 'transfer-encoding'}
@@ -72,7 +75,13 @@ class _Body:
 
     def next_chunk(self):
         try:
-            return self._response.read1(65536) or None
+            chunk = self._response.read1(65536)
+            remaining = self._response.length
+            if not chunk and isinstance(remaining, int) and remaining > 0:
+                raise http.client.IncompleteRead(b'', remaining)
+            return chunk or None
+        except http.client.IncompleteRead as error:
+            raise ChunkedEncodingError('HTTP response body ended prematurely') from error
         except (TimeoutError, socket.timeout) as error:
             raise ReadTimeout(str(error)) from error
         except (OSError, http.client.HTTPException) as error:
@@ -291,6 +300,8 @@ class Http1Transport:
             else:
                 result.content = reply.read()
             return result
+        except http.client.IncompleteRead as error:
+            raise ChunkedEncodingError('HTTP response body ended prematurely') from error
         except ssl.SSLError as error:
             raise SSLError(str(error)) from error
         except (TimeoutError, socket.timeout) as error:

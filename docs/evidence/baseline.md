@@ -160,3 +160,7 @@ The HTTP/1.1 adapter configures the standard-library tunnel with the origin auth
 E-TRANS-008 loopback acceptance: the fixed-destination CONNECT fixture records three attempts. The trusted CA case negotiates TLS and returns the origin body with the proxy credential header absent at the origin. The untrusted CA case fails TLS; the proxy 403 case fails without an origin request. The origin observes exactly one HTTP request.
 
 E-TRANS-008 explicit proxy authorization: the configured HTTP proxy receives the caller-supplied header on CONNECT; the HTTPS origin receives only origin headers. The loopback fixture observes both peers. Inputs containing control characters or non-ASCII characters fail before connection construction. This is explicit header forwarding rather than challenge negotiation.
+
+## E-TRANS-009 — HTTP/1.1 body truncation
+
+The reconstruction maps stdlib IncompleteRead to ChunkedEncodingError and detects stream EOF with outstanding Content-Length bytes. Mock fixtures cover buffered and streaming paths, chained error details and connection cleanup. Real wire truncation and original-wheel runtime parity remain open.
