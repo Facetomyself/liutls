@@ -399,6 +399,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(b':status',b'200'),(b'x-name',bytes([99,97,102,233]))]), [('x-name','café')])
 
+    def test_trailer_duplicate_fields_preserve_order(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([('x-end','1'),('x-end','2')]), [('x-end','1'),('x-end','2')])
+
     def test_trailer_pseudo_headers_are_filtered(self):
         from h2.events import TrailersReceived
         event=TrailersReceived(stream_id=1); event.headers=[(':status','500'),('x-end','yes')]

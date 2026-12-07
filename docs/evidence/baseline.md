@@ -458,3 +458,7 @@ The event loop now treats 1xx ResponseReceived blocks as non-final and continues
 E-TRANS-031 update: informational response headers are not merged into the final response header block; a final status >=200 replaces the header set, while trailers append afterward. The multi-block wire event vector remains separately pending.
 
 E-TRANS-028 update: target trailers arriving while the current status is still informational (<200) are rejected with `trailers_before_final`; trailers after a final status append normally.
+
+E-TRANS-028 update: repeated ordinary trailer fields preserve order through the public header converter; pseudo-fields remain filtered.\nEOF
+cat >> docs/compatibility.md <<'EOF'
+| HTTP/2 trailer 重复字段 | E-TRANS-028，头转换夹具 | 已验证普通重复 trailers 保序、伪头过滤 |
