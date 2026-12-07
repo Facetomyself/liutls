@@ -326,3 +326,7 @@ E-TRANS-023 update: malformed `:status` validation is now tested directly throug
 ## E-TRANS-024 — HTTP/2 public response headers
 
 HTTP/2 pseudo-headers are removed at the transport boundary; repeated ordinary header fields remain ordered pairs for the Response adapter to fold according to its existing policy.
+
+## E-TRANS-025 — HTTP/2 connection termination events
+
+The h2 event loop now recognizes ConnectionTerminated/GOAWAY, records `last_close_reason=goaway`, and raises ConnectionError with the h2 error code instead of treating the connection as a normal EOF.

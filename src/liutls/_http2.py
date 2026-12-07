@@ -11,7 +11,7 @@ from .exceptions import ConnectionError, ConnectTimeout, ReadTimeout, SSLError
 try:
     from h2.connection import H2Connection
     from h2.config import H2Configuration
-    from h2.events import DataReceived, ResponseReceived, StreamEnded
+    from h2.events import DataReceived, ResponseReceived, StreamEnded, ConnectionTerminated
 except ImportError:  # pragma: no cover
     H2Connection = H2Configuration = None
 
@@ -123,6 +123,9 @@ class Http2Transport:
                     elif isinstance(event, DataReceived):
                         chunks.append(event.data)
                         connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
+                    elif isinstance(event, ConnectionTerminated):
+                        self.last_close_reason='goaway'
+                        raise ConnectionError(f'HTTP/2 connection terminated: {event.error_code}')
                     elif isinstance(event, StreamEnded): ended=True
                 pending = connection.data_to_send()
                 if pending and not ended:

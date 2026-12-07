@@ -181,3 +181,7 @@ class Http2CapabilityTests(unittest.TestCase):
     def test_public_headers_filter_pseudo_headers_only(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(':status','200'),('x-a','1'),('x-a','2'),(':trace','x')]), [('x-a','1'),('x-a','2')])
+
+    def test_public_header_filter_keeps_duplicate_order(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([(':status','200'),('set-cookie','a=1'),('set-cookie','b=2')]), [('set-cookie','a=1'),('set-cookie','b=2')])
