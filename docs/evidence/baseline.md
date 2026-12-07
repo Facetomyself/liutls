@@ -680,3 +680,5 @@ E-TRANS-041 correction: pool_key treats proxy as an auditable partition token an
 E-TRANS-041 update: pool proxy token None (absence) and explicit empty string remain distinct partition values; transport proxy parsing is a separate later boundary.
 
 E-TRANS-041 update: pool_key captures normalized scalar partition values at construction; replacing caller variables after key creation cannot mutate the immutable key.
+
+E-TRANS-041 update: normalized CA bundle path is captured as an immutable scalar in pool_key; later caller variable replacement cannot affect the key.

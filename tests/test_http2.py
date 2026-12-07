@@ -199,6 +199,11 @@ class Http2CapabilityTests(unittest.TestCase):
         from pathlib import Path
         with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',ca_bundle_path=Path('ca.pem'))
 
+    def test_pool_key_ca_string_snapshot_after_replacement(self):
+        from liutls._http2 import Http2Transport
+        ca=' ca.pem '; key=Http2Transport.pool_key('https://example.test/',ca_bundle_path=ca); ca='changed.pem'
+        self.assertEqual(key[2],'ca.pem')
+
     def test_pool_key_normalizes_ca_path_and_rejects_controls(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
