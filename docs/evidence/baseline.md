@@ -74,3 +74,7 @@ Offsets are hexadecimal **file offsets in the uncompressed native ZIP member**, 
 ## E-API-001 — mapping behavior (observed in source)
 
 The pinned W2 `liutls/structures.py:11–59` and `:62–76` define two independent contracts. Case-insensitive mapping identity uses `str.lower()`, latest spelling is shown on iteration, spelling changes retain insertion position, mapping equality normalizes keys, and copies are shallow. LookupDict item access uses attributes and misses return a default; actual dictionary slots remain separate. `tests/test_structures.py` covers these behaviors in the reconstruction. The reference package was statically read; no original-package execution or complete status alias coverage is claimed.
+
+## E-API-002 — status aliases and exception API
+
+The public alias table at `liutls/structures.py:79` and its case registration are statically observed. `liutls/exceptions.py:9–127` supplies the direct base-class list and the request/response and JSON error methods. `tests/test_public_contracts.py` compares aliases and direct bases against the AST of all four archived wrappers, without executing them. Reconstruction-only tests cover response-to-request inheritance and JSON error coordinate serialization. Mapping actual transport failures to these classes remains pending.

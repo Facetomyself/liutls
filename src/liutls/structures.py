@@ -2,6 +2,8 @@
 from collections.abc import Mapping, MutableMapping
 from typing import TypeVar
 
+from .status_codes import make_codes
+
 V = TypeVar("V")
 
 
@@ -60,3 +62,7 @@ class LookupDict(dict):
 
     def __repr__(self):
         return f"<lookup '{self.name}'>"
+
+
+codes = make_codes(LookupDict)
+__all__ = ["CaseInsensitiveDict", "LookupDict", "codes"]

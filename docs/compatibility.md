@@ -13,4 +13,5 @@
 
 | 首批契约 | 基线 | 当前状态 |
 | --- | --- | --- |
-| `CaseInsensitiveDict`、`LookupDict` | E-API-001，静态源码 | 已实现并覆盖 3 项回归；完整状态别名、原包运行差分待验 |
+| `CaseInsensitiveDict`、`LookupDict` | E-API-001，静态源码 | 已实现并覆盖 3 项回归；原包运行差分待验 |
+| `codes` 状态别名、公开异常和警告 | E-API-002，四平台 AST | 全量别名与直接继承关系已对照；传输错误映射待实现 |
