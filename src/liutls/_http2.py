@@ -127,7 +127,7 @@ class Http2Transport:
                     elif isinstance(event, ConnectionTerminated):
                         self.last_close_reason='goaway'
                         raise ConnectionError(f'HTTP/2 connection terminated: {event.error_code}')
-                    elif isinstance(event, StreamEnded): ended=True
+                    elif isinstance(event, StreamEnded) and event.stream_id == stream_id: ended=True
                 pending = connection.data_to_send()
                 if pending and not ended:
                     try: sock.sendall(pending)

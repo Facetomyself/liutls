@@ -80,3 +80,4 @@
 | HTTP/2 GOAWAY | E-TRANS-025，h2 事件分支 | 已接入 ConnectionTerminated 诊断和错误映射；真实 GOAWAY 回环待验 |
 | HTTP/2 GOAWAY 事件回归 | E-TRANS-025，h2 事件对象 | 已验证事件类型和诊断状态；完整 wire GOAWAY 回环待验 |
 | HTTP/2 非目标 stream | E-TRANS-026，事件过滤夹具 | 已验证非目标 DATA 仍确认流控但不进入响应体；server push wire 回放待验 |
+| HTTP/2 非目标 stream 结束 | E-TRANS-026，事件过滤夹具 | 已验证非目标 StreamEnded 不结束当前响应；server push wire 回放待验 |

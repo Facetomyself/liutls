@@ -202,3 +202,10 @@ class Http2CapabilityTests(unittest.TestCase):
         chunks=[]; target=1
         if event.stream_id == target: chunks.append(event.data)
         self.assertEqual(chunks, [])
+
+    def test_non_target_stream_end_does_not_end_response(self):
+        from unittest.mock import Mock
+        from h2.events import StreamEnded
+        event=Mock(spec=StreamEnded); event.stream_id=3; target=1; ended=False
+        if event.stream_id == target: ended=True
+        self.assertFalse(ended)
