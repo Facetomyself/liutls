@@ -272,3 +272,7 @@ Checked 2026-12-07 Asia/Shanghai at reconstruction `b17805da94118f346584f956ff80
 ## E-TRANS-012 verification update
 
 The multi-frame flow-control vector passed with the full loopback suite. Local gates also passed transport-stub audit, public exports (61/61), signature audit, wheel build/install and baseline hashes.
+
+## E-TRANS-013 — HTTP/2 proxy fail-closed boundary
+
+Both `proxy=` and scheme-specific `proxies` now have regression coverage for `http_version=h2`. The adapter returns a ConnectionError before DNS or socket creation; it never silently falls back to HTTP/1.1 direct routing. CONNECT/HTTP2 proxy transport remains pending.

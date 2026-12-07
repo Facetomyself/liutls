@@ -10,6 +10,8 @@ class Http2CapabilityTests(unittest.TestCase):
             self.assertEqual(type(client._core).__name__, 'Http2Transport')
             with self.assertRaises(ConnectionError):
                 client.get('https://example.test', proxy='http://proxy.test')
+            with self.assertRaises(ConnectionError):
+                client.get('https://example.test', proxies={'https': 'http://proxy.test'})
 
     @patch('liutls._http2.H2Connection', None)
     def test_missing_optional_h2_dependency_is_explicit(self):

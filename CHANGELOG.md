@@ -73,3 +73,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 将上游 ref 审计脚本接入 CI，变化时先停在样本登记门。
 - 实现 HTTP/2 DATA 流控确认并验证 WINDOW_UPDATE 回环路径。
 - 记录 HTTP/2 流控提交后的上游 refs 和完整本地门禁结果。
+- 补齐 HTTP/2 代理配置的 fail-closed 回归，防止静默降级直连。
