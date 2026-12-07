@@ -223,3 +223,4 @@
 | HTTP/2 pool key repr 稳定性 | E-TRANS-041，key 夹具 | 已验证 string partition key repr 可重复、可审计 |
 | HTTP/2 pool key 不可变性 | E-TRANS-041，key 夹具 | 已验证 tuple key 结构不可修改 |
 | HTTP/2 pool nested origin key | E-TRANS-041，key 夹具 | 已验证 nested tuple 不可变且 scheme/host/port 类型固定 |
+| HTTP/2 pool port 类型 | E-TRANS-041，origin key 夹具 | 已验证 default/explicit/IPv6 port 均为 int |

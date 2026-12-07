@@ -235,3 +235,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool key 字符串诊断 repr 稳定性回归。
 - 增加 HTTP/2 pool key tuple 不可变性回归。
 - 增加 HTTP/2 pool nested origin key 类型与不可变性回归。
+- 增加 HTTP/2 pool origin port 成员类型稳定性回归。
