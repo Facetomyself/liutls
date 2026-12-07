@@ -254,6 +254,14 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ConnectionError): _body_frames(connection,1,b'payload')
         connection.send_data.assert_not_called()
 
+    def test_body_frames_mark_only_last_frame_end_stream(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.return_value=10; connection.max_outbound_frame_size=4
+        _body_frames(connection,1,b'abcdef')
+        self.assertEqual(connection.send_data.call_args_list[0].kwargs['end_stream'],False)
+        self.assertEqual(connection.send_data.call_args_list[-1].kwargs['end_stream'],True)
+
     def test_body_frames_split_by_window_and_frame_size(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

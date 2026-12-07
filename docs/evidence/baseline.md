@@ -546,3 +546,5 @@ E-TRANS-012 update: non-target DATA events are acknowledged for connection flow 
 E-TRANS-036 update: an empty HTTP/2 request body emits exactly one END_STREAM via `end_stream`, without a zero-length DATA frame; nonempty bodies mark END_STREAM on their final DATA frame.
 
 E-TRANS-036 update: when request body length exactly equals both stream window and max outbound frame size, one DATA frame carries END_STREAM; no extra empty frame is emitted.
+
+E-TRANS-036 update: multi-frame request bodies set END_STREAM false on every non-final DATA frame and true only on the final frame.

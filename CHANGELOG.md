@@ -177,3 +177,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 非目标 DATA 流控确认与 body 隔离回归。
 - 增加 HTTP/2 空请求体 END_STREAM 一次性回归。
 - 增加 HTTP/2 请求体精确窗口/帧大小边界回归。
+- 增加 HTTP/2 多帧请求体 END_STREAM 位置回归。
