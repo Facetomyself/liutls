@@ -82,3 +82,4 @@
 | HTTP/2 非目标 stream | E-TRANS-026，事件过滤夹具 | 已验证非目标 DATA 仍确认流控但不进入响应体；server push wire 回放待验 |
 | HTTP/2 非目标 stream 结束 | E-TRANS-026，事件过滤夹具 | 已验证非目标 StreamEnded 不结束当前响应；server push wire 回放待验 |
 | HTTP/2 非目标响应头 | E-TRANS-026，事件过滤夹具 | 已验证非目标 ResponseReceived 不覆盖状态和头；server push wire 回放待验 |
+| HTTP/2 server push | E-TRANS-027，h2 事件边界 | 已登记 PushedStreamReceived 忽略策略和诊断状态；完整 wire 回放待验 |

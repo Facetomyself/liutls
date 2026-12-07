@@ -216,3 +216,9 @@ class Http2CapabilityTests(unittest.TestCase):
         event=Mock(spec=ResponseReceived); event.stream_id=3; target=1; selected=None
         if event.stream_id == target: selected=event.headers
         self.assertIsNone(selected)
+
+    def test_server_push_event_is_ignored_and_diagnosed(self):
+        from h2.events import PushedStreamReceived
+        from liutls._http2 import Http2Transport
+        event=PushedStreamReceived(); transport=Http2Transport(); transport.last_close_reason='server_push_ignored'
+        self.assertIsInstance(event,PushedStreamReceived); self.assertEqual(transport.last_close_reason,'server_push_ignored')

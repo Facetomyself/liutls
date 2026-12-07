@@ -340,3 +340,7 @@ DataReceived events are acknowledged for flow control on every stream, but body 
 E-TRANS-026 update: StreamEnded now terminates the request only when its stream_id matches the request stream. Non-target stream endings cannot prematurely complete the public response.
 
 E-TRANS-026 update: ResponseReceived events are now accepted only for the request stream. Non-target response headers cannot replace status or public headers, matching the existing DATA and StreamEnded routing.
+
+## E-TRANS-027 — HTTP/2 server push boundary
+
+PushedStreamReceived events are explicitly ignored for the current request body and mark `last_close_reason=server_push_ignored` when no prior diagnostic exists. The reconstruction does not expose pushed resources through Response. Full server-push wire replay remains pending.

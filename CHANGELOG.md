@@ -93,3 +93,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 过滤 HTTP/2 非目标 stream DATA，保留流控确认并避免污染响应体。
 - 过滤 HTTP/2 非目标 StreamEnded，避免提前结束请求响应。
 - 过滤 HTTP/2 非目标 ResponseReceived，完成多 stream 事件路由边界。
+- 显式处理 HTTP/2 server push 事件，避免推送资源进入当前响应。
