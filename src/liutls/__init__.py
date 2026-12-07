@@ -7,3 +7,8 @@ from .structures import CaseInsensitiveDict, LookupDict, codes
 
 __version__ = "0.0.1"
 __all__ = ["__version__", "exceptions", "models", "structures", "Request", "PreparedRequest", "Response", "TlsInfo", "CaseInsensitiveDict", "LookupDict", "codes", "cookies", "CookieConflictError", "RequestsCookieJar", "cookiejar_from_dict", "create_cookie", *exceptions.__all__]
+
+from . import sessions
+from .sessions import AsyncSession, Session, session
+
+__all__ += ["sessions", "AsyncSession", "Session", "session"]

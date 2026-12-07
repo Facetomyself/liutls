@@ -104,3 +104,7 @@ Compatibility correction: `copy()` carries the existing stdlib policy via `_poli
 ## E-API-008 — session policy boundary
 
 Pinned W2 `liutls/sessions.py:71–130,266–301,343–388` defines timeout and CA settings, proxy precedence, and ordered cookie synchronization. Fixtures verify explicit settings, environment bypass, and failed-write retry against a mock adapter. The adapter consumes data dictionaries; socket routing and concurrent Session integration remain unverified.
+
+## E-API-009 — public session dispatch
+
+Pinned W2 `liutls/sessions.py:303–435,438–625` supplies argument preparation, sync and async dispatch, response hooks and lifecycle. Mock adapters exercise flow and resource ownership. The current adapter consumes plain cookie rows, and session construction without an injected adapter leaves transport pending. Profile and header-mode translation, one-shot helpers, and real socket behavior are tracked separately.

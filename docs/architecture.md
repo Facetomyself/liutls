@@ -25,3 +25,5 @@
 `src/liutls/cookies.py` 管理 Cookie 作用域与变更状态，并在响应和传输数据之间转换。
 
 `src/liutls/_session_policy.py` 将代理、超时与 CA 配置整理为传输输入，并同步 Cookie 容器；本层仅处理配置与状态。
+
+`src/liutls/sessions.py` 负责公开会话生命周期，将请求模型、会话策略与响应模型接入可注入适配器；当前传输由 `_core_session` 注入。
