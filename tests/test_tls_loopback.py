@@ -42,20 +42,38 @@ class TlsLoopbackTests(unittest.TestCase):
                                capture_output=True, check=True, timeout=15)
 
             subjects = []
+            redirected_subjects = []
+
+            class RedirectTarget(Handler):
+                def do_GET(self):
+                    redirected_subjects.append(self.connection.getpeercert())
+                    super().do_GET()
 
             class MutualTlsHandler(Handler):
                 def do_GET(self):
                     subjects.append(self.connection.getpeercert()['subject'])
-                    super().do_GET()
+                    if self.path == '/redirect':
+                        self.send_response(302)
+                        self.send_header('Location', f'https://127.0.0.1:{target.server_port}/')
+                        self.send_header('Content-Length', '0')
+                        self.end_headers()
+                    else:
+                        super().do_GET()
 
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             context.load_cert_chain(server_cert, server_key)
             context.load_verify_locations(cafile=client_cert)
             context.verify_mode = ssl.CERT_REQUIRED
-            with HTTPServer(('127.0.0.1', 0), MutualTlsHandler) as server:
+            target_context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+            target_context.load_cert_chain(server_cert, server_key)
+            target_context.load_verify_locations(cafile=client_cert)
+            target_context.verify_mode = ssl.CERT_OPTIONAL
+            with HTTPServer(('127.0.0.1', 0), MutualTlsHandler) as server, HTTPServer(('127.0.0.1', 0), RedirectTarget) as target:
                 server.socket = context.wrap_socket(server.socket, server_side=True)
-                worker = Thread(target=server.serve_forever, daemon=True)
-                worker.start()
+                target.socket = target_context.wrap_socket(target.socket, server_side=True)
+                workers = [Thread(target=item.serve_forever, daemon=True) for item in (server, target)]
+                for worker in workers:
+                    worker.start()
                 try:
                     url = f'https://127.0.0.1:{server.server_port}/'
                     with Session(trust_env=False, verify=server_cert) as client:
@@ -63,10 +81,19 @@ class TlsLoopbackTests(unittest.TestCase):
                             client.get(url, timeout=2)
                         self.assertEqual(subjects, [])
                         self.assertEqual(client.get(url, cert=(client_cert, client_key), timeout=2).content, b'ok')
-                        self.assertEqual(subjects, [((('commonName', 'liutls-client'),),)])
+                        subject = ((('commonName', 'liutls-client'),),)
+                        self.assertEqual(subjects, [subject])
+                        result = client.get(url + 'redirect', cert=(client_cert, client_key), timeout=2)
+                        self.assertEqual((result.status_code, result.content), (200, b'ok'))
+                        self.assertEqual([hop.status_code for hop in result.history], [302])
+                        self.assertEqual(result.url, f'https://127.0.0.1:{target.server_port}/')
+                        self.assertEqual(subjects, [subject, subject])
+                        self.assertEqual(redirected_subjects, [None])
                 finally:
-                    server.shutdown()
-                    worker.join(timeout=3)
+                    for item in (server, target):
+                        item.shutdown()
+                    for worker in workers:
+                        worker.join(timeout=3)
 
     def test_trust_identity_and_negotiated_alpn(self):
         openssl = shutil.which('openssl')
