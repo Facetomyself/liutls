@@ -492,3 +492,5 @@ E-TRANS-037 update: duplicate Set-Cookie response fields remain separate and ord
 E-TRANS-037 update: Warning and Via remain public end-to-end response fields; they are not part of the fixed hop-by-hop filter.
 
 E-TRANS-037 update: Content-Length is an end-to-end response field and is preserved by public header conversion; the buffered DATA reader does not rewrite it at this layer. Wire-length consistency remains a separate fixture.
+
+E-TRANS-037 update: Content-Type and Content-Encoding remain public end-to-end response fields and pass through the same token/control/size validation as other ordinary fields.
