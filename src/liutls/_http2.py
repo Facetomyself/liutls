@@ -121,8 +121,9 @@ class Http2Transport:
                         except ConnectionError:
                             self.last_close_reason='invalid_status'; raise
                     elif isinstance(event, DataReceived):
-                        chunks.append(event.data)
                         connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
+                        if event.stream_id == stream_id:
+                            chunks.append(event.data)
                     elif isinstance(event, ConnectionTerminated):
                         self.last_close_reason='goaway'
                         raise ConnectionError(f'HTTP/2 connection terminated: {event.error_code}')

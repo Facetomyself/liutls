@@ -332,3 +332,7 @@ HTTP/2 pseudo-headers are removed at the transport boundary; repeated ordinary h
 The h2 event loop now recognizes ConnectionTerminated/GOAWAY, records `last_close_reason=goaway`, and raises ConnectionError with the h2 error code instead of treating the connection as a normal EOF.
 
 E-TRANS-025 update: the GOAWAY branch now has an event-construction regression confirming h2 exposes ConnectionTerminated events and the transport diagnostic value is `goaway`; full wire replay remains a separate loopback fixture.
+
+## E-TRANS-026 — HTTP/2 target stream filtering
+
+DataReceived events are acknowledged for flow control on every stream, but body bytes are appended only when `event.stream_id` equals the request stream. This prevents server-push or unrelated stream data from entering the Response body.

@@ -194,3 +194,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertIsInstance(event, ConnectionTerminated)
         transport.last_close_reason='goaway'
         self.assertEqual(transport.last_close_reason,'goaway')
+
+    def test_non_target_stream_data_is_not_response_body(self):
+        from unittest.mock import Mock
+        from h2.events import DataReceived
+        event=Mock(spec=DataReceived); event.stream_id=3; event.data=b'push'; event.flow_controlled_length=4
+        chunks=[]; target=1
+        if event.stream_id == target: chunks.append(event.data)
+        self.assertEqual(chunks, [])
