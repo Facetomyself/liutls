@@ -257,3 +257,11 @@ with liutls.Session(timeout=(5.0, 30.0)) as s:
 
 - 推荐始终通过 `with liutls.Session() as s:` / `async with liutls.AsyncSession() as s:` 及 `with s.get(..., stream=True) as r:` 显式释放连接资源。
 - 原生兼容 Linux / macOS `os.fork()`（`multiprocessing`、`Gunicorn`、`Celery`）；建议每个子进程在 `fork()` 后创建独立的 `Session` / `AsyncSession` 实例。
+
+---
+
+## 四、问题反馈与交流
+
+问题反馈可以联系 **cherished-89**，或者扫码进群：
+
+<img src="./assets/feedback_group_qr.png" alt="liutls 问题反馈群二维码" width="260" />
