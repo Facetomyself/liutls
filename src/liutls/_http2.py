@@ -162,7 +162,10 @@ class Http2Transport:
 
     @staticmethod
     def pool_key(url, verify=True, ca_bundle_path=None, proxy=None, profile=None):
-        return (Http2Transport.origin_key(url), bool(verify), ca_bundle_path, proxy, profile)
+        key=(Http2Transport.origin_key(url), bool(verify), ca_bundle_path, proxy, profile)
+        try: hash(key)
+        except TypeError as error: raise ConnectionError('HTTP/2 pool key values must be hashable') from error
+        return key
 
     def close(self):
         with self._lock:
