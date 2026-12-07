@@ -60,3 +60,4 @@
 | HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合、窗口确认和公开流读取；持续背压与原包差分待验 |
 | HTTP/2 多帧 DATA | E-TRANS-010，本地 ALPN h2 服务 | 已验证多帧响应聚合与公开流读取；WINDOW_UPDATE/持续背压与原包差分待验 |
 | 上游同步检查 | E-SYNC-001，Git refs 与差异摘要 | 上游 main 未变化；持续同步流程已纳入维护约束 |
+| 可重复上游 ref 审计 | E-SYNC-002，Git ref 与差异脚本 | pinned main 与 origin/main 一致；脚本已接入 CI |

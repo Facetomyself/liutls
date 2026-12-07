@@ -256,3 +256,7 @@ E-BUILD-004 latest readback for `47842317604`: Ubuntu x86_64/Python 3.12, Ubuntu
 ## E-SYNC-001 — upstream synchronization check
 
 Checked 2026-12-07 Asia/Shanghai. `origin/main` remains `9a1b5bc81cef798cada10c64d74e336563324535`, unchanged from the pinned baseline. `source-reconstruction` is `668b3b12ed1a235ff3ad59315fd0dd332d1416f4` before this documentation change. `git diff origin/main..source-reconstruction --stat` reports the reconstruction-only implementation and maintenance files; no upstream file update required. Next check must fetch `origin/main` and record both SHAs before evaluating changes.
+
+## E-SYNC-002 — repeatable upstream ref audit
+
+`python3 tools/check_upstream_sync.py` ran after `git fetch origin main`: pinned and `origin/main` are both `9a1b5bc81cef798cada10c64d74e336563324535`; current reconstruction is `ee1a5393384952bcb051cc2f437b57ef0bac8ecf`; delta is empty. The audit is now a CI gate before public API checks.

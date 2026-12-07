@@ -44,3 +44,5 @@ HTTP/2 回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest disc
 ### 可选协议依赖
 
 `pip install .[http2]` 安装 `h2==4.*` 兼容范围；`pip install .[http3]` 安装 `aioquic==1.*` 兼容范围。CI 固定使用 `h2==4.2.0` 和 `aioquic==1.3.0`，回环用例仍由 `LIUTLS_LOOPBACK=1` 显式开启。
+
+上游同步审计工具：`git fetch origin main && python3 tools/check_upstream_sync.py`。工具比较 `docs/evidence/baseline.json` 中的 pinned main、`origin/main` 和当前重建提交；上游 SHA 变化时以非零状态停止 CI，先登记新样本。
