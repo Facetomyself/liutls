@@ -250,3 +250,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool dotted host case normalization 回归。
 - 增加 HTTP/2 pool origin URL 组合矩阵回归。
 - 增加 HTTP/2 pool key 五维正交性矩阵回归。
+- 增加 HTTP/2 pool proxy userinfo 凭据拒绝回归。

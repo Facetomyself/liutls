@@ -698,3 +698,5 @@ E-TRANS-041 update: trailing-dot host identity remains distinct from non-dotted 
 E-TRANS-041 update: URL matrix covering scheme/host case, explicit default port, path and query produces one canonical origin partition `(https, example.test, 443)`.
 
 E-TRANS-041 update: changing verify, CA path, proxy route or Profile identity independently changes pool_key; the five partition dimensions are orthogonal in the current tuple model.
+
+E-TRANS-041 update: pool proxy key strings reject `@` userinfo so credentials never enter hashable/printable pool partition tokens; proxy authentication remains transport-layer configuration.
