@@ -486,3 +486,5 @@ E-TRANS-037 update: fields nominated by Connection are removed before public fie
 E-TRANS-037 update: Connection nominated tokens split on commas, trim surrounding optional whitespace and ignore empty entries; non-token characters still raise ConnectionError.
 
 E-TRANS-037 update: ordinary end-to-end response fields such as Date, Server and Cache-Control remain public; only fixed or Connection-nominated hop-by-hop fields are removed.
+
+E-TRANS-037 update: duplicate Set-Cookie response fields remain separate and ordered pairs; they are not comma-folded before the Cookie adapter receives them.

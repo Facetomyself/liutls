@@ -147,3 +147,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 验证 HTTP/2 Connection nominated 字段不计入公共响应头大小预算。
 - 增加 HTTP/2 Connection token OWS/空 token 解析回归。
 - 增加 HTTP/2 端到端响应头保留回归。
+- 增加 HTTP/2 Set-Cookie 重复字段独立保序回归。

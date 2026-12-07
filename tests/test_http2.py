@@ -414,6 +414,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('Connection','X-Private'),('x-private','hide'),('x-ok','keep')]), [('x-ok','keep')])
 
+    def test_public_header_filter_keeps_duplicate_set_cookie_order(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([('set-cookie','a=1'),('set-cookie','b=2')]), [('set-cookie','a=1'),('set-cookie','b=2')])
+
     def test_public_header_filter_keeps_end_to_end_fields(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('date','today'),('server','fixture'),('cache-control','no-cache')]), [('date','today'),('server','fixture'),('cache-control','no-cache')])
