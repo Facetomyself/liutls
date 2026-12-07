@@ -592,3 +592,5 @@ E-TRANS-036 update: stream-window values None, negative, non-integer float and s
 E-TRANS-036 update: body framing re-reads stream window per frame, so a growing window sequence allows larger subsequent DATA chunks while preserving body order and final END_STREAM.
 
 E-TRANS-036 update: a negative window after prior DATA progress fails closed without extra DATA; an oversized positive window is still bounded by max outbound frame size.
+
+E-TRANS-036 update: exceptions from h2 flow-window or max-frame-size lookup map to ConnectionError with the underlying exception as cause before body framing emits DATA.

@@ -60,8 +60,10 @@ def _body_frames(connection, stream_id, body):
     except (TypeError, ValueError, BufferError) as error: raise ConnectionError('HTTP/2 request body could not be materialized') from error
     offset = 0
     while offset < len(data):
-        window = connection.local_flow_control_window(stream_id)
-        frame_size = connection.max_outbound_frame_size
+        try: window = connection.local_flow_control_window(stream_id)
+        except Exception as error: raise ConnectionError('HTTP/2 flow window lookup failed') from error
+        try: frame_size = connection.max_outbound_frame_size
+        except Exception as error: raise ConnectionError('HTTP/2 frame size lookup failed') from error
         if not isinstance(window,int) or not isinstance(frame_size,int) or window < 0 or frame_size <= 0:
             raise ConnectionError('HTTP/2 flow-control configuration is invalid')
         frame = min(window, frame_size, len(data) - offset)

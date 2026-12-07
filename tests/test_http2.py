@@ -365,6 +365,13 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(connection.send_data.call_args_list[0].kwargs['end_stream'],False)
         self.assertEqual(connection.send_data.call_args_list[-1].kwargs['end_stream'],True)
 
+    def test_body_frames_map_window_lookup_failure(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.side_effect=RuntimeError('fixture')
+        with self.assertRaises(ConnectionError) as error: _body_frames(connection,1,b'payload')
+        self.assertIsInstance(error.exception.__cause__,RuntimeError)
+
     def test_body_frames_reject_invalid_frame_size_config(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

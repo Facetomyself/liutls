@@ -200,3 +200,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 扩展 HTTP/2 stream window 非法值边界回归。
 - 增加 HTTP/2 动态增长 stream window 分帧回归。
 - 增加 HTTP/2 window 负增长与超大窗口分帧边界回归。
+- 将 HTTP/2 flow window/frame size accessor 异常映射为 ConnectionError。

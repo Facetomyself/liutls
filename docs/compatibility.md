@@ -188,3 +188,4 @@
 | HTTP/2 stream window 配置 | E-TRANS-036，body framing 夹具 | 已验证 None/负值/float/string window fail-closed |
 | HTTP/2 动态窗口增长 | E-TRANS-036，body framing 夹具 | 已验证每帧重新读取 window、后续帧可增大且顺序保持 |
 | HTTP/2 window 序列边界 | E-TRANS-036，body framing 夹具 | 已验证负增长 fail-closed、大窗口仍受 max frame size 限制 |
+| HTTP/2 flow config accessor 异常 | E-TRANS-036，body framing 夹具 | 已验证 window/frame size lookup 异常统一映射、保留 cause |
