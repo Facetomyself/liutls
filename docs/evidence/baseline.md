@@ -542,3 +542,5 @@ E-TRANS-012 update: each h2 DataReceived event provides `flow_controlled_length`
 E-TRANS-012 update: failures from h2 flow-control acknowledgment are mapped to ConnectionError and record `last_close_reason=flow_control_error`; raw h2 exceptions do not escape the public transport boundary.
 
 E-TRANS-012 update: non-target DATA events are acknowledged for connection flow control but their payload is not appended to the request body. This keeps server-push/other-stream window accounting separate from Response aggregation.
+
+E-TRANS-036 update: an empty HTTP/2 request body emits exactly one END_STREAM via `end_stream`, without a zero-length DATA frame; nonempty bodies mark END_STREAM on their final DATA frame.
