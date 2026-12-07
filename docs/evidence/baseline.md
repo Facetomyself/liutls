@@ -690,3 +690,5 @@ E-TRANS-041 update: origin_key rejects synthetic parsed URL objects whose netloc
 E-TRANS-041 update: when a parsed URL supplies an explicit port, origin_key requires the netloc text to end with the same port; inconsistent synthetic authority/port pairs are rejected.
 
 E-TRANS-041 update: origin_key requires bracketed IPv6 netloc text whenever parsed hostname contains `:`; unbracketed synthetic IPv6 authority is rejected before partitioning.
+
+E-TRANS-041 update: path changes do not alter origin key even when the host has a trailing dot; the trailing-dot host identity remains distinct from its non-dotted form.
