@@ -82,3 +82,7 @@ The public alias table at `liutls/structures.py:79` and its case registration ar
 ## E-API-003 — offline request preparation
 
 Pinned `liutls/models.py:103–128,222–226,229–436` describes URL parsing and query ordering, method and header normalization, body encoding, basic authentication, hook filtering, and copy behavior. The tests compare method names to all four archives via AST and exercise synthetic vectors against the reconstruction. Multipart, actual send behavior and original-wheel runtime parity remain pending.
+
+## E-API-004 — multipart request serialization
+
+Pinned `liutls/models.py:131–219,364–389` specifies fields before files, ordered repeats with `None` skipped, raw file bytes or readable streams, two to four descriptor elements, MIME inference, and a hexadecimal boundary. `tests/test_multipart.py` independently parses synthetic reconstruction output with the standard-library MIME parser and checks payload bytes and header precedence. Deliberate differences: embedded line breaks in multipart headers raise `InvalidHeader`, and a readable object must yield bytes-like data or text. No archived code was loaded.

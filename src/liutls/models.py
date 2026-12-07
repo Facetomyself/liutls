@@ -4,6 +4,7 @@ from collections.abc import Iterable, Mapping
 import json as _json
 from urllib.parse import urlencode, urlparse, urlsplit
 
+from ._multipart import encode_multipart
 from .exceptions import InvalidSchema, InvalidURL, MissingSchema, URLRequired
 from .structures import CaseInsensitiveDict
 
@@ -100,8 +101,8 @@ class PreparedRequest:
     def prepare_body(self, data, files, json=None):
         content_type = None
         if files:
-            raise NotImplementedError('Multipart request bodies are pending')
-        if not data and json is not None:
+            body, content_type = encode_multipart(data, files)
+        elif not data and json is not None:
             content_type = 'application/json'
             body = _json.dumps(json, allow_nan=False).encode()
         elif isinstance(data, str):
