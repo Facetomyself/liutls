@@ -41,6 +41,18 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
     return result
 
 
+def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
+    result=[]; total=0
+    for key, value in headers or ():
+        key=str(key).lower(); value=str(value)
+        if key.startswith(':') or any(ord(c)<32 and c not in '\\t' for c in key): raise ConnectionError('Invalid HTTP/2 request header name')
+        if any(ord(c) in (0,10,13) for c in value): raise ConnectionError('Invalid HTTP/2 request header value')
+        field_bytes=len(key.encode('latin-1'))+len(value.encode('latin-1'))
+        if field_bytes>max_field_bytes or total+field_bytes>max_bytes: raise ConnectionError('HTTP/2 request headers exceed size limit')
+        total+=field_bytes; result.append((key,value))
+    return result
+
+
 def _parse_status(headers):
     values = [value for key, value in headers if key == ':status']
     if len(values) != 1:
@@ -115,7 +127,7 @@ class Http2Transport:
             stream_id = connection.get_next_available_stream_id()
             pseudo = [(':method', method), (':authority', parsed.netloc), (':scheme', 'https'),
                       (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
-            connection.send_headers(stream_id, pseudo + [(k.lower(), v) for k, v in (headers or ()) if v is not None], end_stream=body is None)
+            connection.send_headers(stream_id, pseudo + [(k, v) for k, v in _request_headers((item for item in (headers or ()) if item[1] is not None))], end_stream=body is None)
             if body is not None: connection.send_data(stream_id, body, end_stream=True)
             try: sock.sendall(connection.data_to_send())
             except (OSError, ssl.SSLError) as error: raise ConnectionError(str(error)) from error

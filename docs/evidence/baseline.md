@@ -378,3 +378,7 @@ The public header conversion applies a 65,536-byte combined Latin-1 name/value b
 E-TRANS-033 update: public header conversion now enforces both a 8,192-byte per-field budget and the 65,536-byte aggregate budget. The per-field check runs after byte decoding and pseudo-header filtering.
 
 E-TRANS-029 update: ordinary HTTP/2 public field names are lowercased after byte decoding and before validation/size accounting, matching HTTP/2 lowercase header semantics.
+
+## E-TRANS-034 — HTTP/2 request header validation
+
+Outgoing request headers are lowercased, reject pseudo-fields and control characters, and use the same 8,192-byte per-field / 65,536-byte aggregate limits as response conversion. Values are normalized before h2 encoding.
