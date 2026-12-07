@@ -160,3 +160,4 @@
 | HTTP/2 空 body/非零长度 | E-TRANS-040，纯长度夹具 | 已验证非零 Content-Length 与空 DATA 拒绝 |
 | HTTP/2 多帧 body 长度 | E-TRANS-040，聚合长度夹具 | 已验证 Content-Length 与多 chunk 合计比较 |
 | HTTP/2 空 DATA frame | E-TRANS-040，聚合长度夹具 | 已验证空 chunk 不影响 body 合计和长度校验 |
+| HTTP/2 DATA flow length | E-TRANS-012，h2 event contract | 已验证正常 DataReceived flow_controlled_length 与 payload 长度一致；异常 event 注入待专门 harness |

@@ -536,3 +536,5 @@ E-TRANS-040 update: a nonzero Content-Length against zero aggregated DATA bytes 
 E-TRANS-040 update: Content-Length compares against the sum of all collected DATA chunks, not individual frame sizes; multi-frame aggregate consistency is covered by helper regression.
 
 E-TRANS-040 update: zero-length DATA events contribute zero bytes to Content-Length aggregation and do not by themselves end the target stream; StreamEnded remains the completion event.
+
+E-TRANS-012 update: each h2 DataReceived event provides `flow_controlled_length`; the reconstruction acknowledges that value while body aggregation uses actual DATA payload bytes. A synthetic regression records equal-length normal events; malformed event injection remains outside h2's normal event contract.

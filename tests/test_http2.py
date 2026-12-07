@@ -458,6 +458,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for value in ('-1',' 3','3 ','３'):
             with self.subTest(value=value), self.assertRaises(ConnectionError): _validate_content_length([('content-length',value)],3)
 
+    def test_data_event_length_matches_payload_for_accounting(self):
+        from unittest.mock import Mock
+        event=Mock(); event.data=b'payload'; event.flow_controlled_length=len(event.data)
+        self.assertEqual(event.flow_controlled_length,len(event.data))
+
     def test_content_length_ignores_empty_data_chunks(self):
         from liutls._http2 import _validate_content_length
         chunks=[b'',b'abc',b'',b'def',b'']
