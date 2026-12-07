@@ -616,3 +616,5 @@ E-TRANS-041 update: pool_key preserves None versus empty-string CA bundle as dis
 E-TRANS-041 update: string proxy partition values are normalized by trim, lowercase and trailing-slash removal for key stability; non-string proxy values remain explicit hashable inputs.
 
 E-TRANS-041 update: string proxy partition values with control characters are rejected before hashability/key construction; normalized empty strings remain distinct explicit values unless caller passes None.
+
+E-TRANS-041 update: profile partition input currently uses explicit hashable identity (for example a canonical profile string); unhashable profile objects are rejected rather than implicitly serialized. Stable profile serialization is a prerequisite for future reuse.

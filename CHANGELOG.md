@@ -209,3 +209,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool key None/空 CA 分区值隔离回归。
 - 增加 HTTP/2 pool key 字符串 proxy 规范化回归。
 - 增加 HTTP/2 pool proxy key 控制字符拒绝回归。
+- 增加 HTTP/2 pool Profile identity hashability 回归。
