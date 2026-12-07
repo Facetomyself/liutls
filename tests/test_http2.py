@@ -414,6 +414,11 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('Connection','X-Private'),('x-private','hide'),('x-ok','keep')]), [('x-ok','keep')])
 
+    def test_public_header_filter_keeps_cors_and_security_headers(self):
+        from liutls._http2 import _public_headers
+        headers=[('access-control-allow-origin','*'),('access-control-allow-credentials','true'),('strict-transport-security','max-age=31536000')]
+        self.assertEqual(_public_headers(headers),headers)
+
     def test_public_header_filter_keeps_retry_and_vary(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('retry-after','30'),('vary','accept-encoding')]), [('retry-after','30'),('vary','accept-encoding')])

@@ -500,3 +500,5 @@ E-TRANS-037 update: ETag and Last-Modified remain public end-to-end response fie
 E-TRANS-037 update: Location remains an end-to-end response field; relative paths and percent-encoded query values pass through without transport rewriting. Redirect resolution belongs to the response/session layer.
 
 E-TRANS-037 update: Retry-After and Vary remain public end-to-end response fields; transport preserves their values and leaves retry/cache policy to upper layers.
+
+E-TRANS-037 update: CORS fields and Strict-Transport-Security remain public end-to-end response headers; no policy enforcement or rewriting is performed at transport conversion.
