@@ -36,9 +36,9 @@ class SessionTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, 'closed'):
             client.get('https://example.test')
 
-    def test_default_transport_explicitly_pending(self):
+    def test_default_transport_rejects_unsupported_protocol(self):
         with Session(trust_env=False) as client, self.assertRaises(NotImplementedError):
-            client.get('https://example.test')
+            client.get('https://example.test', http_version='h3_only')
 
 
 class AsyncSessionTests(unittest.IsolatedAsyncioTestCase):

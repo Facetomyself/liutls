@@ -112,3 +112,7 @@ Pinned W2 `liutls/sessions.py:303–435,438–625` supplies argument preparation
 ## E-API-010 — one-shot request helpers
 
 Pinned W2 `liutls/api.py:10–89` defines constructor and request option routing, verb defaults, and session ownership. `tests/test_api.py` checks constructor and request calls with a mock adapter. The reconstruction preserves an existing stream close callback and guarantees session release afterward. Actual network transport remains pending.
+
+## E-TRANS-001 — direct HTTP/1.1 baseline
+
+The default adapter uses CPython `http.client` and `ssl`, not the original native implementation. Unit fixtures verify the origin, request target, timeout and connection cleanup, plus fail-closed handling for a configured proxy. A local test on CPython 3.10 connected to `127.0.0.1` with `trust_env=False` and exercised synchronous buffering, synchronous streaming and asynchronous buffering. TLS, proxy transport, redirect following, Cookie transmission, browser fingerprints and original-wheel parity remain open.

@@ -2,6 +2,7 @@
 from collections.abc import Mapping
 from threading import RLock
 
+from ._http1 import Http1Transport
 from ._session_policy import CookieSync, _proxy_layer, merge_proxy_settings, normalize_timeout, normalize_verify
 from .cookies import cookie_to_core_dict, merge_cookies, RequestsCookieJar
 from .models import PreparedRequest, Response, _hooks
@@ -24,7 +25,7 @@ class _BaseSession:
         self.hooks = _hooks(hooks)
         self._cookies = CookieSync()
         merge_cookies(self.cookies, cookies)
-        self._core = _core_session
+        self._core = Http1Transport() if _core_session is None else _core_session
         self._lock = RLock()
         self._closed = False
 
@@ -43,8 +44,6 @@ class _BaseSession:
         with self._lock:
             if self._closed:
                 raise RuntimeError('Session is closed')
-            if self._core is None:
-                raise NotImplementedError('A transport adapter is required')
             merged_headers = self.headers.copy()
             merged_headers.update(headers or {})
             if isinstance(self.params, Mapping) and isinstance(params, Mapping):
