@@ -166,7 +166,11 @@ class Http2Transport:
         if isinstance(proxy,str):
             normalized_proxy=proxy.strip().lower().rstrip('/')
             if any(ord(char)<33 or ord(char)>126 for char in normalized_proxy): raise ConnectionError('Invalid HTTP/2 pool proxy key')
-        key=(Http2Transport.origin_key(url), bool(verify), ca_bundle_path, normalized_proxy, profile)
+        normalized_profile=profile
+        if isinstance(profile,str):
+            normalized_profile=profile.strip()
+            if not normalized_profile or len(normalized_profile)>255 or any(ord(char)<33 or ord(char)>126 for char in normalized_profile): raise ConnectionError('Invalid HTTP/2 pool profile key')
+        key=(Http2Transport.origin_key(url), bool(verify), ca_bundle_path, normalized_proxy, normalized_profile)
         try: hash(key)
         except TypeError as error: raise ConnectionError('HTTP/2 pool key values must be hashable') from error
         return key

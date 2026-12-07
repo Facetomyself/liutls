@@ -198,3 +198,4 @@
 | HTTP/2 pool proxy key 规范化 | E-TRANS-041，key 夹具 | 已验证字符串 proxy trim/lower/trailing slash 归一化 |
 | HTTP/2 pool proxy key 校验 | E-TRANS-041，key 夹具 | 已验证控制字符 proxy 拒绝和 None/empty 分区语义 |
 | HTTP/2 pool Profile identity | E-TRANS-041，key 夹具 | 已验证可哈希 Profile identity 参与 key、不可哈希对象拒绝 |
+| HTTP/2 pool Profile key 校验 | E-TRANS-041，key 夹具 | 已验证空值、控制字符和超长 Profile identity 拒绝 |

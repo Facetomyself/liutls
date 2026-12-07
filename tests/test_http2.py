@@ -146,6 +146,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertNotEqual(Http2Transport.pool_key('https://example.test/',True,None,None,None), Http2Transport.pool_key('https://example.test/',True,'',None,None))
 
+    def test_pool_key_rejects_invalid_string_profile_identity(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for profile in ('', 'bad\nprofile', 'x'*256):
+            with self.subTest(profile=profile), self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=profile)
+
     def test_pool_key_accepts_hashable_profile_identity(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('https://example.test/',profile='profile-a')[-1],'profile-a')
