@@ -612,3 +612,5 @@ E-TRANS-041 update: pool_key checks that all partition values are hashable befor
 E-TRANS-041 update: pool_key canonicalizes scheme/host casing and effective default HTTPS port, so `HTTPS://EXAMPLE.test/` and `https://example.test:443/` share the same origin partition.
 
 E-TRANS-041 update: pool_key preserves None versus empty-string CA bundle as distinct partition values; proxy and profile values remain explicit hashable partition inputs.
+
+E-TRANS-041 update: string proxy partition values are normalized by trim, lowercase and trailing-slash removal for key stability; non-string proxy values remain explicit hashable inputs.
