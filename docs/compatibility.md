@@ -114,3 +114,4 @@
 | HTTP/2 authority 默认端口 | E-TRANS-035，URL 伪头夹具 | 已验证 HTTPS 443 省略、非默认端口保留和 IPv6 authority 处理 |
 | HTTP/2 query/path fragment delimiter | E-TRANS-038，synthetic path 夹具 | 已验证 raw `#` 拒绝、percent-encoded fragment data 保留 |
 | HTTP/2 percent-encoding | E-TRANS-038，URL 伪头夹具 | 已验证 `%2F` / `%23` 在 path/query 中原样保留 |
+| HTTP/2 空 query 分隔符 | E-TRANS-038，URL 伪头夹具 | 已验证空 query 不生成尾随 `?`、非空 query 保持原样 |

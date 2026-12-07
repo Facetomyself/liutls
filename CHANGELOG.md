@@ -125,3 +125,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 规范化 HTTP/2 authority 默认 HTTPS 端口。
 - 强化 HTTP/2 path 对 raw fragment delimiter 的拒绝并保留编码数据。
 - 增加 HTTP/2 percent-encoded path/query 原样保留回归。
+- 增加 HTTP/2 空 query 分隔符回归。

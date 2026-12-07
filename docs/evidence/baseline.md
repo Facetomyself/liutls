@@ -436,3 +436,5 @@ E-TRANS-035 update: HTTPS default port 443 is removed from `:authority`; explici
 E-TRANS-038 update: the pseudo-header path rejects a raw fragment delimiter even when a synthetic parsed object leaves it in the path field; encoded ``%23` remains data and is preserved.
 
 E-TRANS-038 update: encoded path/query octets such as `%2F` and `%23` are preserved byte-for-byte in `:path`; the reconstruction does not decode and re-encode the URI before h2 transmission.
+
+E-TRANS-038 update: an empty query delimiter (`?` with no query bytes) is omitted from `:path`; a nonempty query retains its separator and bytes.
