@@ -101,3 +101,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 非目标 stream 事件诊断状态，统一多 stream 边界记录。
 - 调整 HTTP/2 事件分支顺序，保证 GOAWAY 和 server push 专用诊断不被通用分支覆盖。
 - 强化 HTTP/2 :status 唯一性与 100-599 范围校验。
+- 校验 HTTP/2 公共响应头控制字符，阻断 NUL/CR/LF 和头名控制字节。

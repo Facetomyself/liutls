@@ -366,3 +366,7 @@ E-TRANS-030 update: ConnectionTerminated/GOAWAY is now handled before generic st
 ## E-TRANS-031 — HTTP/2 status cardinality and range
 
 The response parser requires exactly one `:status` in the initial header block and accepts only integer status values 100 through 599. Duplicate, missing and out-of-range values become ConnectionError.
+
+## E-TRANS-032 — HTTP/2 response header controls
+
+Public response-header conversion rejects control bytes in field names except HTAB, and rejects NUL/CR/LF in values. Pseudo-fields are filtered first; accepted byte names/values are Latin-1 decoded.

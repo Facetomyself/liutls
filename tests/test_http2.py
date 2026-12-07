@@ -263,3 +263,8 @@ class Http2CapabilityTests(unittest.TestCase):
         for headers in ([], [(':status','200'),(':status','204')], [(':status','99')], [(':status','600')]):
             with self.subTest(headers=headers), self.assertRaises(ConnectionError): _parse_status(headers)
         self.assertEqual(_parse_status([(':status','204')]),204)
+
+    def test_public_headers_reject_control_characters(self):
+        from liutls._http2 import _public_headers
+        for pair in [(('x\n','value'),), (('x-name','bad\rvalue'),), (('x-name','bad\x00value'),)]:
+            with self.subTest(pair=pair), self.assertRaises(ConnectionError): _public_headers(list(pair))
