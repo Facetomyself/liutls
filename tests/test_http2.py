@@ -236,6 +236,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(':status','200'),('x-a','1'),(':authority','x'),('x-b','2')]), [('x-a','1'),('x-b','2')])
 
+    def test_pseudo_headers_derive_from_url_and_method(self):
+        from urllib.parse import urlsplit
+        from liutls._http2 import _pseudo_headers
+        self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1#fragment')),
+                         [(':method','POST'),(':authority','example.test:8443'),(':scheme','https'),(':path','/a?q=1')])
+
     def test_request_header_filter_rejects_controls_and_limits(self):
         from liutls._http2 import _request_headers
         with self.assertRaises(ConnectionError): _request_headers([('x\n','value')])

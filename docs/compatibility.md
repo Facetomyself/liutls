@@ -96,3 +96,4 @@
 | HTTP/2 头名小写化 | E-TRANS-029，纯转换夹具 | 已验证普通字段名规范化为小写并参与校验和大小统计 |
 | HTTP/2 请求头校验 | E-TRANS-034，纯转换夹具 | 已验证小写化、伪头/控制字符拒绝和双重大小上限 |
 | HTTP/2 请求头顺序与删除 | E-TRANS-034，纯转换夹具 | 已验证重复头保序、None 值剔除、伪头由 transport 生成 |
+| HTTP/2 伪头构造 | E-TRANS-035，纯 URL 转换夹具 | 已验证方法大写、authority/ scheme/path 派生及 fragment 排除 |
