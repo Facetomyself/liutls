@@ -157,3 +157,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 CORS/Strict-Transport-Security 响应头保留回归。
 - 增加 HTTP/2 Upgrade/WebSocket hop-by-hop 头拒绝回归。
 - 增加 HTTP/2 TE 头仅允许 trailers 的协议回归。
+- 区分 HTTP/2 请求侧与响应侧 TE 头策略，响应侧统一剔除。

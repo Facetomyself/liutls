@@ -40,7 +40,7 @@ def _public_headers(headers, max_bytes=65536, max_field_bytes=8192):
     result=[]; total=0
     for key, value in normalized:
         if key.startswith(':'): continue
-        if key in _HOP_BY_HOP or key in nominated: continue
+        if key in _RESPONSE_HOP_BY_HOP or key in nominated: continue
         if not key or any(not (char.isascii() and (char.isalnum() or char in "!#$%&'*+-.^_`|~")) for char in key): raise ConnectionError('Invalid HTTP/2 response header name')
         if isinstance(value, bytes): value=value.decode('latin-1')
         if any(ord(char) in (0,10,13) for char in value): raise ConnectionError('Invalid HTTP/2 response header value')
@@ -92,6 +92,7 @@ def _pseudo_headers(method, parsed):
 
 
 _HOP_BY_HOP = {'connection','keep-alive','proxy-connection','transfer-encoding','upgrade','trailer'}
+_RESPONSE_HOP_BY_HOP = _HOP_BY_HOP | {'te'}
 
 
 def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
