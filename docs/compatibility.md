@@ -134,3 +134,4 @@
 | HTTP/2 Connection token 校验 | E-TRANS-037，响应头转换夹具 | 已验证逗号 token ASCII 约束及非法 token 拒绝 |
 | HTTP/2 nominated 字段大小 | E-TRANS-037，响应头转换夹具 | 已验证 Connection 声明字段先剔除、再进行公共头大小统计 |
 | HTTP/2 Connection token OWS | E-TRANS-037，响应头转换夹具 | 已验证逗号拆分、OWS 剥除和空 token 忽略 |
+| HTTP/2 端到端响应头 | E-TRANS-037，响应头转换夹具 | 已验证 Date/Server/Cache-Control 保留、逐跳字段剔除 |

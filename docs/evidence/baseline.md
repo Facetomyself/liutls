@@ -484,3 +484,5 @@ E-TRANS-037 update: Connection-nominated response field tokens must themselves b
 E-TRANS-037 update: fields nominated by Connection are removed before public field validation and size accounting, so their bytes do not consume the end-to-end response header budget.
 
 E-TRANS-037 update: Connection nominated tokens split on commas, trim surrounding optional whitespace and ignore empty entries; non-token characters still raise ConnectionError.
+
+E-TRANS-037 update: ordinary end-to-end response fields such as Date, Server and Cache-Control remain public; only fixed or Connection-nominated hop-by-hop fields are removed.
