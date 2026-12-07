@@ -528,3 +528,5 @@ E-TRANS-040 update: Content-Length field-name matching is case-insensitive after
 E-TRANS-040 update: Content-Length field names must be exact after case normalization; surrounding whitespace in a field name is rejected rather than stripped.
 
 E-TRANS-040 update: repeated Content-Length fields may vary in header-name case and decimal leading zeros; matching numeric values are accepted regardless of declaration order.
+
+E-TRANS-040 update: Content-Length validation uses initial response headers and aggregated DATA length; ordinary trailer fields are not treated as length declarations or body bytes.
