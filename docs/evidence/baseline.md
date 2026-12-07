@@ -438,3 +438,5 @@ E-TRANS-038 update: the pseudo-header path rejects a raw fragment delimiter even
 E-TRANS-038 update: encoded path/query octets such as `%2F` and `%23` are preserved byte-for-byte in `:path`; the reconstruction does not decode and re-encode the URI before h2 transmission.
 
 E-TRANS-038 update: an empty query delimiter (`?` with no query bytes) is omitted from `:path`; a nonempty query retains its separator and bytes.
+
+E-TRANS-038 update: synthetic parsed path/query values containing spaces and non-ASCII characters are preserved by pseudo-header construction; this layer does not silently URL-quote or decode them. Public request preparation remains responsible for normalized URL inputs.

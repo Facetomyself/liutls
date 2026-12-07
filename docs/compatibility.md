@@ -115,3 +115,4 @@
 | HTTP/2 query/path fragment delimiter | E-TRANS-038，synthetic path 夹具 | 已验证 raw `#` 拒绝、percent-encoded fragment data 保留 |
 | HTTP/2 percent-encoding | E-TRANS-038，URL 伪头夹具 | 已验证 `%2F` / `%23` 在 path/query 中原样保留 |
 | HTTP/2 空 query 分隔符 | E-TRANS-038，URL 伪头夹具 | 已验证空 query 不生成尾随 `?`、非空 query 保持原样 |
+| HTTP/2 path/query shape | E-TRANS-038，synthetic parsed URL | 已验证 transport 保留输入形状、不隐式重编码；上游 URL preparation 差分另行验收 |
