@@ -94,3 +94,9 @@ Pinned W2 `liutls/models.py:39–100,439–629,653–706,886–911` defines TLS 
 ## E-API-006 — stream ownership and decoding
 
 Pinned W2 `liutls/models.py:611–650,708–911` separates buffering from single-use iteration, handles incremental Unicode decoding, and releases the stream in cleanup. `tests/test_streaming_response.py` covers sync and async fake transports, cancellation during a pending read, and callback ownership. The reconstruction acquires the stream when iteration starts and propagates explicit iterator closure through its internal generators. Original-wheel runtime and server backpressure remain unverified.
+
+## E-API-007 — Cookie jar and response conversion
+
+Pinned W2 `liutls/cookies.py:11–355` and `liutls/models.py:506–509` describe scoped lookup and conflict detection, dirty and clear tracking, and transport-field conversion. The reconstruction preserves the archived repeated-domain behavior of `multiple_domains`. `tests/test_cookies.py` covers scope, conflicts, copy, merge, conversion and clean response loading with synthetic inputs. Native cookie policy and session synchronization remain pending.
+
+Compatibility correction: `copy()` carries the existing stdlib policy via `_policy`; the archived call to `get_policy()` names a method absent on the tested CPython CookieJar.

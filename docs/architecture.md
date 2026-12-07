@@ -21,3 +21,5 @@
 `src/liutls/models.py` 增加离线请求准备，独立于后续会话与传输；multipart 序列化由 `src/liutls/_multipart.py` 负责。
 
 `src/liutls/_response.py` 将缓冲传输结果或 `next_chunk` / `anext_chunk` 流转换为公开响应模型；`models.py` 暴露公共类型。
+
+`src/liutls/cookies.py` 管理 Cookie 作用域与变更状态，并在响应和传输数据之间转换。

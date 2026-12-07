@@ -3,12 +3,12 @@ import codecs
 from dataclasses import dataclass
 from datetime import timedelta
 from http import HTTPStatus
-from http.cookiejar import CookieJar
 import json
 import re
 from typing import Optional
 from urllib.parse import urljoin
 
+from .cookies import RequestsCookieJar, core_cookie_to_stdlib
 from .exceptions import HTTPError, JSONDecodeError, StreamConsumedError
 from .structures import CaseInsensitiveDict
 
@@ -61,7 +61,7 @@ class Response:
         self.raw_headers = []
         self.raw = self.encoding = self.request = self.tls_info = self._next = None
         self.history = []
-        self.cookies = CookieJar()
+        self.cookies = RequestsCookieJar()
         self.elapsed = timedelta()
         self.http_version = 'HTTP/1.1'
         self._content = b''
@@ -71,8 +71,6 @@ class Response:
 
     @classmethod
     def from_core(cls, core_resp, request=None, close_callback=None):
-        if getattr(core_resp, 'cookies', None):
-            raise NotImplementedError('Core cookie conversion is pending')
         response = cls()
         response.status_code = int(core_resp.status_code)
         try:
@@ -83,6 +81,9 @@ class Response:
         response.url = str(core_resp.url)
         response.http_version = str(core_resp.http_version)
         response.elapsed = timedelta(milliseconds=float(core_resp.elapsed_ms))
+        for item in getattr(core_resp, 'cookies', None) or ():
+            response.cookies.set_cookie(core_cookie_to_stdlib(item))
+        response.cookies._dirty = response.cookies._cleared = False
         response.request = request
         response.tls_info = TlsInfo.from_core(getattr(core_resp, 'tls_info', None))
         response.raw_headers = list(core_resp.headers)
