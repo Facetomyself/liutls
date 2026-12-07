@@ -194,3 +194,7 @@ Pinned `liutls/profiles.py:10–212` supplies the preset names, optional fields,
 ## E-API-014 — profile adapter dispatch
 
 Pinned `liutls/sessions.py:396–433` resolves the selected preset and sends its override dictionary to the adapter. The reconstruction tests sync and async dispatch with mocks and verifies that custom profiles trigger an explicit error before the standard HTTP/1.1 adapter opens a connection. Its default path uses standard-library TLS and HTTP behavior; no browser fingerprint equivalence is claimed.
+
+## E-BUILD-003 — repeatable local wheel bytes
+
+With the default `SOURCE_DATE_EPOCH=315532800`, two isolated builds on the same checkout and toolchain produced SHA-256 `d01a36159916eacc6fdd7174f4204becb3bba18dc1a215ce1cd0450c8c983ed3`. Both passed isolated installation. This records same-toolchain repeatability; cross-platform digest parity remains open.

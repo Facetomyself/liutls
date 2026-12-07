@@ -15,6 +15,8 @@ def main():
     env = dict(os.environ, PIP_CONFIG_FILE=os.devnull)
     env.pop('PYTHONPATH', None)
     env.pop('PYTHONHOME', None)
+    # Use the earliest ZIP timestamp by default; release automation can supply its own epoch.
+    env.setdefault('SOURCE_DATE_EPOCH', '315532800')
     with TemporaryDirectory(prefix='liutls-wheel-check-') as folder:
         work = Path(folder)
         output = work / 'output'
