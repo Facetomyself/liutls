@@ -422,3 +422,7 @@ E-TRANS-038 update: pseudo-header derivation accepts case-insensitive HTTPS sche
 ## E-TRANS-035 update — HTTP/2 method token
 
 Pseudo-header derivation uppercases methods and requires a non-empty visible ASCII token. Control, DEL and non-token values are rejected before h2 encoding.
+
+## E-TRANS-038 update — HTTP/2 origin-form path
+
+The `:path` pseudo-header rejects fragments and non-origin-form paths, defaults an empty path to `/`, preserves query text, and rejects control characters.

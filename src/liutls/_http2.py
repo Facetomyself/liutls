@@ -73,7 +73,9 @@ def _pseudo_headers(method, parsed):
         if parsed.port is not None and not 1 <= parsed.port <= 65535: raise InvalidURL('Invalid HTTP/2 port')
         if ':' in parsed.hostname and not authority.startswith('['): raise InvalidURL('Invalid IPv6 authority')
     except (AttributeError, ValueError) as error: raise InvalidURL('Invalid HTTP/2 authority') from error
+    if getattr(parsed, 'fragment', ''): raise InvalidURL('HTTP/2 path cannot contain a fragment')
     path = (parsed.path or '/') + (('?' + parsed.query) if parsed.query else '')
+    if not path.startswith('/'): raise InvalidURL('HTTP/2 path must be origin-form')
     if any(ord(char) < 32 for char in path): raise InvalidURL('Invalid HTTP/2 path characters')
     return [(':method', method), (':authority', authority), (':scheme', 'https'), (':path', path)]
 

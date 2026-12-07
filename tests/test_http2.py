@@ -263,6 +263,15 @@ class Http2CapabilityTests(unittest.TestCase):
         parsed=SimpleNamespace(scheme='HTTPS',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/',query='')
         self.assertEqual(_pseudo_headers('GET',parsed)[2],(':scheme','https'))
 
+    def test_pseudo_headers_reject_fragment_and_absolute_path(self):
+        from types import SimpleNamespace
+        from urllib.parse import urlsplit
+        from liutls._http2 import _pseudo_headers
+        parsed=urlsplit('https://example.test/a?q=1#frag')
+        with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
+        malformed=SimpleNamespace(scheme='https',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='a',query='q=1',fragment='')
+        with self.assertRaises(Exception): _pseudo_headers('GET',malformed)
+
     def test_pseudo_headers_reject_control_path(self):
         from types import SimpleNamespace
         from liutls._http2 import _pseudo_headers
@@ -284,7 +293,7 @@ class Http2CapabilityTests(unittest.TestCase):
     def test_pseudo_headers_derive_from_url_and_method(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers
-        self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1#fragment')),
+        self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1')),
                          [(':method','POST'),(':authority','example.test:8443'),(':scheme','https'),(':path','/a?q=1')])
 
     def test_request_header_filter_rejects_hop_by_hop_headers(self):
