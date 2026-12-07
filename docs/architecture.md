@@ -77,3 +77,7 @@ HTTP/2 TLS 握手后将活动 socket 集合从 raw socket 原子切换到 SSLSoc
 HTTP/2 活动 socket 附带规范化 origin key 供后续连接池分区；当前请求结束即关闭连接，不复用。
 
 HTTP/2 传输保留最近一次关闭原因用于证据与动态差分记录。
+
+### HTTP/2 连接池前置契约（待实现）
+
+当前请求模型为每次请求独立 TLS socket 和 `H2Connection`，请求结束后释放 socket。后续连接池实现必须按 `(scheme, hostname, effective_port, verify, ca_bundle_path, client_identity, proxy_route, profile)` 分区；不同 key 不共享 TLS 会话或 h2 状态。复用连接必须为每个请求分配独立 stream，路由响应事件按 stream ID 隔离，GOAWAY 后停止新 stream，活动 stream 完成后关闭连接。当前 `origin_key` 只用于生命周期 bookkeeping，不代表复用已经完成。

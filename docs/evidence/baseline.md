@@ -600,3 +600,7 @@ E-TRANS-036 correction: a transient edit syntax error in `_body_frames` was fixe
 E-BUILD-005 final local readback: after `git fetch origin main`, pinned and origin main remain `9a1b5bc81cef798cada10c64d74e336563324535`; reconstruction is `c400e4430fa18b4d6fc9b4fc2d1e0460f657e2d4`. Transport contract audit, public export audit, signature audit, isolated wheel build/install, baseline hashes and `LIUTLS_LOOPBACK=1` full suite all passed. Full suite result: 205 tests passed, six loopback tests skipped by default gating semantics.\nEOF
 cat >> CHANGELOG.md <<'EOF'
 - 完成当前重建分支的上游、边界、构建和全量回归收口验证。
+
+## E-TRANS-041 — HTTP/2 pooling boundary
+
+Observed in current reconstruction: each `request_sync` creates a fresh TLS socket and `H2Connection`, then closes it after stream completion. The existing origin key and active socket set are bookkeeping only. Reuse is not claimed. The next independent experiment must cover same-origin stream allocation, cross-origin isolation, GOAWAY drain, cancellation and TLS/profile/proxy partitioning.

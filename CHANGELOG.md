@@ -202,3 +202,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 window 负增长与超大窗口分帧边界回归。
 - 将 HTTP/2 flow window/frame size accessor 异常映射为 ConnectionError。
 - 修正 HTTP/2 body framing 临时编辑语法错误并通过完整门禁。
+- 登记 HTTP/2 连接池前置契约与未实现的 stream/GOAWAY drain 实验边界。
