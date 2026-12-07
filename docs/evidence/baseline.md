@@ -656,3 +656,5 @@ E-TRANS-041 update: bracketed IPv6 origin with nondefault port stores unbrackete
 E-TRANS-041 update: origin_key preserves trailing-dot host identity; `example.test` and `example.test.` are distinct pool partitions because DNS canonicalization is outside this boundary.
 
 E-TRANS-041 update: origin_key ignores path/query for origin partitioning but rejects URL fragments, preserving clean origin semantics.
+
+E-TRANS-041 update: pool keys remain distinct when verify changes or when CA bundle changes from None to an explicit path; TLS trust configuration cannot cross-reuse a pool partition.

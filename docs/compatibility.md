@@ -217,3 +217,4 @@
 | HTTP/2 pool IPv6 非默认端口 | E-TRANS-041，origin key 夹具 | 已验证 bracketed IPv6 host 与 explicit port 稳定保留 |
 | HTTP/2 pool trailing dot | E-TRANS-041，origin key 夹具 | 已验证 trailing-dot host 与无尾点 host 分区不同 |
 | HTTP/2 pool query/fragment 组合 | E-TRANS-041，origin key 夹具 | 已验证 query 忽略、fragment 拒绝 |
+| HTTP/2 pool TLS 分区组合 | E-TRANS-041，key 夹具 | 已验证 verify/CA 变化生成不同 pool key |

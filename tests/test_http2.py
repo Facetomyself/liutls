@@ -126,6 +126,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.pool_key('HTTPS://EXAMPLE.test/',True,None,None,None), Http2Transport.pool_key('https://example.test:443/',True,None,None,None))
 
+    def test_pool_key_tls_verify_and_ca_combinations_are_distinct(self):
+        from liutls._http2 import Http2Transport
+        base=Http2Transport.pool_key('https://example.test/',True,None,None,None)
+        self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',False,None,None,None))
+        self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',True,'ca.pem',None,None))
+
     def test_pool_key_partitions_tls_proxy_and_profile(self):
         from liutls._http2 import Http2Transport
         base=Http2Transport.pool_key('HTTPS://EXAMPLE.test/',True,None,None,'profile-a')
