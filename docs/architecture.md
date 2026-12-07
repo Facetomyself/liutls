@@ -31,3 +31,5 @@
 `src/liutls/api.py` 提供顶层 HTTP 方法；缓冲请求由上下文管理会话，流式请求由响应关闭回调释放会话。
 
 `src/liutls/_http1.py` provides the default direct HTTP/1.1 adapter using the standard library; transport injection remains available.
+
+默认 HTTP/1.1 适配器逐跳处理重定向，收集历史；跨源跳转时移除绑定到原始源的请求头。

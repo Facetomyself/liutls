@@ -116,3 +116,7 @@ Pinned W2 `liutls/api.py:10–89` defines constructor and request option routing
 ## E-TRANS-001 — direct HTTP/1.1 baseline
 
 The default adapter uses CPython `http.client` and `ssl`, not the original native implementation. Unit fixtures verify the origin, request target, timeout and connection cleanup, plus fail-closed handling for a configured proxy. A local test on CPython 3.10 connected to `127.0.0.1` with `trust_env=False` and exercised synchronous buffering, synchronous streaming and asynchronous buffering. TLS, proxy transport, redirect following, Cookie transmission, browser fingerprints and original-wheel parity remain open.
+
+## E-TRANS-002 — direct HTTP redirect handling
+
+Pinned W2 `sessions.py:424–425` passes redirect options to the native transport; `models.py:511–532,566–577` supplies response history and redirect metadata. Reconstruction fixtures verify method and body handling, origin-bound header removal, redirect budgets, target validation and closure of intermediate streams. Native redirect rules and real-network parity remain unverified.

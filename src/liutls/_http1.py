@@ -6,9 +6,35 @@ import ssl
 from threading import RLock
 from time import monotonic
 from types import SimpleNamespace
-from urllib.parse import urlsplit, urlunsplit
+from urllib.parse import urljoin, urlsplit, urlunsplit
 
-from .exceptions import ConnectTimeout, ConnectionError, InvalidURL, ProxyError, ReadTimeout, SSLError
+from .exceptions import ConnectTimeout, ConnectionError, InvalidURL, ProxyError, ReadTimeout, SSLError, TooManyRedirects
+
+_REDIRECT_CODES = {301, 302, 303, 307, 308}
+_ENTITY_HEADERS = {'content-length', 'content-type', 'transfer-encoding'}
+_ORIGIN_HEADERS = {'authorization', 'cookie', 'host', 'proxy-authorization'}
+
+
+def _origin(url):
+    parsed = urlsplit(url)
+    default_port = 443 if parsed.scheme == 'https' else 80
+    return parsed.scheme, parsed.hostname, parsed.port if parsed.port is not None else default_port
+
+
+def _redirect_options(options, status, target):
+    result = dict(options, url=target)
+    method = options['method']
+    if (status in {302, 303} and method != 'HEAD') or (status == 301 and method == 'POST'):
+        result['method'] = 'GET'
+    excluded = set()
+    if status not in {307, 308}:
+        excluded.update(_ENTITY_HEADERS)
+        result['body'] = None
+    if _origin(options['url']) != _origin(target):
+        excluded.update(_ORIGIN_HEADERS)
+    result['headers'] = [(key, value) for key, value in (options['headers'] or ())
+                         if key.lower() not in excluded]
+    return result
 
 
 class _Body:
@@ -60,8 +86,32 @@ class Http1Transport:
         for conn in active:
             conn.close()
 
-    def request_sync(self, *, method, url, headers, body, cookies, proxies, connect_timeout_ms,
-                     read_timeout_ms, verify, ca_bundle_path, cert, stream, http_version, **options):
+    def request_sync(self, *, allow_redirects=True, max_redirects=30, **options):
+        history = []
+        while True:
+            reply = self._request_once(**options)
+            location = next((value for key, value in reply.headers if key.lower() == 'location'), '')
+            if not allow_redirects or reply.status_code not in _REDIRECT_CODES or not location:
+                reply.history = history
+                return reply
+            stream = getattr(reply, 'stream', None)
+            if stream is not None:
+                stream.close()
+                reply.stream = None
+            if len(history) >= max_redirects:
+                raise TooManyRedirects(f'Exceeded {max_redirects} redirects')
+            target = urljoin(options['url'], location)
+            try:
+                destination = _origin(target)
+            except ValueError as error:
+                raise InvalidURL('Invalid redirect URL') from error
+            if destination[0] not in {'http', 'https'} or not destination[1]:
+                raise InvalidURL('Redirect target must be an HTTP origin')
+            history.append(reply)
+            options = _redirect_options(options, reply.status_code, target)
+
+    def _request_once(self, *, method, url, headers, body, cookies, proxies, connect_timeout_ms,
+                      read_timeout_ms, verify, ca_bundle_path, cert, stream, http_version, **options):
         parsed = urlsplit(url)
         if proxies and any(k != 'no' and v for k, v in proxies.items()):
             raise ProxyError('Proxy routing requires an explicit transport adapter')
