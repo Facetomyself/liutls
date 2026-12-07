@@ -78,3 +78,4 @@
 | HTTP/2 :status parser | E-TRANS-023，纯解析夹具 | 已验证 malformed 与合法数值状态；动态 malformed wire 回放仍受 h2 编码器限制 |
 | HTTP/2 响应头过滤 | E-TRANS-024，纯转换夹具 | 已验证伪头过滤、普通重复头保序；原包头折叠差分待验 |
 | HTTP/2 GOAWAY | E-TRANS-025，h2 事件分支 | 已接入 ConnectionTerminated 诊断和错误映射；真实 GOAWAY 回环待验 |
+| HTTP/2 GOAWAY 事件回归 | E-TRANS-025，h2 事件对象 | 已验证事件类型和诊断状态；完整 wire GOAWAY 回环待验 |

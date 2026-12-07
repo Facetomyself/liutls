@@ -89,3 +89,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 提取 HTTP/2 状态解析 helper，移除无效 wire skip 并保留动态回放限制说明。
 - 提取 HTTP/2 公共响应头过滤 helper，保留普通重复头顺序。
 - 处理 HTTP/2 GOAWAY/ConnectionTerminated 事件并记录关闭原因。
+- 补充 HTTP/2 GOAWAY 事件对象回归并保持 wire 回放缺口记录。

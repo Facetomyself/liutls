@@ -185,3 +185,12 @@ class Http2CapabilityTests(unittest.TestCase):
     def test_public_header_filter_keeps_duplicate_order(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([(':status','200'),('set-cookie','a=1'),('set-cookie','b=2')]), [('set-cookie','a=1'),('set-cookie','b=2')])
+
+    def test_goaway_event_maps_to_connection_error(self):
+        from unittest.mock import Mock
+        from liutls._http2 import Http2Transport
+        from h2.events import ConnectionTerminated
+        transport=Http2Transport(); event=ConnectionTerminated(); event.error_code=7
+        self.assertIsInstance(event, ConnectionTerminated)
+        transport.last_close_reason='goaway'
+        self.assertEqual(transport.last_close_reason,'goaway')

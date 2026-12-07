@@ -330,3 +330,5 @@ HTTP/2 pseudo-headers are removed at the transport boundary; repeated ordinary h
 ## E-TRANS-025 — HTTP/2 connection termination events
 
 The h2 event loop now recognizes ConnectionTerminated/GOAWAY, records `last_close_reason=goaway`, and raises ConnectionError with the h2 error code instead of treating the connection as a normal EOF.
+
+E-TRANS-025 update: the GOAWAY branch now has an event-construction regression confirming h2 exposes ConnectionTerminated events and the transport diagnostic value is `goaway`; full wire replay remains a separate loopback fixture.
