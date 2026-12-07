@@ -22,3 +22,13 @@ class Http2CapabilityTests(unittest.TestCase):
         with Session(http_version='h2', trust_env=False) as client:
             with self.assertRaises(ImportError):
                 client.get('https://example.test', stream=True)
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_alpn_mismatch_fails_before_h2_preface(self, create, context_factory):
+        raw = create.return_value; wrapped = context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value = 'http/1.1'
+        with Session(http_version='h2', trust_env=False) as client:
+            with self.assertRaisesRegex(Exception, 'ALPN'):
+                client.get('https://example.test')
+        raw.close.assert_called_once_with()

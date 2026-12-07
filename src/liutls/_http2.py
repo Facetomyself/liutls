@@ -44,6 +44,8 @@ class Http2Transport:
         self._sockets.add(sock)
         try:
             sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
+            if sock.selected_alpn_protocol() != 'h2':
+                raise ConnectionError('HTTP/2 ALPN negotiation failed')
             configuration = H2Configuration(client_side=True, header_encoding='utf-8')
             connection = H2Connection(config=configuration); connection.initiate_connection(); sock.sendall(connection.data_to_send())
             stream_id = connection.get_next_available_stream_id()

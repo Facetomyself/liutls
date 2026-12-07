@@ -230,3 +230,5 @@ E-TRANS-010 stream update: the HTTP/2 adapter now exposes buffered DATA through 
 E-TRANS-010 stream loopback acceptance: the local ALPN h2 server now serves two requests. One uses buffered response mode; the second uses `stream=True`, reads the exposed response stream and closes it. Both return HTTP/2 status 200 and the server observes distinct query paths.
 
 E-TRANS-010 request-body acceptance: the HTTP/2 loopback now uses POST with a `payload` body for the first request and verifies the server receives DATA bytes before END_STREAM. The second request retains the buffered stream path.
+
+E-TRANS-010 ALPN guard: the HTTP/2 adapter now checks the negotiated socket protocol before sending the HTTP/2 preface. A mocked `http/1.1` negotiation fails with a transport error and closes the raw connection.
