@@ -248,3 +248,5 @@ E-TRANS-010 multi-frame DATA acceptance: the HTTP/2 loopback sends a 60,000-byte
 E-TRANS-010 multi-frame DATA acceptance: loopback sends 60,000 bytes in 16,384-byte DATA frames. The client aggregates all frames into the buffered/stream response. This vector stays below the initial flow-control window; explicit WINDOW_UPDATE/backpressure scheduling remains pending.
 
 E-BUILD-004 latest readback: workflow run `47840774079` for commit `3d846ca` was queued at this check. Local gates passed after the multi-frame HTTP/2 update; hosted platform conclusions are pending.
+
+E-BUILD-004 hosted readback for `47841350563`: Ubuntu x86_64/Python 3.12, Ubuntu ARM64/Python 3.12, Ubuntu 22.04/Python 3.10 and Windows/Python 3.12 completed successfully; macOS-15/Python 3.12 remained queued.
