@@ -8,3 +8,7 @@
 - 发布用独立版本名；记录构建输入、依赖锁、兼容矩阵、产物 SHA-256 和回滚提交。完成远端读回后再宣布发布。
 
 构建和验证 Python 重建包：`PYTHONPATH=src python3 -m unittest discover -s tests -v`；离线打包：`python3 -m pip wheel --no-deps --no-build-isolation --no-index . -w dist`。在独立目标目录安装新轮包后验证导出。
+
+### HTTPS 回环回归
+
+常规测试默认跳过回环套件。使用 `LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_tls_loopback.py -v` 单独运行。需要 OpenSSL CLI；测试生成临时证书，只连接本机回环，不加载原版 wheel。
