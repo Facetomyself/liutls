@@ -34,4 +34,4 @@
 | HTTPS CA 配置错误 | E-TRANS-005，模拟 TLS 边界 | 已验证统一为 `SSLError`、保留异常链、连接构造前返回 |
 
 会话超时配置在传输前统一校验；NaN、无穷值及毫秒换算溢出均返回 `ValueError`。
-| HTTP 正向代理 | E-TRANS-007，模拟连接 | 已验证目标序列化、代理地址选择及建连失败路径；实际代理线路与 HTTPS CONNECT 待验 |
+| HTTP 正向代理 | E-TRANS-007，模拟连接与双端回环 | 已验证目标序列化、代理地址选择、建连失败和 HTTP 实际转发；HTTPS CONNECT 与原包差分待验 |

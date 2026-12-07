@@ -150,3 +150,5 @@ E-API-008 timeout validation now rejects non-finite inputs and millisecond conve
 ## E-TRANS-007 — HTTP forward proxy routing
 
 For an HTTP destination, the reconstructed adapter selects the scheme-specific proxy before the `all` entry, connects to that peer, and sends an absolute-form request target without the fragment or URL userinfo. Mock fixtures check peer selection, target serialization, socket failure without direct retry, and early errors for unsupported schemes. HTTPS CONNECT and original-wheel runtime comparison remain pending.
+
+E-TRANS-007 loopback acceptance: `tests/test_proxy_loopback.py` runs two listeners bound to `127.0.0.1`. The proxy records the absolute request target and Host, forwards solely to the fixture origin, and adds a fixture header. The origin records the path and added header; the client receives the origin body.

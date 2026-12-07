@@ -14,3 +14,5 @@
 常规测试默认跳过回环套件。使用 `LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_tls_loopback.py -v` 单独运行。需要 OpenSSL CLI；测试生成临时证书，只连接本机回环，不加载原版 wheel。
 
 HTTPS 回环套件包含双向 TLS 回归：服务端要求客户端证书，并核对成功请求的客户端证书主题。
+
+HTTP 正向代理的回环用例：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_proxy_loopback.py -v`。代理夹具仅连接本次用例启动的回环源站。
