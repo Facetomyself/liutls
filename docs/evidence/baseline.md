@@ -594,3 +594,5 @@ E-TRANS-036 update: body framing re-reads stream window per frame, so a growing 
 E-TRANS-036 update: a negative window after prior DATA progress fails closed without extra DATA; an oversized positive window is still bounded by max outbound frame size.
 
 E-TRANS-036 update: exceptions from h2 flow-window or max-frame-size lookup map to ConnectionError with the underlying exception as cause before body framing emits DATA.
+
+E-TRANS-036 correction: a transient edit syntax error in `_body_frames` was fixed before commit; py_compile, full 205-test suite, wheel build and baseline verification passed afterward.

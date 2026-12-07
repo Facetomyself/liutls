@@ -70,7 +70,8 @@ def _body_frames(connection, stream_id, body):
         if frame <= 0:
             raise ConnectionError('HTTP/2 request body is blocked by flow control')
         offset += frame
-        connection.send_data(stream_id, data[offset-frame:offset], end_stream=offset == len(data))
+        try: connection.send_data(stream_id, data[offset-frame:offset], end_stream=offset == len(data))
+        except Exception as error: raise ConnectionError('HTTP/2 request body frame encoding failed') from error
     if not data:
         connection.end_stream(stream_id)
 
