@@ -42,4 +42,4 @@
 | HTTP/1.1 实际报文截断 | E-TRANS-009，回环服务 | 缓冲与流式均识别长度截断及分块截断；完整分块对照正常；原包差分待验 |
 | HTTP 版本参数 | E-API-011，四平台 AST 与模拟传输 | 已验证别名、覆盖优先级及提前报错；HTTP/2、HTTP/3 线路待实现 |
 
-| 重建版 wheel CI | E-BUILD-002 | 五组矩阵已配置；GitHub runner 回执待核验 |
+| 重建版 wheel CI | E-BUILD-002 | 首次 CI：Linux x86_64/ARM64 与 Windows x64 的 Python 3.12 通过；Python 3.9 与 macOS 已调整 runner，复跑待核验 |
