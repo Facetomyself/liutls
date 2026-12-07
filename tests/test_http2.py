@@ -248,6 +248,10 @@ class Http2CapabilityTests(unittest.TestCase):
         for body in (bytearray(b'abcd'),memoryview(b'abcd')):
             connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
             _body_frames(connection,1,body); self.assertEqual(connection.send_data.call_args.args[1],b'abcd')
+        import array
+        body=memoryview(array.array('B',b'abcd'))[::2]
+        connection=Mock(); connection.local_flow_control_window.return_value=2; connection.max_outbound_frame_size=2
+        _body_frames(connection,1,body); self.assertEqual(connection.send_data.call_args.args[1],b'ac')
 
     def test_body_frames_reject_non_bytes_body(self):
         from unittest.mock import Mock

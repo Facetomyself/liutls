@@ -552,3 +552,5 @@ E-TRANS-036 update: multi-frame request bodies set END_STREAM false on every non
 E-TRANS-036 update: request-body framing accepts only bytes-like objects (bytes, bytearray, memoryview) and rejects text/arbitrary objects before h2 DATA serialization.
 
 E-TRANS-036 update: bytearray and memoryview request bodies are converted to bytes without payload changes before h2 framing.
+
+E-TRANS-036 update: non-contiguous memoryview bodies are materialized with `bytes()` before h2 framing; a strided view produces the expected selected-byte payload.
