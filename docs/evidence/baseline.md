@@ -396,3 +396,7 @@ Request bodies are split by the negotiated h2 outbound frame size and available 
 E-TRANS-036 update: zero outbound flow window fails closed before any `send_data` call, returning reconstructed ConnectionError. Automatic wait/retry on WINDOW_UPDATE is explicitly pending.
 
 E-TRANS-035 update: user-provided request pseudo-header names are rejected by `_request_headers`; method, authority, scheme and path remain transport-owned and are generated from request arguments.
+
+## E-TRANS-037 — HTTP/2 hop-by-hop request headers
+
+The request header boundary rejects Connection, Keep-Alive, Proxy-Connection, Transfer-Encoding and Upgrade. These HTTP/1.1 hop-by-hop fields cannot enter the h2 header block.

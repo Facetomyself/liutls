@@ -256,6 +256,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(_pseudo_headers('post',urlsplit('https://example.test:8443/a?q=1#fragment')),
                          [(':method','POST'),(':authority','example.test:8443'),(':scheme','https'),(':path','/a?q=1')])
 
+    def test_request_header_filter_rejects_hop_by_hop_headers(self):
+        from liutls._http2 import _request_headers
+        with self.assertRaises(ConnectionError): _request_headers([('connection','keep-alive')])
+        with self.assertRaises(ConnectionError): _request_headers([('transfer-encoding','chunked')])
+
     def test_request_header_filter_rejects_user_pseudo_headers(self):
         from liutls._http2 import _request_headers
         with self.assertRaises(ConnectionError): _request_headers([(':method','PUT')])
