@@ -47,3 +47,5 @@ HTTPS 适配器加载调用方配置的 PEM 客户端证书；跨源重定向清
 HTTP 目标可经显式配置的普通 HTTP 代理转发；代理建连失败直接报错。
 
 对 HTTPS 目标，标准库适配器通过配置的普通 HTTP 代理建立 CONNECT 隧道，并在隧道内对源站建立 TLS。
+
+CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源站请求使用单独的请求头集合。

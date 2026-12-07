@@ -96,7 +96,7 @@ class ProxyLoopbackTests(unittest.TestCase):
 
             class Proxy(QuietHandler):
                 def do_CONNECT(self):
-                    tunnels.append(self.path)
+                    tunnels.append((self.path, self.headers.get('Proxy-Authorization')))
                     if self.path != authority or len(tunnels) == 3:
                         self.send_error(403)
                         return
@@ -131,7 +131,7 @@ class ProxyLoopbackTests(unittest.TestCase):
                             client.get(url, timeout=3)
                         with self.assertRaises(ConnectionError):
                             client.get(url, verify=cert, timeout=3)
-                    self.assertEqual(tunnels, [authority] * 3)
+                    self.assertEqual(tunnels, [(authority, 'fixture'), (authority, None), (authority, None)])
                     self.assertEqual(seen, [('/origin?q=1', None)])
                 finally:
                     for server in (origin, proxy):

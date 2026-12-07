@@ -49,7 +49,8 @@ class HttpProxyTests(unittest.TestCase):
         self.assertEqual(result.content, b'tunneled')
         self.assertEqual(factory.call_args.args, ('proxy.test',))
         self.assertEqual(factory.call_args.kwargs['port'], 80)
-        connection.set_tunnel.assert_called_once_with('origin.test', port=8443)
+        connection.set_tunnel.assert_called_once_with('origin.test', port=8443,
+                                                       headers={'Proxy-Authorization': 'fixture'})
         connection.request.assert_called_once_with('GET', '/path?a=b', body=None,
                                                    headers={'X-Test': 'origin'})
 
@@ -62,3 +63,12 @@ class HttpProxyTests(unittest.TestCase):
         factory.assert_called_once()
         connection.request.assert_not_called()
         connection.close.assert_called_once_with()
+
+
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_invalid_proxy_authorization_fails_before_connection_creation(self, factory):
+        with Session(trust_env=False, proxy='http://proxy.test') as client:
+            for value in ('fixture\r\n', 'fixture\x00', 'é'):
+                with self.subTest(value=value), self.assertRaises(ProxyError):
+                    client.get('https://origin.test/', headers={'proxy-authorization': value})
+        factory.assert_not_called()

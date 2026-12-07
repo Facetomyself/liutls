@@ -217,6 +217,10 @@ class Http1Transport:
                 valid = False
             if not valid:
                 raise ProxyError('Expected an unauthenticated http:// proxy origin')
+        proxy_auth = next((v for k, v in (headers or ())
+                           if k.lower() == 'proxy-authorization'), None) if proxy else None
+        if proxy_auth is not None and any(not ' ' <= char <= '~' for char in proxy_auth):
+            raise ProxyError('Invalid proxy authorization header')
         if str(http_version).lower() not in {'auto', '1', '1.1', 'h1', 'http/1.1'}:
             raise NotImplementedError('The default transport implements HTTP/1.1')
         if cert is not None and parsed.scheme != 'https':
@@ -246,7 +250,11 @@ class Http1Transport:
             else:
                 conn = http.client.HTTPSConnection(proxy.hostname, port=proxy.port or 80,
                                                    timeout=opts['timeout'], context=context)
-                conn.set_tunnel(parsed.hostname, port=parsed.port or 443)
+                if proxy_auth is not None:
+                    conn.set_tunnel(parsed.hostname, port=parsed.port or 443,
+                                    headers={'Proxy-Authorization': proxy_auth})
+                else:
+                    conn.set_tunnel(parsed.hostname, port=parsed.port or 443)
         else:
             peer = proxy if proxy is not None else parsed
             conn = http.client.HTTPConnection(peer.hostname, **dict(opts, port=peer.port))
