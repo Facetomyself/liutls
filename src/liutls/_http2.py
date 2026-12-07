@@ -161,6 +161,7 @@ class Http2Transport:
         except ValueError as error: raise ConnectionError('Invalid HTTP/2 origin key URL') from error
         if str(parsed.scheme).lower() != 'https' or not host: raise ConnectionError('HTTP/2 origin key requires HTTPS scheme and host')
         if port is not None and not 1 <= port <= 65535: raise ConnectionError('Invalid HTTP/2 origin key port')
+        if '%' in host: raise ConnectionError('HTTP/2 origin key does not support IPv6 zone identifiers')
         return str(parsed.scheme).lower(), host.lower(), port or 443
 
     @staticmethod

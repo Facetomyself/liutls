@@ -209,3 +209,4 @@
 | HTTP/2 pool CA key 类型 | E-TRANS-041，key 夹具 | 已验证 string/None 接受、PathLike/对象拒绝 |
 | HTTP/2 pool origin URL 校验 | E-TRANS-041，origin key 夹具 | 已验证空/缺 host、非法端口和解析异常拒绝 |
 | HTTP/2 pool origin scheme | E-TRANS-041，origin key 夹具 | 已验证仅 HTTPS accepted，非 HTTPS scheme 拒绝 |
+| HTTP/2 pool IPv6 zone | E-TRANS-041，origin key 夹具 | 已验证 IPv6 zone identifier 拒绝，未伪造 zone canonicalization |
