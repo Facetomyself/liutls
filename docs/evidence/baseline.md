@@ -144,3 +144,5 @@ E-TRANS-006 repeatable acceptance: `tests/test_tls_loopback.py` generates separa
 E-TRANS-006 cross-origin acceptance: two loopback HTTPS listeners used separate ports. The first required the client certificate; the redirect target requested it optionally and trusted the same client certificate. The first observed the expected subject, the target reported no peer certificate, and the final HTTP response was 200 with one 302 history entry. CPython 3.10.12 / OpenSSL 3.0.2. Scope: direct HTTPS, port change, reconstructed client.
 
 E-TRANS-005 CA setup failure: `tests/test_http1_tls.py` injects a missing CA file and verifies a public `SSLError` with its original cause before socket construction.
+
+E-API-008 timeout validation now rejects non-finite inputs and millisecond conversion overflow as ValueError. Regression vectors include NaN, infinity, tuple elements and large finite inputs whose conversion overflows. Socket-specific limits remain separate from normalization.

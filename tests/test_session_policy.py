@@ -25,7 +25,7 @@ class SessionPolicyTests(unittest.TestCase):
     def test_timeout_and_ca_path(self):
         self.assertEqual(normalize_timeout((0.0001, None)), (1, None))
         self.assertEqual(normalize_timeout(1.25), (1250, 1250))
-        for invalid in (True, 0, '1', (1,)):
+        for invalid in (True, 0, '1', (1,), float('nan'), float('inf'), (1, float('inf')), 1e308, 10**400):
             with self.subTest(invalid=invalid), self.assertRaises(ValueError):
                 normalize_timeout(invalid)
         self.assertEqual(normalize_verify(Path('local.pem')), (True, 'local.pem'))

@@ -1,4 +1,5 @@
 """Offline preparation of session settings for a transport adapter."""
+import math
 import os
 from urllib.parse import urlparse
 from urllib.request import getproxies, proxy_bypass
@@ -31,7 +32,13 @@ def _milliseconds(value):
         return None
     if isinstance(value, bool) or not isinstance(value, (float, int)) or value <= 0:
         raise ValueError(f'Timeout must be a positive number or None: {value!r}')
-    return max(1, round(float(value) * 1000))
+    try:
+        scaled = float(value) * 1000
+    except OverflowError as error:
+        raise ValueError('Timeout exceeds the supported range') from error
+    if not math.isfinite(scaled):
+        raise ValueError('Timeout must fit a finite millisecond value')
+    return max(1, round(scaled))
 
 
 def normalize_timeout(timeout):
