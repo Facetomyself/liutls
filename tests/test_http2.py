@@ -86,3 +86,16 @@ class Http2CapabilityTests(unittest.TestCase):
         with Session(http_version='h2',trust_env=False) as client:
             with self.assertRaises(SSLError) as error: client.get('https://example.test')
         self.assertIsInstance(error.exception.__cause__, __import__('ssl').SSLError); raw.close.assert_called_once_with()
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_preface_send_failure_maps_and_closes_socket(self, create, context_factory):
+        from liutls import ConnectionError
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='h2'
+        wrapped.sendall.side_effect=OSError('fixture write failure')
+        with Session(http_version='h2',trust_env=False) as client:
+            with self.assertRaises(ConnectionError) as error:
+                client.get('https://example.test')
+        self.assertIsInstance(error.exception.__cause__,OSError)
+        raw.close.assert_called_once_with()

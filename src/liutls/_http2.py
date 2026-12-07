@@ -64,13 +64,17 @@ class Http2Transport:
             if sock.selected_alpn_protocol() != 'h2':
                 raise ConnectionError('HTTP/2 ALPN negotiation failed')
             configuration = H2Configuration(client_side=True, header_encoding='utf-8')
-            connection = H2Connection(config=configuration); connection.initiate_connection(); sock.sendall(connection.data_to_send())
+            connection = H2Connection(config=configuration); connection.initiate_connection()
+            try: sock.sendall(connection.data_to_send())
+            except (OSError, ssl.SSLError) as error: raise ConnectionError(str(error)) from error
             stream_id = connection.get_next_available_stream_id()
             pseudo = [(':method', method), (':authority', parsed.netloc), (':scheme', 'https'),
                       (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
             connection.send_headers(stream_id, pseudo + [(k.lower(), v) for k, v in (headers or ()) if v is not None], end_stream=body is None)
             if body is not None: connection.send_data(stream_id, body, end_stream=True)
-            sock.sendall(connection.data_to_send()); status=0; response_headers=[]; chunks=[]; started=monotonic(); ended=False
+            try: sock.sendall(connection.data_to_send())
+            except (OSError, ssl.SSLError) as error: raise ConnectionError(str(error)) from error
+            status=0; response_headers=[]; chunks=[]; started=monotonic(); ended=False
             while not ended:
                 try:
                     data=sock.recv(65536)

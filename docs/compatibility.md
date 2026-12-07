@@ -67,3 +67,4 @@
 | HTTP/2 超初始窗口实验 | E-TRANS-012 | 实验夹具未正确推进服务端窗口，已恢复通过版本；不升级客户端结论 |
 | HTTP/2 原始 socket 所有权 | E-TRANS-015，模拟 TLS/生命周期夹具 | 已验证 wrap 失败、关闭竞态、集合摘除和双重关闭安全；原包差分待验 |
 | HTTP/2 TLS wrap 异常 | E-TRANS-016，模拟 TLS 边界 | 已验证 ssl 错误到 `SSLError` 的映射、异常链和原始 socket 清理 |
+| HTTP/2 frame 发送错误 | E-TRANS-017，模拟 socket | 已验证 preface 写入失败映射、异常链和 socket 清理 |
