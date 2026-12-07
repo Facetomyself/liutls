@@ -67,3 +67,5 @@ CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源�
 `src/liutls/_http3.py` 隔离 HTTP/3 QUIC 能力；会话按 `h3` 和 `h3_only` 选择该边界，当前不打开 UDP。
 
 HTTP/2 当前先完成缓冲 DATA 到公开 Response 流接口的适配，保留后续窗口和背压实现边界。
+
+HTTP/2 客户端对每个 DATA frame 发送流控确认；回环夹具按当前窗口分块发送响应。

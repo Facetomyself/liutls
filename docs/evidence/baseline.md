@@ -260,3 +260,7 @@ Checked 2026-12-07 Asia/Shanghai. `origin/main` remains `9a1b5bc81cef798cada10c6
 ## E-SYNC-002 — repeatable upstream ref audit
 
 `python3 tools/check_upstream_sync.py` ran after `git fetch origin main`: pinned and `origin/main` are both `9a1b5bc81cef798cada10c64d74e336563324535`; current reconstruction is `ee1a5393384952bcb051cc2f437b57ef0bac8ecf`; delta is empty. The audit is now a CI gate before public API checks.
+
+## E-TRANS-012 — HTTP/2 flow-control acknowledgment
+
+The client acknowledges each DataReceived event with `acknowledge_received_data`; the loopback server responds in flow-window-sized chunks and waits for client WINDOW_UPDATE before continuing. The stable vector transfers 30,000 bytes across multiple DATA frames. Larger bodies and sustained asynchronous backpressure remain pending.

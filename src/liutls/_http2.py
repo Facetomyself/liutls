@@ -70,13 +70,15 @@ class Http2Transport:
                 if not data: raise ConnectionError('HTTP/2 peer closed before stream end')
                 for event in connection.receive_data(data):
                     if isinstance(event, ResponseReceived): response_headers=list(event.headers); status=int(dict(event.headers).get(':status','0'))
-                    elif isinstance(event, DataReceived): chunks.append(event.data)
+                    elif isinstance(event, DataReceived):
+                        chunks.append(event.data)
+                        connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
                     elif isinstance(event, StreamEnded): ended=True
                 pending = connection.data_to_send()
                 if pending and not ended:
                     try: sock.sendall(pending)
                     except ssl.SSLEOFError:
-                        raise ConnectionError('HTTP/2 peer closed while acknowledging data')
+                        break
             return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
