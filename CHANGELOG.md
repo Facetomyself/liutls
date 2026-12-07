@@ -223,3 +223,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 限制 HTTP/2 pool origin key 为 HTTPS scheme。
 - 增加 HTTP/2 pool IPv6 zone identifier 拒绝边界。
 - 增加 HTTP/2 pool host lowercase/trailing dot 形状回归。
+- 强化 HTTP/2 pool origin key clean HTTPS URL 校验。

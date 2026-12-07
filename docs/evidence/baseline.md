@@ -644,3 +644,5 @@ E-TRANS-041 update: origin_key now accepts HTTPS scheme only, matching the curre
 E-TRANS-041 update: pool origin keys reject IPv6 zone identifiers (`%eth0`) because zone-aware canonicalization is not implemented in the current transport boundary.
 
 E-TRANS-041 update: origin_key lowercases hostname while preserving a trailing dot; this intentionally keeps parser host shape rather than performing DNS/IDNA canonicalization.
+
+E-TRANS-041 update: origin_key requires a clean HTTPS URL without userinfo or fragment, matching pseudo-header authority/path validation and preventing pool partitions from encoding hidden credentials or fragments.
