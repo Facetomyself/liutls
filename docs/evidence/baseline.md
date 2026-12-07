@@ -224,3 +224,5 @@ E-TRANS-010 loopback acceptance: `tests/test_http2_loopback.py` generates a temp
 Canonical `h3` and `h3_only` now select `Http3Transport`. The boundary detects the optional `aioquic` dependency and reports a distinct pending QUIC adapter error when it is present; missing dependency reports ImportError. No UDP socket is opened by this boundary. Full QUIC handshake, HTTP/3 streams, proxy modes and fingerprint parity remain pending.
 
 E-TRANS-011 boundary recheck: with `aioquic==1.3.0` installed locally, `h3` and `h3_only` select `Http3Transport` and report the pending QUIC adapter without opening a UDP socket; with the module patched absent, the same path reports ImportError.
+
+E-TRANS-010 stream update: the HTTP/2 adapter now exposes buffered DATA through the public stream lifecycle when `stream=True`; it retains all DATA before returning and provides one chunk source with close semantics. This is not wire backpressure or incremental flow-control streaming.

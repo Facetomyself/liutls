@@ -16,3 +16,9 @@ class Http2CapabilityTests(unittest.TestCase):
         with Session(http_version='h2', trust_env=False) as client:
             with self.assertRaises(ImportError):
                 client.get('https://example.test')
+
+    @patch('liutls._http2.H2Connection', None)
+    def test_stream_contract_remains_explicit_without_dependency(self):
+        with Session(http_version='h2', trust_env=False) as client:
+            with self.assertRaises(ImportError):
+                client.get('https://example.test', stream=True)

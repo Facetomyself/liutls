@@ -65,3 +65,5 @@ CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源�
 `src/liutls/_http2.py` 为 `h2` 可选依赖提供直连 HTTPS/HTTP2 传输基线；会话按 `http_version=h2` 选择该适配器。
 
 `src/liutls/_http3.py` 隔离 HTTP/3 QUIC 能力；会话按 `h3` 和 `h3_only` 选择该边界，当前不打开 UDP。
+
+HTTP/2 当前先完成缓冲 DATA 到公开 Response 流接口的适配，保留后续窗口和背压实现边界。

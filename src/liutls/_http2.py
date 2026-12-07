@@ -15,6 +15,14 @@ except ImportError:  # pragma: no cover
     H2Connection = H2Configuration = None
 
 
+class _BufferedBody:
+    def __init__(self, body): self._chunks = [body]; self._closed = False
+    def next_chunk(self):
+        return None if self._closed or not self._chunks else self._chunks.pop(0)
+    async def anext_chunk(self): return self.next_chunk()
+    def close(self): self._closed = True; self._chunks.clear()
+
+
 class Http2Transport:
     """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
     def __init__(self): self._closed = False; self._sockets = set()
@@ -28,7 +36,8 @@ class Http2Transport:
         parsed = urlsplit(url)
         if parsed.scheme != 'https' or not parsed.hostname: raise ConnectionError('HTTP/2 requires an HTTPS origin')
         if proxies: raise ConnectionError('HTTP/2 proxy routing is pending')
-        if stream: raise NotImplementedError('HTTP/2 streaming adapter is pending')
+        # The current adapter buffers wire DATA, then exposes one replayable stream chunk.
+        # This preserves the public stream lifecycle while flow-control scheduling evolves.
         context = ssl.create_default_context(cafile=ca_bundle_path) if verify else ssl._create_unverified_context()
         context.set_alpn_protocols(['h2'])
         sock = socket.create_connection((parsed.hostname, parsed.port or 443), None if connect_timeout_ms is None else connect_timeout_ms / 1000)
@@ -51,7 +60,7 @@ class Http2Transport:
                     elif isinstance(event, DataReceived): chunks.append(event.data); connection.acknowledge_received_data(event.flow_controlled_length,event.stream_id)
                     elif isinstance(event, StreamEnded): ended=True
                 sock.sendall(connection.data_to_send())
-            return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=b''.join(chunks), elapsed_ms=(monotonic()-started)*1000, cookies=[])
+            return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
             finally: self._sockets.discard(sock)
