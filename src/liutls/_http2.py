@@ -24,6 +24,10 @@ class _BufferedBody:
     def close(self): self._closed = True; self._chunks.clear()
 
 
+def _public_headers(headers):
+    return [(key, value) for key, value in headers if not key.startswith(':')]
+
+
 def _parse_status(headers):
     raw_status = dict(headers).get(':status')
     try:
@@ -128,7 +132,7 @@ class Http2Transport:
             if status == 0:
                 self.last_close_reason = 'missing_response_headers'
                 raise ConnectionError('HTTP/2 stream ended without response headers')
-            return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=[(k,v) for k,v in response_headers if not k.startswith(':')], content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
+            return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=_public_headers(response_headers), content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
             finally:

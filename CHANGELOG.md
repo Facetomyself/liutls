@@ -87,3 +87,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 无响应头 frame 状态检测，避免返回状态码 0 的伪响应。
 - 增加 HTTP/2 非数字 :status 拒绝逻辑，并记录 h2 malformed frame 夹具限制。
 - 提取 HTTP/2 状态解析 helper，移除无效 wire skip 并保留动态回放限制说明。
+- 提取 HTTP/2 公共响应头过滤 helper，保留普通重复头顺序。

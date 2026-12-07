@@ -177,3 +177,7 @@ class Http2CapabilityTests(unittest.TestCase):
             _parse_status([(':status','not-a-number')])
         self.assertIsInstance(error.exception.__cause__, ValueError)
         self.assertEqual(_parse_status([(':status','204')]), 204)
+
+    def test_public_headers_filter_pseudo_headers_only(self):
+        from liutls._http2 import _public_headers
+        self.assertEqual(_public_headers([(':status','200'),('x-a','1'),('x-a','2'),(':trace','x')]), [('x-a','1'),('x-a','2')])
