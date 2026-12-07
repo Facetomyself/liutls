@@ -371,6 +371,9 @@ class Http2CapabilityTests(unittest.TestCase):
         for size in (None,-1,'4'):
             connection=Mock(); connection.local_flow_control_window.return_value=10; connection.max_outbound_frame_size=size
             with self.subTest(size=size), self.assertRaises(ConnectionError): _body_frames(connection,1,b'payload')
+        for window in (None,-1,1.5,'4'):
+            connection=Mock(); connection.local_flow_control_window.return_value=window; connection.max_outbound_frame_size=4
+            with self.subTest(window=window), self.assertRaises(ConnectionError): _body_frames(connection,1,b'payload')
 
     def test_body_frames_fail_when_window_closes_between_frames(self):
         from unittest.mock import Mock

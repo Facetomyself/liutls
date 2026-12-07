@@ -185,3 +185,4 @@
 | HTTP/2 小窗口分帧 | E-TRANS-036，body framing 夹具 | 已验证 stream window 优先于 max frame size、多帧切分和最后帧 END_STREAM |
 | HTTP/2 动态窗口关闭 | E-TRANS-036，body framing 夹具 | 已验证帧间 window 归零后 fail-closed、无额外 DATA |
 | HTTP/2 flow config 类型/范围 | E-TRANS-036，body framing 夹具 | 已验证 window/frame size 非法配置拒绝，避免裸 TypeError |
+| HTTP/2 stream window 配置 | E-TRANS-036，body framing 夹具 | 已验证 None/负值/float/string window fail-closed |
