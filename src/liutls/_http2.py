@@ -170,7 +170,11 @@ class Http2Transport:
         if isinstance(profile,str):
             normalized_profile=profile.strip()
             if not normalized_profile or len(normalized_profile)>255 or any(ord(char)<33 or ord(char)>126 for char in normalized_profile): raise ConnectionError('Invalid HTTP/2 pool profile key')
-        key=(Http2Transport.origin_key(url), bool(verify), ca_bundle_path, normalized_proxy, normalized_profile)
+        normalized_ca = ca_bundle_path
+        if isinstance(ca_bundle_path,str):
+            normalized_ca=ca_bundle_path.strip()
+            if any(ord(char)<32 for char in normalized_ca): raise ConnectionError('Invalid HTTP/2 CA bundle key')
+        key=(Http2Transport.origin_key(url), bool(verify), normalized_ca, normalized_proxy, normalized_profile)
         try: hash(key)
         except TypeError as error: raise ConnectionError('HTTP/2 pool key values must be hashable') from error
         return key

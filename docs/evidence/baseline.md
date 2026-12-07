@@ -620,3 +620,5 @@ E-TRANS-041 update: string proxy partition values with control characters are re
 E-TRANS-041 update: profile partition input currently uses explicit hashable identity (for example a canonical profile string); unhashable profile objects are rejected rather than implicitly serialized. Stable profile serialization is a prerequisite for future reuse.
 
 E-TRANS-041 update: string Profile partition identities are trimmed, require visible ASCII, and are limited to 255 characters; empty, control-containing and oversized identities are rejected before pool key hashing.
+
+E-TRANS-041 update: string CA bundle pool-key values are trimmed and reject control characters; None and empty path remain distinct partition values.
