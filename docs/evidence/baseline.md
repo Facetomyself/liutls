@@ -686,3 +686,5 @@ E-TRANS-041 update: normalized CA bundle path is captured as an immutable scalar
 E-TRANS-041 update: origin_key validates scheme and hostname visible-ASCII shape; the synthetic parser fixture covers control characters that Python urlsplit may sanitize before transport code receives them.
 
 E-TRANS-041 update: origin_key rejects synthetic parsed URL objects whose netloc does not contain the parsed hostname or contains userinfo, preventing inconsistent origin partitions.
+
+E-TRANS-041 update: when a parsed URL supplies an explicit port, origin_key requires the netloc text to end with the same port; inconsistent synthetic authority/port pairs are rejected.

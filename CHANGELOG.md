@@ -244,3 +244,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool CA path scalar snapshot 回归。
 - 增加 HTTP/2 pool origin scheme/host 可见字符校验回归。
 - 增加 HTTP/2 pool parsed hostname/netloc 一致性回归。
+- 增加 HTTP/2 pool parsed.port/netloc 端口一致性回归。
