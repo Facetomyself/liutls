@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.deps/
+.pytest_cache/
+build/
+dist/
+target/
+local-evidence/
+*.pcap
+*.pcapng
+*.keylog
+*.flow
+.env

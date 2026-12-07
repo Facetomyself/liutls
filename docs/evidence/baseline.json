@@ -1,0 +1,26 @@
+{
+  "upstream": "https://github.com/cherished-liuxu/liutls",
+  "commit": "9a1b5bc81cef798cada10c64d74e336563324535",
+  "wheels": [
+    {
+      "path": "wheels/liutls-0.1.0-cp39-abi3-macosx_11_0_arm64.whl",
+      "size": 3545339,
+      "sha256": "aa90bae7b63c4666068d2fb4840e22e3de29df5142d78478e4527f47b4560d1f"
+    },
+    {
+      "path": "wheels/liutls-0.1.0-cp39-abi3-manylinux_2_28_aarch64.whl",
+      "size": 3806528,
+      "sha256": "06cfb5a869fb19f26da50f1190718895cdc6f5c52ec05549e8f6f9c2bb9d1530"
+    },
+    {
+      "path": "wheels/liutls-0.1.0-cp39-abi3-manylinux_2_28_x86_64.whl",
+      "size": 3937614,
+      "sha256": "b7448ccdb3c28b704c8de603c422f3d3e1a79588d457b050f53288cd931183ee"
+    },
+    {
+      "path": "wheels/liutls-0.1.0-cp39-abi3-win_amd64.whl",
+      "size": 3705916,
+      "sha256": "c8911329643c9c7265a475bff673b77abe440c58d28b89c66f22354416929c63"
+    }
+  ]
+}
