@@ -202,6 +202,11 @@ class Http2CapabilityTests(unittest.TestCase):
         variants=[Http2Transport.pool_key('https://example.test/',False,None,None,'p'),Http2Transport.pool_key('https://example.test/',True,'ca',None,'p'),Http2Transport.pool_key('https://example.test/',True,None,'proxy','p'),Http2Transport.pool_key('https://example.test/',True,None,None,'q')]
         self.assertEqual(len({base,*variants}),5)
 
+    def test_pool_key_proxy_absence_empty_and_scheme_matrix(self):
+        from liutls._http2 import Http2Transport
+        keys=[Http2Transport.pool_key('https://example.test/',proxy=p) for p in (None,'','http://proxy','socks5://proxy')]
+        self.assertEqual(len(set(keys)),4)
+
     def test_pool_key_proxy_schemes_remain_distinct(self):
         from liutls._http2 import Http2Transport
         self.assertNotEqual(Http2Transport.pool_key('https://example.test/',proxy='http://proxy'), Http2Transport.pool_key('https://example.test/',proxy='socks5://proxy'))

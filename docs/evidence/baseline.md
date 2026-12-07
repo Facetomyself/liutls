@@ -708,3 +708,5 @@ E-TRANS-041 update: proxy pool key strings reject spaces and other non-visible c
 E-TRANS-041 update: normalized proxy key strings preserve explicit port differences (`:80` versus `:8080`); transport URL validation remains separate from pool identity normalization.
 
 E-TRANS-041 update: proxy scheme participates in pool identity; `http://proxy` and `socks5://proxy` remain distinct, while scheme casing normalizes.
+
+E-TRANS-041 update: proxy partition matrix distinguishes None, explicit empty token, HTTP proxy scheme and SOCKS5 proxy scheme; all four generate distinct keys.
