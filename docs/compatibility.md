@@ -32,8 +32,7 @@
 | HTTPS 客户端证书 | E-TRANS-006，回环双向 TLS 与模拟 TLS 边界 | 回环验证服务端认证客户端；模拟连接验证加载失败与跨源身份隔离；原包差分待验 |
 | HTTPS 跨源客户端证书隔离 | E-TRANS-006，双 HTTPS 回环服务 | 已验证端口变化后目标收到 HTTP 请求且客户端证书为空；原版差分待验 |
 | HTTPS CA 配置错误 | E-TRANS-005，模拟 TLS 边界 | 已验证统一为 `SSLError`、保留异常链、连接构造前返回 |
-
-会话超时配置在传输前统一校验；NaN、无穷值及毫秒换算溢出均返回 `ValueError`。
+| 会话超时边界 | E-API-008 | NaN、无穷值及毫秒换算溢出返回 `ValueError` |
 | HTTP 正向代理 | E-TRANS-007，模拟连接与双端回环 | 已验证目标序列化、代理地址选择、建连失败和 HTTP 实际转发；HTTPS CONNECT 与原包差分待验 |
 | HTTPS 经 HTTP CONNECT | E-TRANS-008，模拟连接 | 已验证代理地址、隧道目标、头部隔离与失败清理；真实隧道及原包差分待验 |
 | HTTPS CONNECT 回环验收 | E-TRANS-008 | 已验证可信 CA 成功、未知 CA 失败、代理 403 后源站请求数维持原值；原版差分待验 |
@@ -41,5 +40,4 @@
 | HTTP/1.1 响应体截断 | E-TRANS-009，模拟响应 | 已验证缓冲与流式读取的错误映射和连接释放；线路差分待验 |
 | HTTP/1.1 实际报文截断 | E-TRANS-009，回环服务 | 缓冲与流式均识别长度截断及分块截断；完整分块对照正常；原包差分待验 |
 | HTTP 版本参数 | E-API-011，四平台 AST 与模拟传输 | 已验证别名、覆盖优先级及提前报错；HTTP/2、HTTP/3 线路待实现 |
-
-| 重建版 wheel CI | E-BUILD-002 | 首次 CI：Linux x86_64/ARM64 与 Windows x64 的 Python 3.12 通过；Python 3.9 与 macOS 已调整 runner，复跑待核验 |
+| 重建版 wheel CI | E-BUILD-002 | 第二轮：Linux x86_64/Python 3.9、Linux ARM64 与 Windows x64 通过；Linux x86_64/Python 3.12 的 mTLS 回环断言已修正，复跑待核验；macOS 回执待核验 |

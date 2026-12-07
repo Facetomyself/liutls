@@ -9,7 +9,7 @@ from threading import Thread
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import unittest
 
-from liutls import Session, SSLError
+from liutls import ConnectionError, Session, SSLError
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -77,8 +77,11 @@ class TlsLoopbackTests(unittest.TestCase):
                 try:
                     url = f'https://127.0.0.1:{server.server_port}/'
                     with Session(trust_env=False, verify=server_cert) as client:
-                        with self.assertRaises(SSLError):
+                        # TLS 1.3 peer alerts can surface as a TCP reset on write.
+                        with self.assertRaises(ConnectionError) as failure:
                             client.get(url, timeout=2)
+                        self.assertIsInstance(failure.exception.__cause__,
+                                              (ssl.SSLError, ConnectionResetError))
                         self.assertEqual(subjects, [])
                         self.assertEqual(client.get(url, cert=(client_cert, client_key), timeout=2).content, b'ok')
                         subject = ((('commonName', 'liutls-client'),),)
