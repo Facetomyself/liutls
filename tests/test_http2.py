@@ -128,6 +128,11 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertIsInstance(origin,tuple); self.assertEqual((type(origin[0]),type(origin[1]),type(origin[2])),(str,str,int))
         with self.assertRaises(TypeError): origin[0]='http'
 
+    def test_pool_key_scalar_snapshot_stable_after_input_strings_replaced(self):
+        from liutls._http2 import Http2Transport
+        proxy='http://proxy'; profile='profile'; key=Http2Transport.pool_key('https://example.test/',proxy=proxy,profile=profile)
+        proxy='http://changed'; profile='changed'; self.assertEqual(key[3:],('http://proxy','profile'))
+
     def test_pool_key_is_immutable_tuple(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/')
