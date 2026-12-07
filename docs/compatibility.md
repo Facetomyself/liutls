@@ -70,3 +70,4 @@
 | HTTP/2 frame 发送错误 | E-TRANS-017，模拟 socket | 已验证 preface 写入失败映射、异常链和 socket 清理 |
 | HTTP/2 TLS socket 所有权交换 | E-TRANS-018，模拟并发边界 | 已验证 raw TCP 到 SSLSocket 的原子替换、失败清理和关闭对象覆盖 |
 | HTTP/2 异步取消 | E-TRANS-019，异步状态夹具 | 已验证取消关闭传输并重新抛出 CancelledError；线程内请求中止通道待验 |
+| HTTP/2 origin key bookkeeping | E-TRANS-020，离线生命周期夹具 | 已验证默认端口规范化和请求完成后清理；连接复用未实现 |

@@ -73,3 +73,5 @@ HTTP/2 客户端对每个 DATA frame 发送流控确认；回环夹具按当前�
 HTTP/2 传输对象用锁保护活动 socket 集合，关闭后拒绝新请求；当前保留每请求新连接的明确边界。
 
 HTTP/2 TLS 握手后将活动 socket 集合从 raw socket 原子切换到 SSLSocket，关闭路径覆盖当前读取对象。
+
+HTTP/2 活动 socket 附带规范化 origin key 供后续连接池分区；当前请求结束即关闭连接，不复用。

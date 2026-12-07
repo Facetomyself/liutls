@@ -81,3 +81,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 补齐 HTTP/2 preface 与请求帧发送失败的异常映射和清理回归。
 - 修复 HTTP/2 TLS 包装后活动 socket 所有权交换，补充关闭覆盖回归。
 - 增加 HTTP/2 异步请求取消后的传输关闭回归。
+- 增加 HTTP/2 origin key 与生命周期 bookkeeping，未宣称连接池复用。

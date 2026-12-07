@@ -121,3 +121,18 @@ class Http2CapabilityTests(unittest.TestCase):
                 with self.assertRaises(asyncio.CancelledError): await task
                 self.assertTrue(transport._closed)
         asyncio.run(run())
+
+    def test_origin_key_normalizes_default_https_port(self):
+        from liutls._http2 import Http2Transport
+        self.assertEqual(Http2Transport.origin_key('https://example.test/path'), ('https','example.test',443))
+        self.assertEqual(Http2Transport.origin_key('https://example.test:8443/path'), ('https','example.test',8443))
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_origin_metadata_is_cleared_after_request_close(self, create, context_factory):
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='h2'; wrapped.recv.side_effect=OSError('fixture stop')
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport()
+        with self.assertRaises(Exception): transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
+        self.assertEqual(transport._origins,set()); raw.close.assert_called_once_with(); wrapped.close.assert_called_once_with()

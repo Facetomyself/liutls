@@ -302,3 +302,7 @@ After TLS wrapping, the active socket set atomically replaces the raw TCP socket
 ## E-TRANS-019 — HTTP/2 async cancellation
 
 `request_async` shields the worker thread from immediate task cancellation, closes the transport on cancellation, and re-raises `CancelledError`. The regression verifies transport closure after cancellation. A production-grade per-request cancellation channel remains pending.
+
+## E-TRANS-020 — HTTP/2 origin lifecycle key
+
+A canonical direct-HTTPS origin key (scheme, hostname, effective port) is now recorded with active sockets and cleared on request completion or transport close. This prepares pool partitioning and verifies lifecycle bookkeeping only; sockets are still one-per-request and no reuse claim is made.

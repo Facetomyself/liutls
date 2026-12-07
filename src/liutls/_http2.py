@@ -26,11 +26,17 @@ class _BufferedBody:
 
 class Http2Transport:
     """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
-    def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock()
+    def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock(); self._origins = set()
+    @staticmethod
+    def origin_key(url):
+        parsed = urlsplit(url)
+        return parsed.scheme, parsed.hostname, parsed.port or 443
+
     def close(self):
         with self._lock:
             self._closed = True
             sockets, self._sockets = list(self._sockets), set()
+            self._origins.clear()
         for sock in sockets: sock.close()
     def request_sync(self, *, method, url, headers, body, proxies, verify, ca_bundle_path,
                      connect_timeout_ms, read_timeout_ms, stream=False, **kwargs):
@@ -53,6 +59,7 @@ class Http2Transport:
             if self._closed:
                 sock.close(); raise ConnectionError('HTTP/2 transport is closed')
             self._sockets.add(sock)
+            self._origins.add(self.origin_key(url))
         raw_sock = sock
         try:
             try:
@@ -110,6 +117,7 @@ class Http2Transport:
                 with self._lock:
                     self._sockets.discard(raw_sock)
                     self._sockets.discard(sock)
+                    if not self._sockets: self._origins.clear()
     async def request_async(self, **kwargs):
         import asyncio
         task = asyncio.create_task(asyncio.to_thread(self.request_sync, **kwargs))
