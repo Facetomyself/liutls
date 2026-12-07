@@ -32,3 +32,5 @@ HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unitt
 执行 `python3 tools/check_public_api.py` 生成四平台公开导出差异报告；更新公开 API 时同步核对该报告和兼容矩阵。
 
 构建验收默认使用 `SOURCE_DATE_EPOCH=315532800`；发布流水线可显式设置该值。同源复验时固定构建依赖与该时间戳。
+
+公开签名审计命令：`python3 tools/check_signatures.py`；CI 在单元回归前执行导出和签名审计。

@@ -198,3 +198,7 @@ Pinned `liutls/sessions.py:396–433` resolves the selected preset and sends its
 ## E-BUILD-003 — repeatable local wheel bytes
 
 With the default `SOURCE_DATE_EPOCH=315532800`, two isolated builds on the same checkout and toolchain produced SHA-256 `d01a36159916eacc6fdd7174f4204becb3bba18dc1a215ce1cd0450c8c983ed3`. Both passed isolated installation. This records same-toolchain repeatability; cross-platform digest parity remains open.
+
+## E-API-015 — callable signature inventory
+
+`python3 tools/check_signatures.py` compares public function parameter shapes in all four pinned wheels. It accounts for reconstruction helper modules and inherited shared methods. The current audit passes with no missing, additional or changed signatures.
