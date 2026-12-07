@@ -16,3 +16,5 @@
 HTTPS 回环套件包含双向 TLS 回归：服务端要求客户端证书，并核对成功请求的客户端证书主题。
 
 HTTP 正向代理的回环用例：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -p test_proxy_loopback.py -v`。代理夹具仅连接本次用例启动的回环源站。
+
+CONNECT 回环回归与普通正向代理共用 `test_proxy_loopback.py`；HTTPS 用例另需 OpenSSL CLI。
