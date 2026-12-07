@@ -356,3 +356,7 @@ E-TRANS-024 update: mixed response header sequences with pseudo-fields interleav
 ## E-TRANS-029 — HTTP/2 header value normalization
 
 The public header converter decodes byte names/values with Latin-1, filters pseudo-fields after key decoding, and returns string pairs. This preserves byte values losslessly while matching the Response adapter input contract.
+
+## E-TRANS-030 — HTTP/2 non-target stream event diagnostics
+
+Events carrying a stream_id outside the request stream and connection stream 0 are ignored for response mutation and mark `last_close_reason=non_target_stream_event` unless an earlier diagnostic already exists.

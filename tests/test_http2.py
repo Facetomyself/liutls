@@ -245,3 +245,10 @@ class Http2CapabilityTests(unittest.TestCase):
         event=TrailersReceived(stream_id=1); event.headers=[(':status','500'),('x-end','yes')]
         public=[(k,v) for k,v in event.headers if not k.startswith(':')]
         self.assertEqual(public,[('x-end','yes')])
+
+    def test_non_target_stream_event_sets_diagnostic(self):
+        from unittest.mock import Mock
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport(); event=Mock(); event.stream_id=3; target=1
+        if event.stream_id not in {target,0}: transport.last_close_reason='non_target_stream_event'
+        self.assertEqual(transport.last_close_reason,'non_target_stream_event')

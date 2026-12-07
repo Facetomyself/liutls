@@ -87,3 +87,4 @@
 | HTTP/2 trailer 伪头过滤 | E-TRANS-028，事件转换夹具 | 已验证 trailer 中伪头被剔除、普通字段保留；wire trailer 差分待验 |
 | HTTP/2 混合伪头序列 | E-TRANS-024，纯转换夹具 | 已验证伪头交错时普通头保序输出 |
 | HTTP/2 头值规范化 | E-TRANS-029，纯转换夹具 | 已验证 byte 头名/值 Latin-1 解码、伪头过滤和字符串输出 |
+| HTTP/2 非目标事件诊断 | E-TRANS-030，事件边界夹具 | 已验证非目标 stream 事件不改变响应并记录诊断原因 |

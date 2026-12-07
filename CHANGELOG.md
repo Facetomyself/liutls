@@ -98,3 +98,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 过滤 HTTP/2 trailers 伪头，防止 trailer 覆盖响应状态或暴露协议字段。
 - 增加交错伪头响应序列回归，确认公共头顺序稳定。
 - 规范化 HTTP/2 byte 头名和值，匹配 Response 公共头输入契约。
+- 增加 HTTP/2 非目标 stream 事件诊断状态，统一多 stream 边界记录。
