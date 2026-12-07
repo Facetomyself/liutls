@@ -449,6 +449,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('content-type','text/plain'),('content-encoding','gzip')]), [('content-type','text/plain'),('content-encoding','gzip')])
 
+    def test_content_length_validation_matches_aggregate_body(self):
+        from liutls._http2 import _validate_content_length
+        _validate_content_length([('content-length','3')],3)
+        with self.assertRaises(ConnectionError): _validate_content_length([('content-length','4')],3)
+        with self.assertRaises(ConnectionError): _validate_content_length([('content-length','x')],3)
+
     def test_public_header_filter_preserves_content_length_header(self):
         from liutls._http2 import _public_headers
         self.assertEqual(_public_headers([('content-length','12')]), [('content-length','12')])

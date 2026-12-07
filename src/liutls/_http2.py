@@ -118,6 +118,14 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
     return result
 
 
+def _validate_content_length(headers, body_length):
+    values=[value for key,value in headers if key.lower()=='content-length']
+    if not values: return
+    try: declared={int(value) for value in values}
+    except ValueError as error: raise ConnectionError('Invalid HTTP/2 Content-Length') from error
+    if len(declared)!=1 or next(iter(declared)) != body_length: raise ConnectionError('HTTP/2 Content-Length does not match body')
+
+
 def _parse_status(headers):
     values = [value for key, value in headers if key == ':status']
     if len(values) != 1:
@@ -243,6 +251,7 @@ class Http2Transport:
             if status == 0:
                 self.last_close_reason = 'missing_response_headers'
                 raise ConnectionError('HTTP/2 stream ended without response headers')
+            _validate_content_length(response_headers, sum(len(chunk) for chunk in chunks))
             return SimpleNamespace(status_code=status, reason='', url=url, http_version='HTTP/2', headers=_public_headers(response_headers), content=None if stream else b''.join(chunks), stream=_BufferedBody(b''.join(chunks)) if stream else None, elapsed_ms=(monotonic()-started)*1000, cookies=[])
         finally:
             try: sock.close()
