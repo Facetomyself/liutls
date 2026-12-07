@@ -159,7 +159,7 @@ class Http2Transport:
     def origin_key(url):
         try: parsed = urlsplit(url); host = parsed.hostname; port = parsed.port
         except ValueError as error: raise ConnectionError('Invalid HTTP/2 origin key URL') from error
-        if not parsed.scheme or not host: raise ConnectionError('HTTP/2 origin key requires scheme and host')
+        if str(parsed.scheme).lower() != 'https' or not host: raise ConnectionError('HTTP/2 origin key requires HTTPS scheme and host')
         if port is not None and not 1 <= port <= 65535: raise ConnectionError('Invalid HTTP/2 origin key port')
         return str(parsed.scheme).lower(), host.lower(), port or 443
 

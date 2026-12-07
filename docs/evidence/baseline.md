@@ -638,3 +638,5 @@ E-TRANS-041 update: pool_key requires a real bool verify partition; integer, str
 E-TRANS-041 update: pool_key accepts CA bundle path as string or None only; PathLike and arbitrary objects are rejected before partition hashing to keep key representation explicit.
 
 E-TRANS-041 update: origin_key rejects missing scheme/host, malformed ports and urlsplit ValueError before returning a pool partition; it never emits a partial None origin key.
+
+E-TRANS-041 update: origin_key now accepts HTTPS scheme only, matching the current HTTP/2 TLS transport; HTTP or other schemes are rejected before pool partitioning.
