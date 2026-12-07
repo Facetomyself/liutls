@@ -9,16 +9,18 @@ from ._session_policy import (
 )
 from .cookies import cookie_to_core_dict, merge_cookies, RequestsCookieJar
 from .models import PreparedRequest, Response, _hooks
+from .profiles import DEFAULT_IMPERSONATE, SafariProfile, resolve_impersonate
 from .structures import CaseInsensitiveDict
 
 
 class _BaseSession:
-    def __init__(self, *, impersonate='safari_18_4_macos', http_version='auto',
+    def __init__(self, *, impersonate=DEFAULT_IMPERSONATE, http_version='auto',
                  headers=None, cookies=None, proxies=None, proxy=None, auth=None,
                  params=None, timeout=None, allow_redirects=True, max_redirects=30,
                  verify=True, default_headers=True, hooks=None, trust_env=True,
                  cert=None, stream=False, _core_session=None):
-        self.impersonate = impersonate
+        preset, _ = resolve_impersonate(impersonate)
+        self.impersonate = impersonate if isinstance(impersonate, SafariProfile) else preset
         self.http_version = normalize_http_version(http_version)
         self.headers = CaseInsensitiveDict(headers)
         self.proxies = _proxy_layer(proxies, proxy)
@@ -66,6 +68,7 @@ class _BaseSession:
             settings = merge_proxy_settings(prepared.url, session=self.proxies, request=proxies,
                                             proxy=proxy, trust_env=self.trust_env)
             version = normalize_http_version(self.http_version if http_version is None else http_version)
+            preset, overrides = resolve_impersonate(self.impersonate if impersonate is None else impersonate)
             self._cookies.flush(self._core)
             request_cookies = None if cookies is None else [cookie_to_core_dict(c) for c in merge_cookies(RequestsCookieJar(), cookies)]
             options = dict(method=prepared.method, url=prepared.url, headers=list(prepared.headers.items()) or None,
@@ -76,7 +79,7 @@ class _BaseSession:
                            stream=self.stream if stream is None else bool(stream),
                            default_headers=self.default_headers if default_headers is None else bool(default_headers),
                            http_version=version,
-                           impersonate=self.impersonate if impersonate is None else impersonate)
+                           impersonate=preset, profile_overrides=overrides)
             return prepared, options
 
     def _finish(self, raw, prepared):

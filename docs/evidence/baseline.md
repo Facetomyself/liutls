@@ -190,3 +190,7 @@ E-BUILD-002 [second run](https://github.com/Facetomyself/liutls/actions/runs/478
 ## E-API-013 — profile data model
 
 Pinned `liutls/profiles.py:10–212` supplies the preset names, optional fields, merge behavior and serialization. `tests/test_profiles.py` compares dataclass fields and export names across all four archives, then checks reconstruction behavior using offline fixtures. Export inventory now reports 61/61 with zero additional names. No profile wire behavior was measured.
+
+## E-API-014 — profile adapter dispatch
+
+Pinned `liutls/sessions.py:396–433` resolves the selected preset and sends its override dictionary to the adapter. The reconstruction tests sync and async dispatch with mocks and verifies that custom profiles trigger an explicit error before the standard HTTP/1.1 adapter opens a connection. Its default path uses standard-library TLS and HTTP behavior; no browser fingerprint equivalence is claimed.

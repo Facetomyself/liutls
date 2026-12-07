@@ -14,6 +14,7 @@ from urllib.request import Request
 
 from .cookies import cookie_to_core_dict, core_cookie_to_stdlib
 
+from .profiles import DEFAULT_IMPERSONATE
 from .exceptions import (
     ChunkedEncodingError, ConnectTimeout, ConnectionError, InvalidURL, ProxyError,
     ReadTimeout, SSLError, TooManyRedirects,
@@ -211,6 +212,8 @@ class Http1Transport:
 
     def _request_once(self, *, method, url, headers, body, cookies, proxies, connect_timeout_ms,
                       read_timeout_ms, verify, ca_bundle_path, cert, stream, http_version, **options):
+        if options.get('profile_overrides') or options.get('impersonate', DEFAULT_IMPERSONATE) != DEFAULT_IMPERSONATE:
+            raise NotImplementedError('Custom profiles require a transport adapter with profile support')
         parsed = urlsplit(url)
         proxy = None
         if proxies and any(k != 'no' and v for k, v in proxies.items()):

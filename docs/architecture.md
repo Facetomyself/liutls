@@ -57,3 +57,5 @@ CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源�
 `.github/workflows/reconstruction.yml` 在平台矩阵中调用离线样本与构建验收工具，并单独运行回环用例。
 
 `src/liutls/profiles.py` 定义协议配置的值对象、预设名称与序列化边界；传输配置接入独立验收。
+
+会话将 Profile 解析为规范名与覆盖字典；默认 HTTP/1.1 适配器对自定义配置提前返回能力错误。
