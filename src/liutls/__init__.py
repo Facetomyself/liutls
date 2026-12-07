@@ -17,3 +17,8 @@ from . import api
 from .api import delete, get, head, options, patch, post, put, request
 
 __all__ += api.__all__
+
+from . import profiles
+from .profiles import DEFAULT_IMPERSONATE, Http2Spec, Http3Spec, SafariPreset, SafariProfile, TlsSpec
+
+__all__ += ["profiles", "DEFAULT_IMPERSONATE", "Http2Spec", "Http3Spec", "SafariPreset", "SafariProfile", "TlsSpec"]
