@@ -458,6 +458,10 @@ class Http2CapabilityTests(unittest.TestCase):
         for value in ('-1',' 3','3 ','３'):
             with self.subTest(value=value), self.assertRaises(ConnectionError): _validate_content_length([('content-length',value)],3)
 
+    def test_content_length_nonzero_empty_body_rejected(self):
+        from liutls._http2 import _validate_content_length
+        with self.assertRaises(ConnectionError): _validate_content_length([('content-length','1')],0)
+
     def test_content_length_validation_ignores_trailer_fields(self):
         from liutls._http2 import _validate_content_length
         _validate_content_length([('content-length','3'),('x-trailer','ignored')],3)
