@@ -128,3 +128,7 @@ The reconstruction uses a stdlib CookieJar with host-only checks. Each hop extra
 ## E-TRANS-004 — scoped Cookie removal
 
 The default adapter records removed `(domain, path, name)` keys by comparing the transport jar before and after extraction. The public session applies each hop in order without marking the jar dirty. The regression covers a Max-Age=0 redirect, retaining the root-path cookie while removing the scoped entry. The test uses synthetic replies; browser policy and original-wheel runtime parity remain open.
+
+## E-TRANS-005 — HTTPS trust and negotiated metadata
+
+The direct adapter reads the negotiated protocol, cipher, ALPN, reuse flag and available peer subject from the stdlib TLS socket. On CPython 3.10 and OpenSSL 3.0.2, a loopback fixture with an ephemeral certificate containing only `IP:127.0.0.1` verified three cases: default trust failed, supplying the fixture CA succeeded with TLS 1.3 and `http/1.1`, and `localhost` failed hostname verification with the same CA. Regression tests mock the TLS boundary. Browser fingerprints, active session reuse, and original-wheel runtime parity remain open.

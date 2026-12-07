@@ -54,6 +54,17 @@ def _redirect_options(options, status, target):
     return result
 
 
+def _tls_info(sock):
+    if sock is None:
+        return None
+    suite = sock.cipher()
+    cert = sock.getpeercert() or {}
+    subject = ', '.join(f'{key}={value}' for group in cert.get('subject', ()) for key, value in group)
+    return SimpleNamespace(version=sock.version(), cipher=suite[0] if suite else None,
+                           resumed=sock.session_reused, alpn=sock.selected_alpn_protocol(),
+                           peer_cert_subject=subject or None)
+
+
 class _Body:
     def __init__(self, response, release):
         self._response, self._release = response, release
@@ -224,12 +235,14 @@ class Http1Transport:
                     raise RuntimeError('Transport is closed')
             if conn.sock is not None:
                 conn.sock.settimeout(None if read_timeout_ms is None else read_timeout_ms / 1000)
+            tls_info = _tls_info(conn.sock) if parsed.scheme == 'https' else None
             path = urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
             conn.request(method, path, body=body, headers={k: v for k, v in (headers or ()) if v is not None})
             reply = conn.getresponse()
             result = SimpleNamespace(status_code=reply.status, reason=reply.reason, url=url,
                                      http_version={10: 'HTTP/1.0', 11: 'HTTP/1.1'}.get(reply.version, 'HTTP/1.1'),
-                                     headers=reply.getheaders(), elapsed_ms=(monotonic() - started) * 1000)
+                                     headers=reply.getheaders(), elapsed_ms=(monotonic() - started) * 1000,
+                                     tls_info=tls_info)
             if stream:
                 result.stream = _Body(reply, lambda: self._release(conn))
                 transferred = True
