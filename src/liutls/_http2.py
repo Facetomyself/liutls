@@ -103,7 +103,12 @@ class Http2Transport:
                     self.last_close_reason = 'peer_eof'
                     raise ConnectionError('HTTP/2 peer closed before stream end')
                 for event in connection.receive_data(data):
-                    if isinstance(event, ResponseReceived): response_headers=list(event.headers); status=int(dict(event.headers).get(':status','0'))
+                    if isinstance(event, ResponseReceived):
+                        response_headers=list(event.headers)
+                        raw_status=dict(event.headers).get(':status')
+                        try: status=int(raw_status)
+                        except (TypeError, ValueError) as error:
+                            self.last_close_reason='invalid_status'; raise ConnectionError('Invalid HTTP/2 response status') from error
                     elif isinstance(event, DataReceived):
                         chunks.append(event.data)
                         connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)

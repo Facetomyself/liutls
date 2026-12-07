@@ -316,3 +316,7 @@ E-TRANS-021 update: async cancellation now records `last_close_reason=cancelled`
 ## E-TRANS-022 — HTTP/2 response header state
 
 A stream that reaches EOF without a response header block now records `missing_response_headers` and raises the reconstructed connection-level protocol error (`ConnectionError` in the current public exception surface). The test uses a synthetic h2 frame sequence and does not add a new public exception export.
+
+## E-TRANS-023 — HTTP/2 status parsing boundary
+
+The client rejects non-numeric `:status` values and records `invalid_status`. The h2 encoder itself refuses to serialize malformed pseudo-headers, so the regression records that limitation with an explicit skip rather than fabricating a wire frame. Valid response header paths remain covered by loopback.
