@@ -26,7 +26,7 @@ class _BufferedBody:
 
 class Http2Transport:
     """HTTP/2 baseline for direct HTTPS requests; proxy and streaming are explicit gaps."""
-    def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock(); self._origins = set()
+    def __init__(self): self._closed = False; self._sockets = set(); self._lock = RLock(); self._origins = set(); self.last_close_reason = None
     @staticmethod
     def origin_key(url):
         parsed = urlsplit(url)
@@ -35,6 +35,7 @@ class Http2Transport:
     def close(self):
         with self._lock:
             self._closed = True
+            self.last_close_reason = self.last_close_reason or 'transport_close'
             sockets, self._sockets = list(self._sockets), set()
             self._origins.clear()
         for sock in sockets: sock.close()
@@ -75,6 +76,7 @@ class Http2Transport:
                 self._sockets.discard(raw_sock)
                 self._sockets.add(sock)
             if sock.selected_alpn_protocol() != 'h2':
+                self.last_close_reason = 'alpn_mismatch'
                 raise ConnectionError('HTTP/2 ALPN negotiation failed')
             configuration = H2Configuration(client_side=True, header_encoding='utf-8')
             connection = H2Connection(config=configuration); connection.initiate_connection()
@@ -92,10 +94,14 @@ class Http2Transport:
                 try:
                     data=sock.recv(65536)
                 except (TimeoutError, socket.timeout) as error:
+                    self.last_close_reason = 'read_timeout'
                     raise ReadTimeout(str(error)) from error
                 except OSError as error:
+                    self.last_close_reason = 'read_error'
                     raise ConnectionError(str(error)) from error
-                if not data: raise ConnectionError('HTTP/2 peer closed before stream end')
+                if not data:
+                    self.last_close_reason = 'peer_eof'
+                    raise ConnectionError('HTTP/2 peer closed before stream end')
                 for event in connection.receive_data(data):
                     if isinstance(event, ResponseReceived): response_headers=list(event.headers); status=int(dict(event.headers).get(':status','0'))
                     elif isinstance(event, DataReceived):

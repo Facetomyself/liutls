@@ -136,3 +136,13 @@ class Http2CapabilityTests(unittest.TestCase):
         transport=Http2Transport()
         with self.assertRaises(Exception): transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
         self.assertEqual(transport._origins,set()); raw.close.assert_called_once_with(); wrapped.close.assert_called_once_with()
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_close_reason_records_alpn_mismatch(self, create, context_factory):
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='http/1.1'
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport()
+        with self.assertRaises(ConnectionError): transport.request_sync(method='GET',url='https://example.test',headers=None,body=None,proxies=None,verify=True,ca_bundle_path=None,connect_timeout_ms=None,read_timeout_ms=None)
+        self.assertEqual(transport.last_close_reason,'alpn_mismatch')

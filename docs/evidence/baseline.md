@@ -306,3 +306,7 @@ After TLS wrapping, the active socket set atomically replaces the raw TCP socket
 ## E-TRANS-020 — HTTP/2 origin lifecycle key
 
 A canonical direct-HTTPS origin key (scheme, hostname, effective port) is now recorded with active sockets and cleared on request completion or transport close. This prepares pool partitioning and verifies lifecycle bookkeeping only; sockets are still one-per-request and no reuse claim is made.
+
+## E-TRANS-021 — HTTP/2 close reason observability
+
+`Http2Transport.last_close_reason` records lifecycle causes such as `transport_close`, `peer_eof`, `read_timeout`, `read_error` and `alpn_mismatch`. It is diagnostic state for the reconstruction and does not change public Response semantics.
