@@ -166,6 +166,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',proxy='http://proxy\n.test')
 
+    def test_pool_key_proxy_and_profile_trim_normalization(self):
+        from liutls._http2 import Http2Transport
+        self.assertEqual(Http2Transport.pool_key('https://example.test/',proxy=' http://proxy/ ',profile=' p1 ')[3:],('http://proxy','p1'))
+
     def test_pool_key_proxy_profile_partitions_are_distinct(self):
         from liutls._http2 import Http2Transport
         base=Http2Transport.pool_key('https://example.test/',proxy='http://proxy-a',profile='p1')

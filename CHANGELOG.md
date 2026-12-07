@@ -237,3 +237,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool nested origin key 类型与不可变性回归。
 - 增加 HTTP/2 pool origin port 成员类型稳定性回归。
 - 增加 HTTP/2 pool Profile trim/空值组合回归。
+- 增加 HTTP/2 pool proxy/Profile 独立 trim 组合回归。
