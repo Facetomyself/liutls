@@ -520,3 +520,5 @@ E-TRANS-040 update: Content-Length values must be ASCII decimal digits without s
 E-TRANS-040 update: Content-Length values above signed 64-bit range are rejected before body comparison, avoiding unbounded integer semantics in the reconstructed boundary.
 
 E-TRANS-040 update: ASCII decimal Content-Length permits leading zeros; declarations such as 3 and 03 compare by numeric value and are accepted when both match the body length.
+
+E-TRANS-040 update: Content-Length field values are parsed as individual header field values; comma-joined list syntax such as `3, 3` is rejected rather than implicitly split, while separate repeated fields are compared numerically.

@@ -164,3 +164,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 强化 HTTP/2 Content-Length ASCII 十进制值校验。
 - 增加 HTTP/2 超大 Content-Length int64 边界回归。
 - 增加 HTTP/2 Content-Length 前导零数值等价回归。
+- 明确 HTTP/2 Content-Length 逗号拼接值拒绝策略。
