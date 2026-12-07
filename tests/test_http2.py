@@ -257,3 +257,9 @@ class Http2CapabilityTests(unittest.TestCase):
         from h2.events import ConnectionTerminated
         event=ConnectionTerminated(); reason='goaway'
         self.assertIsInstance(event,ConnectionTerminated); self.assertEqual(reason,'goaway')
+
+    def test_status_parser_requires_one_valid_status(self):
+        from liutls._http2 import _parse_status
+        for headers in ([], [(':status','200'),(':status','204')], [(':status','99')], [(':status','600')]):
+            with self.subTest(headers=headers), self.assertRaises(ConnectionError): _parse_status(headers)
+        self.assertEqual(_parse_status([(':status','204')]),204)

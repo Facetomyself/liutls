@@ -35,11 +35,16 @@ def _public_headers(headers):
 
 
 def _parse_status(headers):
-    raw_status = dict(headers).get(':status')
+    values = [value for key, value in headers if key == ':status']
+    if len(values) != 1:
+        raise ConnectionError('HTTP/2 response must contain exactly one :status')
     try:
-        return int(raw_status)
+        status = int(values[0])
     except (TypeError, ValueError) as error:
         raise ConnectionError('Invalid HTTP/2 response status') from error
+    if not 100 <= status <= 599:
+        raise ConnectionError('HTTP/2 response status is outside the valid range')
+    return status
 
 
 class Http2Transport:
