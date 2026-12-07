@@ -93,6 +93,8 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
     result=[]; total=0
     for key, value in headers or ():
         if value is None: continue
+        if isinstance(key, bytes): key=key.decode('latin-1')
+        if isinstance(value, bytes): value=value.decode('latin-1')
         key=str(key).lower(); value=str(value)
         try: value.encode('utf-8')
         except UnicodeEncodeError as error: raise ConnectionError('Invalid HTTP/2 request header value') from error

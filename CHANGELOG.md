@@ -140,3 +140,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 统一 HTTP/2 请求头名 ASCII token 校验规则。
 - 增加 HTTP/2 请求头 Unicode value UTF-8 可编码回归。
 - 增加 HTTP/2 请求头 value NUL/CR/LF 拒绝回归。
+- 修正 HTTP/2 请求头 byte pair 解码，避免 bytes repr 进入 h2 头块。

@@ -472,3 +472,5 @@ E-TRANS-034 update: outgoing HTTP/2 field names use the same ASCII token set as 
 E-TRANS-034 update: request header values accept Unicode text that UTF-8 encodes successfully; field-name token rules and control-character rules remain unchanged. Transport does not silently coerce unencodable values.
 
 E-TRANS-034 update: request header values reject NUL, CR and LF after UTF-8 encodability check; this mirrors the response value boundary.
+
+E-TRANS-034 update: byte request header names and values decode with Latin-1 before lowercasing, validation and h2 encoding, avoiding Python `b'...'` repr leakage.
