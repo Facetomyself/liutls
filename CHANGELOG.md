@@ -192,3 +192,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 memoryview slice 可见范围请求体回归。
 - 增加 HTTP/2 memoryview 空切片和步长切片回归。
 - 增加 HTTP/2 负 stride memoryview 顺序回归。
+- 记录 HTTP/2 typed memoryview 原始 buffer 字节语义。

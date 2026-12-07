@@ -257,6 +257,13 @@ class Http2CapabilityTests(unittest.TestCase):
             if expected: self.assertEqual(connection.send_data.call_args.args[1],expected)
             else: connection.end_stream.assert_called_once_with(1)
 
+    def test_body_frames_typed_view_uses_raw_buffer_bytes(self):
+        import array
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        body=memoryview(array.array('H',[0x0102])).cast('B'); connection=Mock(); connection.local_flow_control_window.return_value=2; connection.max_outbound_frame_size=2
+        _body_frames(connection,1,body); self.assertEqual(connection.send_data.call_args.args[1],bytes(body))
+
     def test_body_frames_nonbyte_view_materializes_bytes(self):
         import array
         from unittest.mock import Mock

@@ -180,3 +180,4 @@
 | HTTP/2 sliced memoryview body | E-TRANS-036，body framing 夹具 | 已验证切片 view 只发送其可见范围的字节 |
 | HTTP/2 memoryview 空/步长切片 | E-TRANS-036，body framing 夹具 | 已验证空 view 单次 END_STREAM、步长 view 只发送可见字节 |
 | HTTP/2 负 stride memoryview | E-TRANS-036，body framing 夹具 | 已验证反向 view 按逻辑顺序发送 |
+| HTTP/2 typed view raw bytes | E-TRANS-036，body framing 夹具 | 已验证多字节 typed view 按 `bytes(view)` 原始 buffer 发送 |
