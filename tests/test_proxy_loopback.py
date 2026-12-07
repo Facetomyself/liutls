@@ -109,10 +109,14 @@ class ProxyLoopbackTests(unittest.TestCase):
                             if not ready:
                                 return
                             for source in ready:
-                                data = source.recv(65536)
-                                if not data:
+                                try:
+                                    data = source.recv(65536)
+                                    if not data:
+                                        return
+                                    peers[source].sendall(data)
+                                except (ConnectionResetError, BrokenPipeError):
+                                    # A failed TLS handshake can close either side of the fixture tunnel.
                                     return
-                                peers[source].sendall(data)
 
             with HTTPServer(('127.0.0.1', 0), Origin) as origin, HTTPServer(('127.0.0.1', 0), Proxy) as proxy:
                 origin.socket = context.wrap_socket(origin.socket, server_side=True)
