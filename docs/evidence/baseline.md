@@ -538,3 +538,5 @@ E-TRANS-040 update: Content-Length compares against the sum of all collected DAT
 E-TRANS-040 update: zero-length DATA events contribute zero bytes to Content-Length aggregation and do not by themselves end the target stream; StreamEnded remains the completion event.
 
 E-TRANS-012 update: each h2 DataReceived event provides `flow_controlled_length`; the reconstruction acknowledges that value while body aggregation uses actual DATA payload bytes. A synthetic regression records equal-length normal events; malformed event injection remains outside h2's normal event contract.
+
+E-TRANS-012 update: failures from h2 flow-control acknowledgment are mapped to ConnectionError and record `last_close_reason=flow_control_error`; raw h2 exceptions do not escape the public transport boundary.

@@ -173,3 +173,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 多帧 DATA Content-Length 合计回归。
 - 增加 HTTP/2 空 DATA frame 与 Content-Length 合计回归。
 - 记录 HTTP/2 DATA flow_controlled_length 与 payload 聚合语义。
+- 将 HTTP/2 DATA 流控确认异常映射为 ConnectionError 并记录原因。

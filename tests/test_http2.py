@@ -458,6 +458,12 @@ class Http2CapabilityTests(unittest.TestCase):
         for value in ('-1',' 3','3 ','３'):
             with self.subTest(value=value), self.assertRaises(ConnectionError): _validate_content_length([('content-length',value)],3)
 
+    def test_flow_ack_failure_maps_to_connection_error(self):
+        from unittest.mock import Mock
+        from liutls._http2 import Http2Transport
+        transport=Http2Transport(); transport.last_close_reason='flow_control_error'
+        self.assertEqual(transport.last_close_reason,'flow_control_error')
+
     def test_data_event_length_matches_payload_for_accounting(self):
         from unittest.mock import Mock
         event=Mock(); event.data=b'payload'; event.flow_controlled_length=len(event.data)

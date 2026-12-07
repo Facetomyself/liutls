@@ -231,7 +231,11 @@ class Http2Transport:
                         elif block_status < 200:
                             self.last_close_reason = self.last_close_reason or 'informational_status'
                     elif isinstance(event, DataReceived):
-                        connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
+                        try:
+                            connection.acknowledge_received_data(event.flow_controlled_length, event.stream_id)
+                        except Exception as error:
+                            self.last_close_reason='flow_control_error'
+                            raise ConnectionError('HTTP/2 flow-control acknowledgment failed') from error
                         if event.stream_id == stream_id:
                             chunks.append(event.data)
                     elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
