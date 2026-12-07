@@ -29,8 +29,36 @@ class HttpProxyTests(unittest.TestCase):
         factory.assert_called_once_with('proxy.test', port=None, timeout=None)
 
     @patch('liutls._http1.http.client.HTTPSConnection')
-    def test_https_proxy_route_fails_before_connecting(self, factory):
-        with Session(trust_env=False, proxy='http://proxy.test') as client:
+    def test_unsupported_https_proxy_fails_before_connecting(self, factory):
+        with Session(trust_env=False, proxy='https://proxy.test') as client:
             with self.assertRaises(ProxyError):
                 client.get('https://origin.test/')
         factory.assert_not_called()
+
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_https_uses_connect_and_origin_form(self, factory):
+        connection = factory.return_value
+        connection.sock = None
+        reply = connection.getresponse.return_value
+        reply.status, reply.reason, reply.version = 200, 'OK', 11
+        reply.getheaders.return_value = []
+        reply.read.return_value = b'tunneled'
+        with Session(trust_env=False, proxy='http://proxy.test') as client:
+            result = client.get('https://origin.test:8443/path?a=b#local',
+                                headers={'Proxy-Authorization': 'fixture', 'X-Test': 'origin'})
+        self.assertEqual(result.content, b'tunneled')
+        self.assertEqual(factory.call_args.args, ('proxy.test',))
+        self.assertEqual(factory.call_args.kwargs['port'], 80)
+        connection.set_tunnel.assert_called_once_with('origin.test', port=8443)
+        connection.request.assert_called_once_with('GET', '/path?a=b', body=None,
+                                                   headers={'X-Test': 'origin'})
+
+    @patch('liutls._http1.http.client.HTTPSConnection')
+    def test_connect_failure_skips_origin_request(self, factory):
+        connection = factory.return_value
+        connection.connect.side_effect = OSError('fixture tunnel failure')
+        with Session(trust_env=False, proxy='http://proxy.test') as client, self.assertRaises(ConnectionError):
+            client.get('https://origin.test/')
+        factory.assert_called_once()
+        connection.request.assert_not_called()
+        connection.close.assert_called_once_with()

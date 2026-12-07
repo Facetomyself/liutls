@@ -206,8 +206,8 @@ class Http1Transport:
         proxy = None
         if proxies and any(k != 'no' and v for k, v in proxies.items()):
             address = proxies.get(parsed.scheme) or proxies.get('all')
-            if parsed.scheme != 'http' or not address:
-                raise ProxyError('This route requires a proxy transport adapter')
+            if parsed.scheme not in {'http', 'https'} or not address:
+                raise ProxyError('This route requires an HTTP proxy adapter')
             try:
                 proxy = urlsplit(address)
                 valid = (proxy.scheme == 'http' and proxy.hostname and proxy.path in {'', '/'}
@@ -241,7 +241,12 @@ class Http1Transport:
                 except (OSError, ValueError) as error:
                     raise SSLError('Could not load the configured client certificate') from error
             context.set_alpn_protocols(['http/1.1'])
-            conn = http.client.HTTPSConnection(parsed.hostname, context=context, **opts)
+            if proxy is None:
+                conn = http.client.HTTPSConnection(parsed.hostname, context=context, **opts)
+            else:
+                conn = http.client.HTTPSConnection(proxy.hostname, port=proxy.port or 80,
+                                                   timeout=opts['timeout'], context=context)
+                conn.set_tunnel(parsed.hostname, port=parsed.port or 443)
         else:
             peer = proxy if proxy is not None else parsed
             conn = http.client.HTTPConnection(peer.hostname, **dict(opts, port=peer.port))
@@ -262,8 +267,11 @@ class Http1Transport:
                 conn.sock.settimeout(None if read_timeout_ms is None else read_timeout_ms / 1000)
             tls_info = _tls_info(conn.sock) if parsed.scheme == 'https' else None
             authority = parsed.netloc.rsplit('@', 1)[-1]
-            path = urlunsplit(('http', authority, parsed.path or '/', parsed.query, '')) if proxy else urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
-            conn.request(method, path, body=body, headers={k: v for k, v in (headers or ()) if v is not None})
+            path = urlunsplit(('http', authority, parsed.path or '/', parsed.query, '')) if proxy and parsed.scheme == 'http' else urlunsplit(('', '', parsed.path or '/', parsed.query, ''))
+            forward_proxy = proxy is not None and parsed.scheme == 'http'
+            outbound = {k: v for k, v in (headers or ())
+                        if v is not None and (forward_proxy or k.lower() != 'proxy-authorization')}
+            conn.request(method, path, body=body, headers=outbound)
             reply = conn.getresponse()
             result = SimpleNamespace(status_code=reply.status, reason=reply.reason, url=url,
                                      http_version={10: 'HTTP/1.0', 11: 'HTTP/1.1'}.get(reply.version, 'HTTP/1.1'),

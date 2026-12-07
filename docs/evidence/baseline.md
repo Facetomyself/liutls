@@ -152,3 +152,7 @@ E-API-008 timeout validation now rejects non-finite inputs and millisecond conve
 For an HTTP destination, the reconstructed adapter selects the scheme-specific proxy before the `all` entry, connects to that peer, and sends an absolute-form request target without the fragment or URL userinfo. Mock fixtures check peer selection, target serialization, socket failure without direct retry, and early errors for unsupported schemes. HTTPS CONNECT and original-wheel runtime comparison remain pending.
 
 E-TRANS-007 loopback acceptance: `tests/test_proxy_loopback.py` runs two listeners bound to `127.0.0.1`. The proxy records the absolute request target and Host, forwards solely to the fixture origin, and adds a fixture header. The origin records the path and added header; the client receives the origin body.
+
+## E-TRANS-008 — HTTPS through an HTTP CONNECT proxy
+
+The HTTP/1.1 adapter configures the standard-library tunnel with the origin authority and uses origin-form request targets inside it. Unit fixtures check peer selection, tunnel arguments, suppression of proxy authorization on origin requests, and failure cleanup with no direct retry. These fixtures mock the connection; wire-level CONNECT, proxy authentication and original-wheel runtime parity remain open.
