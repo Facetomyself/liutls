@@ -153,3 +153,4 @@
 | HTTP/2 超大 Content-Length | E-TRANS-040，纯长度夹具 | 已验证超过 int64 范围的声明拒绝 |
 | HTTP/2 Content-Length 前导零 | E-TRANS-040，纯长度夹具 | 已验证 `3`/`03` 数值等价并与 body 长度一致时通过 |
 | HTTP/2 Content-Length 列表语法 | E-TRANS-040，纯长度夹具 | 已验证逗号拼接值拒绝、重复独立字段数值比较 |
+| HTTP/2 Content-Length 头名大小写 | E-TRANS-040，纯长度夹具 | 已验证混合大小写字段名统一匹配 |
