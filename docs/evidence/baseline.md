@@ -1,0 +1,72 @@
+# liutls 0.1.0 — pinned wheel evidence baseline
+
+**Summary.** All four wheels in the pinned tree were read from local Git blobs and passed archive and internal manifest checks. The Python wrapper resolves proxy settings and hands them to the native extension; it does not itself implement the relay. The native artifacts contain evidence consistent with separate HTTP/SOCKS TCP paths and a SOCKS5 UDP-association path for proxied HTTP/3. The artifacts also contain a diagnostic saying MASQUE is not enabled in the build. These are static observations and compatibility inferences, not network behavior verified on any platform.
+
+## Scope and provenance
+
+Case: `liutls-reconstruction`, initial-foundation evidence branch. Checked by `evidence-reviewer` on 2026-12-07 (`UTC+08:00`). Source: local copy of `Facetomyself/liutls`, commit `9a1b5bc81cef798cada10c64d74e336563324535`, tree `e7f1a0c028c8810e145f37ffb588774839e8c96c`; commit timestamp `2026-12-07T09:45:49+00:00`. The commit subject's `73d00cc` is source-provided text, not independently verified build provenance. This pin identifies the examined bytes; neither remote identity nor publisher signature nor source-to-binary reproducibility was checked. `WHEEL` reports format 1.0, `maturin (1.16.0)`, non-purelib, and a `cp39-abi3` tag matching each filename. No `.rs`, `Cargo.toml`, or `.pdb` member was found in the wheels; Rust paths below are embedded strings, not source files in this pin.
+
+## Input inventory (observed)
+
+Wheel filenames are relative to the pinned tree. Sizes and SHA-256 are for the complete compressed wheel blobs, not extracted members.
+
+| ID | Pinned tree path | Bytes | SHA-256 |
+|---|---|---:|---|
+| W1 | `wheels/liutls-0.1.0-cp39-abi3-macosx_11_0_arm64.whl` | 3545339 | `aa90bae7b63c4666068d2fb4840e22e3de29df5142d78478e4527f47b4560d1f` |
+| W2 | `wheels/liutls-0.1.0-cp39-abi3-manylinux_2_28_aarch64.whl` | 3806528 | `06cfb5a869fb19f26da50f1190718895cdc6f5c52ec05549e8f6f9c2bb9d1530` |
+| W3 | `wheels/liutls-0.1.0-cp39-abi3-manylinux_2_28_x86_64.whl` | 3937614 | `b7448ccdb3c28b704c8de603c422f3d3e1a79588d457b050f53288cd931183ee` |
+| W4 | `wheels/liutls-0.1.0-cp39-abi3-win_amd64.whl` | 3705916 | `c8911329643c9c7265a475bff673b77abe440c58d28b89c66f22354416929c63` |
+
+| Wheel | Native ZIP member | Format / machine | Member bytes | Member SHA-256 |
+|---|---|---|---:|---|
+| W1 | `liutls/_core.abi3.so` | 64-bit Mach-O dylib / arm64 | 7338704 | `afe675ab2e88e564c62b03052de6a19ea79304cc0eedc0382ef8bf601ef3e67b` |
+| W2 | `liutls/_core.abi3.so` | ELF64 / AArch64 | 7812184 | `e67ef0b9ec690396f818774b85e68c7625e396866228867da1d019f78b7e1083` |
+| W3 | `liutls/_core.abi3.so` | ELF64 / x86-64 | 8489816 | `4db6ef921de16c85e5c8e9535ae96b869dd242797404cc519cea840f73c8eb72` |
+| W4 | `liutls/_core.pyd` | PE / AMD64 | 9160704 | `0c9d4a0f70427bbf8be0c86afd394b52d07f86a3ff668d467fd105ff1fb48588` |
+
+Source statements: pinned `README.md:203–205` (16084 bytes, SHA-256 `40b56ecf277f3aa849f3d6ebcb8e41cb44c4060807e9c97ed90e0e2b4ca909b8`) and `demo/03_proxy_verify_redirects.py:44–60` (2587 bytes, SHA-256 `aab76c3f89eb1ba8b90a33f0f56e906633fb68b444608c0aa9505c68e4ba2720`). These assert or illustrate intended behavior; the demo was not run. Inputs are local package artifacts and repository text; no credential stores or runtime data were inspected. This report excludes endpoint values, user information, and build-host absolute paths.
+
+## Python wrapper (observed)
+
+All eight Python members are byte-identical across W1–W3 and match W4 after converting CRLF to LF. The line numbers below apply to all four. `liutls/sessions.py` SHA-256 is `d1baffc146fede218b93dcf810ee0ca02e9202da26d289947cf02f70af9d4c51` for W1–W3 (22024 bytes) and `d6c4e11a05d35d6fff54ed1fbc55b7844c72cdc5576bc8f18c7f88a13189a4d1` for W4 (22654 bytes).
+
+| Claim | Exact location | Observation |
+|---|---|---|
+| P1 | `liutls/sessions.py:103–116` | `_normalize_proxies` stringifies mapping keys and non-`None` values. A truthy `proxy` shorthand overwrites the `http`, `https`, and `all` keys within that layer. A `None` mapping entry is skipped, not a deletion of an inherited entry. |
+| P2 | `liutls/sessions.py:119–130,193–203,212–233,345–358,383–388` | `trust_env` defaults to `True`. A request copies the session mapping, then updates it with the request mapping plus shorthand. The environment layer is read through `urllib.request.getproxies()` only when trusted. If `proxy_bypass(host)` is true for the prepared URL hostname, environment proxies are not merged; explicit entries are retained by this Python function. Otherwise the environment is the base and the explicit mapping wins on matching keys. This is key precedence, not evidence of how native transport selects between competing keys or interprets explicit `no_proxy`. |
+| P3 | `liutls/sessions.py:51–59,239–256,399–401,415–432,497,592`; `liutls/api.py:9–30` | Normal construction hands `norm_proxies or None` to `CoreSession`; prepared calls use `merged_proxies or None` and normalized `http_version` in FFI kwargs. `Session.request` calls `request_sync`; `AsyncSession.request` awaits `request_async` after the same preparation. The top-level request helper treats `trust_env` as a session argument. The wrapper accepts `h3_only` as a version (`sessions.py:35–68`); the cited preparation does not itself implement an HTTP proxy/HTTP3 guard or any tunnel. |
+
+## Native static evidence (observed)
+
+Offsets are hexadecimal **file offsets in the uncompressed native ZIP member**, not wheel offsets, addresses, or Rust line numbers. Table shows the first exact occurrence in each member. W4 embeds backslashes in the three source-path anchors. GNU `readelf` reports exported `PyInit__core` in W2 at ELF symbol value `0x181a00` and in W3 at `0x3a4df0`; neither inspected ELF has `.symtab`. The W3 table anchors below lie in `.rodata` (file offset `0x08a000`, size `0x16d30c`). No string-to-call-site coverage or executed native control flow is claimed.
+
+| ID | Exact literal or normalized Rust path | W1 | W2 | W3 | W4 |
+|---|---|---:|---:|---:|---:|
+| N1 | `crates/liutls-py/src/lib.rs` | `0x602eea` | `0x4f2f9b` | `0x953bd` | `0x5b58d0` |
+| N2 | `crates/liutls-core/src/proxy.rs` | `0x602b94` | `0x4f2c4b` | `0x8ccb1` | `0x5b4fda` |
+| N3 | `HTTP CONNECT write failed:` | `0x602bdf` | `0x4f2c96` | `0x94c0c` | `0x5b5043` |
+| N4 | `Proxy-Authorization: Basic ` (trailing space) | `0x603010` | `0x4f30b0` | `0x8cd96` | `0x5b5ea4` |
+| N5 | `SOCKS5 CONNECT write failed:` | `0x602c99` | `0x4f2d50` | `0x8d77c` | `0x5b50fd` |
+| N6 | `crates/liutls-h3/src/socks5_udp.rs` | `0x602df3` | `0x4f2ed5` | `0x908d5` | `0x5b522f` |
+| N7 | `SOCKS5 UDP ASSOCIATE unexpected ATYP` | `0x4b716e` | `0x502a06` | `0x9e862` | `0x5b5327` |
+| N8 | `SOCKS5 UDP ASSOCIATE rejected` | `0x4b719e` | `0x502a36` | `0x9e892` | `0x5b5357` |
+| N9 | `fragmented SOCKS5 UDP packets are not supported` | `0x4bf7cc` | `0x50af89` | `0xa94e4` | `0x5d451c` |
+| N10 | `HTTP CONNECT proxy does not support UDP/HTTP3` | `0x4bd1d9` | `0x50aab3` | `0xa6c75` | `0x5cf09c` |
+| N11 | `MASQUE proxy` | `0x607b1b` | `0x4f8091` | `0x9be5b` | `0x5cf0e6` |
+| N12 | `not enabled in this build; use socks5:// for proxied HTTP/3` | `0x607b46` | `0x4f80bc` | `0x9be86` | `0x5cf111` |
+
+## Compatible claims and open questions
+
+| Claim | Status | Evidence and competing explanation |
+|---|---|---|
+| C1. Ordinary HTTP proxy tunneling and SOCKS5 stream proxying are compatible with the binaries. | Inferred | N2–N5 distinguish HTTP CONNECT from SOCKS5 CONNECT and are consistent with the vendor's proxy description. Strings do not prove selection, HTTP vs HTTPS proxy-leg TLS, authentication behavior, or which destinations use a tunnel. |
+| C2. SOCKS5 UDP ASSOCIATE is the indicated relay mechanism for proxied HTTP/3. | Inferred | N6–N9 and N12 distinguish a SOCKS5 UDP path from SOCKS5 TCP CONNECT. An uncalled, conditionally reached, or failing implementation can still carry these strings. Relay endpoint handling, destination encoding, `socks5` vs `socks5h` DNS resolution, control-stream lifetime, and real HTTP/3 success remain unknown. The cross-platform duplication corroborates literal presence, not behavioral parity. |
+| C3. Ordinary HTTP(S) proxy `auto`/`h3` falls back to tunneled TCP without direct UDP; `h3_only` raises `ProxyError`. | Unknown as runtime behavior | `README.md:203–205` and the demo assert the policy; N10 is consistent with rejecting UDP/HTTP3 through HTTP CONNECT, and `liutls/exceptions.py:47–48` names the exception. Neither an exception mapping nor the absence of a direct UDP path on every fallback, redirect, or failure follows from those observations. |
+| C4. `masque://` is a working relay in these builds. | Not established; contrary static evidence | W3 N10 continues with `; use socks5:// or masque://`, but all four contain N11 and N12. An advertised alternative or parsed scheme is not proof of an enabled transport; which branch emits which diagnostic remains unknown. No separate relay server, wire compatibility, or network endpoint was established. |
+
+## Checks, reproduction and limits
+
+- Local tools: Git 2.34.1, CPython 3.10.12 (`-I -B`, standard library only), GNU `readelf` 2.38; analysis host architecture AArch64. Git reads ran with lazy fetching and optional locks disabled. `git ls-tree -rl <pin>` enumerated the wheels and `git cat-file blob <pin>:<relative-wheel-path>` supplied the exact bytes for `len` and `hashlib.sha256`.
+- `zipfile.ZipFile` over `io.BytesIO` gave `testzip() == None` for W1–W4. Each internal `RECORD` had 14 rows matching the archive names; recomputed base64url SHA-256 (unpadded) and lengths matched on every row except the expected blank self-entry. These are internal integrity checks, not independent publisher verification.
+- Python locations came from numbered decoded ZIP-member lines. Native offsets came from exact byte search (equivalently `member_bytes.find(needle)`), with `readelf -h -SW -Ws` on an anonymous in-memory file for the two Linux members and header field checks on Mach-O/PE. Nothing from a wheel was installed, imported, loaded, or executed; there was no runtime trace or external network access.
+- Independent behavioral verification: **not performed**. To distinguish tunneled fallback from unexpected direct UDP, future evidence would need observations on both proxy and origin legs, or independently reviewed complete native control flow. To distinguish nominal SOCKS5 support from an operating relay, it would need observation of an accepted association and traffic through its returned relay, with negative cases for rejection and fallback. No such evidence is present in this baseline.
