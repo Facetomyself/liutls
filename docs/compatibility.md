@@ -52,3 +52,4 @@
 | HTTP/3 能力边界 | E-TRANS-011，传输选择夹具 | 已登记 h3/h3_only、aioquic 依赖和无 UDP 副作用边界；QUIC 实现待完成 |
 | HTTP/2 stream 生命周期 | E-TRANS-010，离线适配器夹具 | 已接入缓冲 DATA 到公开流接口的转换；真实背压与增量调度待验 |
 | HTTP/2 流式回环 | E-TRANS-010，本地 ALPN h2 服务 | 已验证 buffered 与 `stream=True` 两条响应路径；窗口背压与原包差分待验 |
+| HTTP/2 请求体 | E-TRANS-010，本地 ALPN h2 服务 | 已验证 POST DATA、END_STREAM、缓冲响应和公开流；窗口背压及原包差分待验 |
