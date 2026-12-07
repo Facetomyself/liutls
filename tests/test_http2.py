@@ -364,6 +364,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for value in ('bad\x00value','bad\nvalue','bad\rvalue'):
             with self.subTest(value=value), self.assertRaises(ConnectionError): _request_headers([('x-name',value)])
 
+    def test_request_header_filter_counts_utf8_value_bytes(self):
+        from liutls._http2 import _request_headers
+        self.assertEqual(_request_headers([('x','é')]), [('x','é')])
+        with self.assertRaises(ConnectionError): _request_headers([('x','é'*5000)])
+
     def test_request_header_filter_decodes_byte_pairs_losslessly(self):
         from liutls._http2 import _request_headers
         self.assertEqual(_request_headers([(b'X-Name',bytes([99,97,102,233]))]), [('x-name','café')])
