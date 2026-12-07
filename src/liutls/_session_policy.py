@@ -7,6 +7,24 @@ from urllib.request import getproxies, proxy_bypass
 from .cookies import RequestsCookieJar, cookie_to_core_dict, merge_cookies
 
 
+_HTTP_VERSIONS = {
+    alias: mode
+    for mode, names in {
+        'auto': 'auto', 'h1': 'h1 http1 http/1 http/1.1 1.1 1',
+        'h2': 'h2 http2 http/2 2', 'h3': 'h3 http3 http/3 3',
+        'h3_only': 'h3_only http3_only http/3_only',
+    }.items()
+    for alias in names.split()
+}
+
+
+def normalize_http_version(version):
+    try:
+        return _HTTP_VERSIONS[str(version).strip().lower()]
+    except KeyError:
+        raise ValueError(f"Invalid http_version {version!r}; expected auto, h1, h2, h3 or h3_only") from None
+
+
 def _proxy_layer(mapping=None, shorthand=None):
     layer = {str(key): str(value) for key, value in (mapping or {}).items() if value is not None}
     if shorthand:

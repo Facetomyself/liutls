@@ -230,7 +230,7 @@ class Http1Transport:
                            if k.lower() == 'proxy-authorization'), None) if proxy else None
         if proxy_auth is not None and any(not ' ' <= char <= '~' for char in proxy_auth):
             raise ProxyError('Invalid proxy authorization header')
-        if str(http_version).lower() not in {'auto', '1', '1.1', 'h1', 'http/1.1'}:
+        if http_version not in {'auto', 'h1'}:
             raise NotImplementedError('The default transport implements HTTP/1.1')
         if cert is not None and parsed.scheme != 'https':
             raise InvalidURL('Client certificates require an HTTPS origin')

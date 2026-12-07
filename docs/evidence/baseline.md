@@ -166,3 +166,7 @@ E-TRANS-008 explicit proxy authorization: the configured HTTP proxy receives the
 The reconstruction maps stdlib IncompleteRead to ChunkedEncodingError and detects stream EOF with outstanding Content-Length bytes. Mock fixtures cover buffered and streaming paths, chained error details and connection cleanup. Real wire truncation and original-wheel runtime parity remain open.
 
 E-TRANS-009 loopback acceptance: `tests/test_framing_loopback.py` verifies early EOF after a short Content-Length body, a chunked body missing its terminating chunk, and a complete chunked control. Buffered and streaming paths were exercised; original-wheel parity remains open.
+
+## E-API-011 — HTTP version normalization
+
+Pinned `liutls/sessions.py:29–48,62–68` defines canonical protocol modes. Tests compare alias behavior against all four wheel ASTs and verify constructor and request dispatch. HTTP/2 and HTTP/3 names identify API choices; actual higher-protocol transport remains pending.

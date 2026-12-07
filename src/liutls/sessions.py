@@ -3,7 +3,10 @@ from collections.abc import Mapping
 from threading import RLock
 
 from ._http1 import Http1Transport
-from ._session_policy import CookieSync, _proxy_layer, merge_proxy_settings, normalize_timeout, normalize_verify
+from ._session_policy import (
+    CookieSync, _proxy_layer, merge_proxy_settings, normalize_http_version,
+    normalize_timeout, normalize_verify,
+)
 from .cookies import cookie_to_core_dict, merge_cookies, RequestsCookieJar
 from .models import PreparedRequest, Response, _hooks
 from .structures import CaseInsensitiveDict
@@ -15,7 +18,8 @@ class _BaseSession:
                  params=None, timeout=None, allow_redirects=True, max_redirects=30,
                  verify=True, default_headers=True, hooks=None, trust_env=True,
                  cert=None, stream=False, _core_session=None):
-        self.impersonate, self.http_version = impersonate, http_version
+        self.impersonate = impersonate
+        self.http_version = normalize_http_version(http_version)
         self.headers = CaseInsensitiveDict(headers)
         self.proxies = _proxy_layer(proxies, proxy)
         self.auth, self.params, self.timeout = auth, params if params is not None else {}, timeout
@@ -61,6 +65,7 @@ class _BaseSession:
             verify_enabled, ca_path = normalize_verify(self.verify if verify is None else verify)
             settings = merge_proxy_settings(prepared.url, session=self.proxies, request=proxies,
                                             proxy=proxy, trust_env=self.trust_env)
+            version = normalize_http_version(self.http_version if http_version is None else http_version)
             self._cookies.flush(self._core)
             request_cookies = None if cookies is None else [cookie_to_core_dict(c) for c in merge_cookies(RequestsCookieJar(), cookies)]
             options = dict(method=prepared.method, url=prepared.url, headers=list(prepared.headers.items()) or None,
@@ -70,7 +75,7 @@ class _BaseSession:
                            allow_redirects=self.allow_redirects if allow_redirects is None else bool(allow_redirects),
                            stream=self.stream if stream is None else bool(stream),
                            default_headers=self.default_headers if default_headers is None else bool(default_headers),
-                           http_version=self.http_version if http_version is None else http_version,
+                           http_version=version,
                            impersonate=self.impersonate if impersonate is None else impersonate)
             return prepared, options
 
