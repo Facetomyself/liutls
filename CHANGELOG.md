@@ -123,3 +123,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 空 authority 边界校验。
 - 增强 HTTP/2 authority 可见字符与长度边界校验。
 - 规范化 HTTP/2 authority 默认 HTTPS 端口。
+- 强化 HTTP/2 path 对 raw fragment delimiter 的拒绝并保留编码数据。

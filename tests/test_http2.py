@@ -263,6 +263,12 @@ class Http2CapabilityTests(unittest.TestCase):
         parsed=SimpleNamespace(scheme='HTTPS',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/',query='')
         self.assertEqual(_pseudo_headers('GET',parsed)[2],(':scheme','https'))
 
+    def test_pseudo_headers_reject_fragment_delimiter_in_path_data(self):
+        from types import SimpleNamespace
+        from liutls._http2 import _pseudo_headers
+        parsed=SimpleNamespace(scheme='https',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/a#b',query='',fragment='')
+        with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
+
     def test_pseudo_headers_reject_fragment_and_absolute_path(self):
         from types import SimpleNamespace
         from urllib.parse import urlsplit

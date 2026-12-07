@@ -82,6 +82,7 @@ def _pseudo_headers(method, parsed):
     path = (parsed.path or '/') + (('?' + parsed.query) if parsed.query else '')
     if not path.startswith('/'): raise InvalidURL('HTTP/2 path must be origin-form')
     if any(ord(char) < 32 for char in path): raise InvalidURL('Invalid HTTP/2 path characters')
+    if '#' in path: raise InvalidURL('HTTP/2 path cannot contain fragment delimiter')
     return [(':method', method), (':authority', authority), (':scheme', 'https'), (':path', path)]
 
 

@@ -432,3 +432,5 @@ E-TRANS-035 update: pseudo-header authority derivation now explicitly rejects em
 E-TRANS-035 update: authority derivation now rejects non-visible ASCII authority characters and values over 255 ASCII bytes, in addition to empty, userinfo, port and IPv6 format checks.
 
 E-TRANS-035 update: HTTPS default port 443 is removed from `:authority`; explicit non-default ports remain. Bracketed IPv6 authorities follow the same effective-port rule.
+
+E-TRANS-038 update: the pseudo-header path rejects a raw fragment delimiter even when a synthetic parsed object leaves it in the path field; encoded ``%23` remains data and is preserved.
