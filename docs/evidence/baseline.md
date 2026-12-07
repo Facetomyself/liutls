@@ -108,3 +108,7 @@ Pinned W2 `liutls/sessions.py:71–130,266–301,343–388` defines timeout and 
 ## E-API-009 — public session dispatch
 
 Pinned W2 `liutls/sessions.py:303–435,438–625` supplies argument preparation, sync and async dispatch, response hooks and lifecycle. Mock adapters exercise flow and resource ownership. The current adapter consumes plain cookie rows, and session construction without an injected adapter leaves transport pending. Profile and header-mode translation, one-shot helpers, and real socket behavior are tracked separately.
+
+## E-API-010 — one-shot request helpers
+
+Pinned W2 `liutls/api.py:10–89` defines constructor and request option routing, verb defaults, and session ownership. `tests/test_api.py` checks constructor and request calls with a mock adapter. The reconstruction preserves an existing stream close callback and guarantees session release afterward. Actual network transport remains pending.

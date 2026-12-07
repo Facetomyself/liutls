@@ -12,3 +12,8 @@ from . import sessions
 from .sessions import AsyncSession, Session, session
 
 __all__ += ["sessions", "AsyncSession", "Session", "session"]
+
+from . import api
+from .api import delete, get, head, options, patch, post, put, request
+
+__all__ += api.__all__
