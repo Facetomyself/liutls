@@ -105,3 +105,4 @@
 | HTTP/2 Connection nominated fields | E-TRANS-037，响应头转换夹具 | 已验证 Connection token 解析及自定义逐跳字段剔除 |
 | HTTP/2 authority 校验 | E-TRANS-035，纯 URL 夹具 | 已验证 HTTPS、无 userinfo、authority transport-owned；真实 URL 差分待验 |
 | HTTP/2 authority 端口与 IPv6 | E-TRANS-035，URL 解析夹具 | 已验证端口范围、括号 IPv6 和非法 authority 拒绝 |
+| HTTP/2 path 校验 | E-TRANS-038，伪头解析夹具 | 已验证 path/query 保留、fragment 排除和控制字符拒绝 |

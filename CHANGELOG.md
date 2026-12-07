@@ -116,3 +116,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 解析 HTTP/2 响应 Connection token 并剔除其声明的逐跳字段。
 - 强化 HTTP/2 authority 派生，拒绝非 HTTPS 和 URL userinfo。
 - 强化 HTTP/2 authority 端口范围与 IPv6 格式校验。
+- 增加 HTTP/2 request path 控制字符校验并记录 urlsplit 预处理限制。

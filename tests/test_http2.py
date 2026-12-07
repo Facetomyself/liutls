@@ -250,6 +250,12 @@ class Http2CapabilityTests(unittest.TestCase):
         _body_frames(connection,1,b'abcdefghij')
         self.assertEqual([call.args for call in connection.send_data.call_args_list], [(1,b'abcd'),(1,b'efgh'),(1,b'ij')])
 
+    def test_pseudo_headers_reject_control_path(self):
+        from types import SimpleNamespace
+        from liutls._http2 import _pseudo_headers
+        parsed=SimpleNamespace(scheme='https',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/a\n',query='')
+        with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
+
     def test_pseudo_headers_reject_invalid_ports_and_ipv6_authority(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers

@@ -412,3 +412,7 @@ E-TRANS-037 update: Connection header values are parsed as comma-separated nomin
 Pseudo-header derivation now rejects non-HTTPS URLs and URLs containing userinfo before h2 encoding. Authority remains derived from the clean parsed URL and cannot be supplied as a user header.
 
 E-TRANS-035 update: pseudo-header authority validation now rejects invalid ports, accepts bracketed IPv6 authorities, and rejects malformed unbracketed IPv6 authority forms before h2 encoding.
+
+## E-TRANS-038 — HTTP/2 request path validation
+
+Pseudo-header path derivation preserves encoded path/query and excludes fragments, while control characters are rejected before h2 encoding. The regression uses a synthetic parsed URL object because Python urlsplit strips some newline characters before transport code sees them.

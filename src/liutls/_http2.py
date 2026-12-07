@@ -70,8 +70,9 @@ def _pseudo_headers(method, parsed):
         if parsed.port is not None and not 1 <= parsed.port <= 65535: raise InvalidURL('Invalid HTTP/2 port')
         if ':' in parsed.hostname and not authority.startswith('['): raise InvalidURL('Invalid IPv6 authority')
     except (AttributeError, ValueError) as error: raise InvalidURL('Invalid HTTP/2 authority') from error
-    return [(':method', str(method).upper()), (':authority', authority), (':scheme', parsed.scheme),
-            (':path', (parsed.path or '/') + (('?' + parsed.query) if parsed.query else ''))]
+    path = (parsed.path or '/') + (('?' + parsed.query) if parsed.query else '')
+    if any(ord(char) < 32 for char in path): raise InvalidURL('Invalid HTTP/2 path characters')
+    return [(':method', str(method).upper()), (':authority', authority), (':scheme', parsed.scheme), (':path', path)]
 
 
 _HOP_BY_HOP = {'connection','keep-alive','proxy-connection','transfer-encoding','upgrade','trailer'}
