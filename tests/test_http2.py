@@ -242,6 +242,12 @@ class Http2CapabilityTests(unittest.TestCase):
         connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
         _body_frames(connection,1,b'abcd'); connection.send_data.assert_called_once_with(1,b'abcd',end_stream=True)
 
+    def test_body_frames_reverse_view_preserves_view_order(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        view=memoryview(b'abcd')[::-1]; connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
+        _body_frames(connection,1,view); self.assertEqual(connection.send_data.call_args.args[1],b'dcba')
+
     def test_body_frames_empty_and_strided_view_boundaries(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

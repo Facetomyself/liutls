@@ -191,3 +191,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 记录 HTTP/2 array.array 请求体拒绝边界，保持 bytes-like 输入契约。
 - 增加 HTTP/2 memoryview slice 可见范围请求体回归。
 - 增加 HTTP/2 memoryview 空切片和步长切片回归。
+- 增加 HTTP/2 负 stride memoryview 顺序回归。

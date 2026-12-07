@@ -574,3 +574,5 @@ E-TRANS-036 update: array.array is outside the explicit bytes-like request-body 
 E-TRANS-036 update: sliced memoryview bodies materialize only the selected visible byte range; bytes outside the view are excluded from DATA framing.
 
 E-TRANS-036 update: empty and strided memoryview slices are materialized according to visible elements; empty views emit one END_STREAM and strided views send only selected bytes.
+
+E-TRANS-036 update: negative-stride memoryview input is materialized in logical view order (`abcd` reversed to `dcba`) before h2 DATA framing.
