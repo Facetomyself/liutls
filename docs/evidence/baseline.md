@@ -164,3 +164,5 @@ E-TRANS-008 explicit proxy authorization: the configured HTTP proxy receives the
 ## E-TRANS-009 — HTTP/1.1 body truncation
 
 The reconstruction maps stdlib IncompleteRead to ChunkedEncodingError and detects stream EOF with outstanding Content-Length bytes. Mock fixtures cover buffered and streaming paths, chained error details and connection cleanup. Real wire truncation and original-wheel runtime parity remain open.
+
+E-TRANS-009 loopback acceptance: `tests/test_framing_loopback.py` verifies early EOF after a short Content-Length body, a chunked body missing its terminating chunk, and a complete chunked control. Buffered and streaming paths were exercised; original-wheel parity remains open.
