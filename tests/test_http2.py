@@ -375,6 +375,13 @@ class Http2CapabilityTests(unittest.TestCase):
             connection=Mock(); connection.local_flow_control_window.return_value=window; connection.max_outbound_frame_size=4
             with self.subTest(window=window), self.assertRaises(ConnectionError): _body_frames(connection,1,b'payload')
 
+    def test_body_frames_reject_negative_window_after_progress(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.side_effect=[3,-1]; connection.max_outbound_frame_size=4
+        with self.assertRaises(ConnectionError): _body_frames(connection,1,b'abcdef')
+        self.assertEqual(connection.send_data.call_count,1)
+
     def test_body_frames_fail_when_window_closes_between_frames(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames
@@ -393,6 +400,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _body_frames
         connection=Mock(); connection.local_flow_control_window.side_effect=[3,3,3]; connection.max_outbound_frame_size=8
         _body_frames(connection,1,b'abcdef'); self.assertEqual([call.args[1] for call in connection.send_data.call_args_list],[b'abc',b'def'])
+
+    def test_body_frames_large_window_still_respects_frame_size(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.return_value=100; connection.max_outbound_frame_size=4
+        _body_frames(connection,1,b'abcdef'); self.assertEqual([call.args[1] for call in connection.send_data.call_args_list],[b'abcd',b'ef'])
 
     def test_body_frames_split_by_window_and_frame_size(self):
         from unittest.mock import Mock
