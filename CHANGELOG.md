@@ -131,3 +131,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 记录 HTTP/2 authority host 大小写与尾点输入形状回归。
 - 增加 HTTP/2 非 ASCII authority 拒绝边界回归并登记 IDNA 缺口。
 - 增加 HTTP/2 encoded hash query 与 raw fragment 边界回归。
+- 增加 HTTP/2 informational status 100/103 parser 回归并登记多块响应缺口。

@@ -448,3 +448,5 @@ E-TRANS-035 update: authority derivation preserves parser-provided host casing a
 E-TRANS-035 update: non-ASCII authority input is rejected at the transport pseudo-header boundary. IDNA conversion and IPv6 zone identifier handling remain unimplemented and are not claimed by this reconstruction layer.
 
 E-TRANS-038 update: encoded hash data `%23` in query remains in `:path`, while an actual fragment delimiter is excluded or rejected before transport construction.
+
+E-TRANS-031 update: status parser accepts valid informational values 100 and 103 as part of the 100–599 range. The current buffered adapter still tracks one final ResponseReceived status; multi-block informational response semantics require a dedicated wire fixture.

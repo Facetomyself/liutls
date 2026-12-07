@@ -417,6 +417,11 @@ class Http2CapabilityTests(unittest.TestCase):
         event=ConnectionTerminated(); reason='goaway'
         self.assertIsInstance(event,ConnectionTerminated); self.assertEqual(reason,'goaway')
 
+    def test_status_parser_accepts_informational_range(self):
+        from liutls._http2 import _parse_status
+        self.assertEqual(_parse_status([(':status','100')]),100)
+        self.assertEqual(_parse_status([(':status','103')]),103)
+
     def test_status_parser_requires_one_valid_status(self):
         from liutls._http2 import _parse_status
         for headers in ([], [(':status','200'),(':status','204')], [(':status','99')], [(':status','600')]):

@@ -120,3 +120,4 @@
 | HTTP/2 host 形状 | E-TRANS-035，URL 伪头夹具 | 已验证 host 大小写与尾点保持 parser 输入形状；IDNA/DNS canonicalization 待验 |
 | HTTP/2 非 ASCII authority | E-TRANS-035，synthetic URL 夹具 | 已验证非 ASCII host 拒绝；IDNA 与 IPv6 zone identifier 待验 |
 | HTTP/2 encoded hash query | E-TRANS-038，URL 伪头夹具 | 已验证 `%23` 保留，raw fragment 不进入 transport path |
+| HTTP/2 informational status | E-TRANS-031，纯 parser 夹具 | 已验证 100/103 合法范围；多块 informational/final response 语义待 wire 验收 |
