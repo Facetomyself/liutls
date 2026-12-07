@@ -99,3 +99,12 @@ class Http2CapabilityTests(unittest.TestCase):
                 client.get('https://example.test')
         self.assertIsInstance(error.exception.__cause__,OSError)
         raw.close.assert_called_once_with()
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_tls_socket_replaces_raw_socket_in_active_set(self, create, context_factory):
+        raw=create.return_value; wrapped=context_factory.return_value.wrap_socket.return_value
+        wrapped.selected_alpn_protocol.return_value='h2'; wrapped.recv.side_effect=OSError('fixture stop')
+        with Session(http_version='h2',trust_env=False) as client:
+            with self.assertRaises(Exception): client.get('https://example.test')
+        raw.close.assert_called_once_with(); wrapped.close.assert_called_once_with()

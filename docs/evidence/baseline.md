@@ -294,3 +294,7 @@ TLS errors from `wrap_socket` map to public `SSLError` with the original ssl exc
 ## E-TRANS-017 — HTTP/2 frame send error mapping
 
 HTTP/2 preface and request frame `sendall` failures map to ConnectionError with the original socket exception as cause. The raw/wrapped socket cleanup path remains active. Regression injects a write failure after ALPN selection.
+
+## E-TRANS-018 — HTTP/2 TLS socket ownership swap
+
+After TLS wrapping, the active socket set atomically replaces the raw TCP socket with the SSLSocket. A close during or after the swap can therefore close the object currently used for reads. The regression checks both raw and wrapped close calls on a controlled receive failure.

@@ -61,6 +61,12 @@ class Http2Transport:
                 raise SSLError(str(error)) from error
             except OSError as error:
                 raise ConnectionError(str(error)) from error
+            with self._lock:
+                if self._closed:
+                    sock.close()
+                    raise ConnectionError('HTTP/2 transport is closed')
+                self._sockets.discard(raw_sock)
+                self._sockets.add(sock)
             if sock.selected_alpn_protocol() != 'h2':
                 raise ConnectionError('HTTP/2 ALPN negotiation failed')
             configuration = H2Configuration(client_side=True, header_encoding='utf-8')
