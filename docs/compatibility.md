@@ -143,3 +143,4 @@
 | HTTP/2 Location | E-TRANS-037，响应头转换夹具 | 已验证相对 Location 和 percent-encoded query 原样保留 |
 | HTTP/2 Retry-After/Vary | E-TRANS-037，响应头转换夹具 | 已验证重试/缓存语义头保留、策略不在 transport 层执行 |
 | HTTP/2 CORS/Security headers | E-TRANS-037，响应头转换夹具 | 已验证 Access-Control-* 与 Strict-Transport-Security 保留 |
+| HTTP/2 Upgrade/WebSocket 头 | E-TRANS-037，纯请求头夹具 | 已验证 Upgrade/Connection/Proxy-Connection 拒绝，避免 HTTP/1.1 upgrade 语义泄漏 |

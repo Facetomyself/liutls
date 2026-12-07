@@ -382,6 +382,11 @@ class Http2CapabilityTests(unittest.TestCase):
         for name in ('bad name','bad:name','éname',''):
             with self.subTest(name=name), self.assertRaises(ConnectionError): _request_headers([(name,'value')])
 
+    def test_request_header_filter_rejects_upgrade_headers(self):
+        from liutls._http2 import _request_headers
+        for name in ('upgrade','connection','proxy-connection'):
+            with self.subTest(name=name), self.assertRaises(ConnectionError): _request_headers([(name,'websocket')])
+
     def test_request_header_filter_rejects_hop_by_hop_headers(self):
         from liutls._http2 import _request_headers
         with self.assertRaises(ConnectionError): _request_headers([('connection','keep-alive')])
