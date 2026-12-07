@@ -532,3 +532,5 @@ E-TRANS-040 update: repeated Content-Length fields may vary in header-name case 
 E-TRANS-040 update: Content-Length validation uses initial response headers and aggregated DATA length; ordinary trailer fields are not treated as length declarations or body bytes.
 
 E-TRANS-040 update: a nonzero Content-Length against zero aggregated DATA bytes is rejected, covering peer EOF/empty-body mismatch after stream completion.
+
+E-TRANS-040 update: Content-Length compares against the sum of all collected DATA chunks, not individual frame sizes; multi-frame aggregate consistency is covered by helper regression.

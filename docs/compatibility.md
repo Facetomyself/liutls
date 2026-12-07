@@ -158,3 +158,4 @@
 | HTTP/2 Content-Length 重复规范化 | E-TRANS-040，纯长度夹具 | 已验证字段名大小写、前导零和声明顺序均不影响数值一致性 |
 | HTTP/2 Content-Length/trailers 边界 | E-TRANS-040，长度/头转换夹具 | 已验证 trailers 不改变 Content-Length 或 body 长度比较 |
 | HTTP/2 空 body/非零长度 | E-TRANS-040，纯长度夹具 | 已验证非零 Content-Length 与空 DATA 拒绝 |
+| HTTP/2 多帧 body 长度 | E-TRANS-040，聚合长度夹具 | 已验证 Content-Length 与多 chunk 合计比较 |
