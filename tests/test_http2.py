@@ -205,6 +205,10 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.pool_key('https://example.test/',profile=[])
 
+    def test_origin_key_preserves_trailing_dot_while_lowering_case(self):
+        from liutls._http2 import Http2Transport
+        self.assertEqual(Http2Transport.origin_key('HTTPS://EXAMPLE.TEST./'),('https','example.test.',443))
+
     def test_origin_key_rejects_ipv6_zone_identifier(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
