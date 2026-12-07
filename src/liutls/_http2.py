@@ -158,7 +158,11 @@ class Http2Transport:
     @staticmethod
     def origin_key(url):
         parsed = urlsplit(url)
-        return parsed.scheme, parsed.hostname, parsed.port or 443
+        return str(parsed.scheme).lower(), parsed.hostname.lower() if parsed.hostname else None, parsed.port or 443
+
+    @staticmethod
+    def pool_key(url, verify=True, ca_bundle_path=None, proxy=None, profile=None):
+        return (Http2Transport.origin_key(url), bool(verify), ca_bundle_path, proxy, profile)
 
     def close(self):
         with self._lock:

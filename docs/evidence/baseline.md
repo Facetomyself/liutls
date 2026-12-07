@@ -604,3 +604,5 @@ cat >> CHANGELOG.md <<'EOF'
 ## E-TRANS-041 — HTTP/2 pooling boundary
 
 Observed in current reconstruction: each `request_sync` creates a fresh TLS socket and `H2Connection`, then closes it after stream completion. The existing origin key and active socket set are bookkeeping only. Reuse is not claimed. The next independent experiment must cover same-origin stream allocation, cross-origin isolation, GOAWAY drain, cancellation and TLS/profile/proxy partitioning.
+
+E-TRANS-041 update: `pool_key` now combines canonical origin, verify flag, CA bundle path, proxy route and profile identity. Tests confirm differences in each partition input prevent key reuse. This is key bookkeeping, not socket reuse.

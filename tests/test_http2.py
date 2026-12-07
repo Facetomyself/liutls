@@ -122,6 +122,13 @@ class Http2CapabilityTests(unittest.TestCase):
                 self.assertTrue(transport._closed); self.assertEqual(transport.last_close_reason,'cancelled')
         asyncio.run(run())
 
+    def test_pool_key_partitions_tls_proxy_and_profile(self):
+        from liutls._http2 import Http2Transport
+        base=Http2Transport.pool_key('HTTPS://EXAMPLE.test/',True,None,None,'profile-a')
+        self.assertEqual(base[0],('https','example.test',443)); self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',False,None,None,'profile-a'))
+        self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',True,None,'proxy','profile-a'))
+        self.assertNotEqual(base,Http2Transport.pool_key('https://example.test/',True,None,None,'profile-b'))
+
     def test_origin_key_normalizes_default_https_port(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('https://example.test/path'), ('https','example.test',443))
