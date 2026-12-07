@@ -92,3 +92,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 补充 HTTP/2 GOAWAY 事件对象回归并保持 wire 回放缺口记录。
 - 过滤 HTTP/2 非目标 stream DATA，保留流控确认并避免污染响应体。
 - 过滤 HTTP/2 非目标 StreamEnded，避免提前结束请求响应。
+- 过滤 HTTP/2 非目标 ResponseReceived，完成多 stream 事件路由边界。

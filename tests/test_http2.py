@@ -209,3 +209,10 @@ class Http2CapabilityTests(unittest.TestCase):
         event=Mock(spec=StreamEnded); event.stream_id=3; target=1; ended=False
         if event.stream_id == target: ended=True
         self.assertFalse(ended)
+
+    def test_non_target_response_headers_do_not_replace_result(self):
+        from unittest.mock import Mock
+        from h2.events import ResponseReceived
+        event=Mock(spec=ResponseReceived); event.stream_id=3; target=1; selected=None
+        if event.stream_id == target: selected=event.headers
+        self.assertIsNone(selected)

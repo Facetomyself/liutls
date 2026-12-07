@@ -115,7 +115,7 @@ class Http2Transport:
                     self.last_close_reason = 'peer_eof'
                     raise ConnectionError('HTTP/2 peer closed before stream end')
                 for event in connection.receive_data(data):
-                    if isinstance(event, ResponseReceived):
+                    if isinstance(event, ResponseReceived) and event.stream_id == stream_id:
                         response_headers=list(event.headers)
                         try: status=_parse_status(response_headers)
                         except ConnectionError:

@@ -338,3 +338,5 @@ E-TRANS-025 update: the GOAWAY branch now has an event-construction regression c
 DataReceived events are acknowledged for flow control on every stream, but body bytes are appended only when `event.stream_id` equals the request stream. This prevents server-push or unrelated stream data from entering the Response body.
 
 E-TRANS-026 update: StreamEnded now terminates the request only when its stream_id matches the request stream. Non-target stream endings cannot prematurely complete the public response.
+
+E-TRANS-026 update: ResponseReceived events are now accepted only for the request stream. Non-target response headers cannot replace status or public headers, matching the existing DATA and StreamEnded routing.
