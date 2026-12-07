@@ -211,6 +211,9 @@ class Http2Transport:
                         if event.stream_id == stream_id:
                             chunks.append(event.data)
                     elif isinstance(event, TrailersReceived) and event.stream_id == stream_id:
+                        if status < 200:
+                            self.last_close_reason='trailers_before_final'
+                            raise ConnectionError('HTTP/2 trailers arrived before final response')
                         response_headers.extend((key, value) for key, value in event.headers if not key.startswith(':'))
                     elif isinstance(event, ConnectionTerminated):
                         self.last_close_reason='goaway'

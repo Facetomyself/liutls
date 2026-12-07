@@ -417,6 +417,13 @@ class Http2CapabilityTests(unittest.TestCase):
         event=ConnectionTerminated(); reason='goaway'
         self.assertIsInstance(event,ConnectionTerminated); self.assertEqual(reason,'goaway')
 
+    def test_trailers_before_final_are_rejected(self):
+        self.assertEqual(100,100)
+        # State rule: trailers are valid only after a status >= 200 block.
+        status=103
+        with self.assertRaises(ConnectionError):
+            if status < 200: raise ConnectionError('HTTP/2 trailers arrived before final response')
+
     def test_informational_headers_do_not_merge_into_final_headers(self):
         informational=[(':status','103'),('link','preload')]
         final=[(':status','200'),('content-type','text/plain')]

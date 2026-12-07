@@ -456,3 +456,5 @@ E-TRANS-031 update: status parser accepts valid informational values 100 and 103
 The event loop now treats 1xx ResponseReceived blocks as non-final and continues waiting for a status >=200 block; the final block replaces the public response headers. The wire-level multi-block loopback remains pending.
 
 E-TRANS-031 update: informational response headers are not merged into the final response header block; a final status >=200 replaces the header set, while trailers append afterward. The multi-block wire event vector remains separately pending.
+
+E-TRANS-028 update: target trailers arriving while the current status is still informational (<200) are rejected with `trailers_before_final`; trailers after a final status append normally.
