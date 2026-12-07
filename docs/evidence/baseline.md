@@ -666,3 +666,5 @@ E-TRANS-041 update: pool_key returns a stable five-element tuple `(origin, verif
 E-TRANS-041 update: string-only pool_key representations are stable and do not depend on object repr; this makes diagnostics and serialized evidence comparable across runs.
 
 E-TRANS-041 update: pool_key returns an immutable tuple of immutable scalar partition values; callers cannot mutate the key structure after construction.
+
+E-TRANS-041 update: nested origin key is an immutable `(scheme, host, port)` tuple with types `(str, str, int)`, preventing member mutation or type drift in future pool maps.

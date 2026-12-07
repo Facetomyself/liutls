@@ -222,3 +222,4 @@
 | HTTP/2 pool key tuple shape | E-TRANS-041，key 夹具 | 已验证 key 五元组字段顺序与长度固定 |
 | HTTP/2 pool key repr 稳定性 | E-TRANS-041，key 夹具 | 已验证 string partition key repr 可重复、可审计 |
 | HTTP/2 pool key 不可变性 | E-TRANS-041，key 夹具 | 已验证 tuple key 结构不可修改 |
+| HTTP/2 pool nested origin key | E-TRANS-041，key 夹具 | 已验证 nested tuple 不可变且 scheme/host/port 类型固定 |

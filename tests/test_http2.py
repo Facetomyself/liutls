@@ -122,6 +122,12 @@ class Http2CapabilityTests(unittest.TestCase):
                 self.assertTrue(transport._closed); self.assertEqual(transport.last_close_reason,'cancelled')
         asyncio.run(run())
 
+    def test_pool_key_nested_origin_is_immutable_and_typed(self):
+        from liutls._http2 import Http2Transport
+        origin=Http2Transport.pool_key('https://example.test/')[0]
+        self.assertIsInstance(origin,tuple); self.assertEqual((type(origin[0]),type(origin[1]),type(origin[2])),(str,str,int))
+        with self.assertRaises(TypeError): origin[0]='http'
+
     def test_pool_key_is_immutable_tuple(self):
         from liutls._http2 import Http2Transport
         key=Http2Transport.pool_key('https://example.test/')
