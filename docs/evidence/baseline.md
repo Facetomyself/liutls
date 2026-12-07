@@ -450,3 +450,7 @@ E-TRANS-035 update: non-ASCII authority input is rejected at the transport pseud
 E-TRANS-038 update: encoded hash data `%23` in query remains in `:path`, while an actual fragment delimiter is excluded or rejected before transport construction.
 
 E-TRANS-031 update: status parser accepts valid informational values 100 and 103 as part of the 100–599 range. The current buffered adapter still tracks one final ResponseReceived status; multi-block informational response semantics require a dedicated wire fixture.
+
+## E-TRANS-031 update — informational response state
+
+The event loop now treats 1xx ResponseReceived blocks as non-final and continues waiting for a status >=200 block; the final block replaces the public response headers. The wire-level multi-block loopback remains pending.

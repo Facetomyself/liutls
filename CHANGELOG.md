@@ -132,3 +132,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 非 ASCII authority 拒绝边界回归并登记 IDNA 缺口。
 - 增加 HTTP/2 encoded hash query 与 raw fragment 边界回归。
 - 增加 HTTP/2 informational status 100/103 parser 回归并登记多块响应缺口。
+- 将 HTTP/2 1xx response 状态标记为非最终并等待最终状态块。

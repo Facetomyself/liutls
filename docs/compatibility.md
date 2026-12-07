@@ -121,3 +121,4 @@
 | HTTP/2 非 ASCII authority | E-TRANS-035，synthetic URL 夹具 | 已验证非 ASCII host 拒绝；IDNA 与 IPv6 zone identifier 待验 |
 | HTTP/2 encoded hash query | E-TRANS-038，URL 伪头夹具 | 已验证 `%23` 保留，raw fragment 不进入 transport path |
 | HTTP/2 informational status | E-TRANS-031，纯 parser 夹具 | 已验证 100/103 合法范围；多块 informational/final response 语义待 wire 验收 |
+| HTTP/2 informational 状态机 | E-TRANS-031，状态转换夹具 | 已定义 1xx 非最终、>=200 最终块规则；多块 wire 回放待验 |
