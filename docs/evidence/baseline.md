@@ -488,3 +488,5 @@ E-TRANS-037 update: Connection nominated tokens split on commas, trim surroundin
 E-TRANS-037 update: ordinary end-to-end response fields such as Date, Server and Cache-Control remain public; only fixed or Connection-nominated hop-by-hop fields are removed.
 
 E-TRANS-037 update: duplicate Set-Cookie response fields remain separate and ordered pairs; they are not comma-folded before the Cookie adapter receives them.
+
+E-TRANS-037 update: Warning and Via remain public end-to-end response fields; they are not part of the fixed hop-by-hop filter.

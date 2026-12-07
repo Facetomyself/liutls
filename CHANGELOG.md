@@ -148,3 +148,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 Connection token OWS/空 token 解析回归。
 - 增加 HTTP/2 端到端响应头保留回归。
 - 增加 HTTP/2 Set-Cookie 重复字段独立保序回归。
+- 增加 HTTP/2 Warning/Via 端到端响应头保留回归。
