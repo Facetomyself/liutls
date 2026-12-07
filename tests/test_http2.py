@@ -291,6 +291,11 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import _pseudo_headers
         self.assertEqual(_pseudo_headers('GET',urlsplit('https://example.test/path?'))[3],(':path','/path'))
 
+    def test_pseudo_headers_keep_encoded_hash_but_drop_fragment(self):
+        from urllib.parse import urlsplit
+        from liutls._http2 import _pseudo_headers
+        self.assertEqual(_pseudo_headers('GET',urlsplit('https://example.test/a?q=%23'))[3],(':path','/a?q=%23'))
+
     def test_pseudo_headers_preserve_percent_encoding(self):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers

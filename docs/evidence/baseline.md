@@ -446,3 +446,5 @@ E-TRANS-038 update: empty or missing scheme in a synthetic parsed URL is rejecte
 E-TRANS-035 update: authority derivation preserves parser-provided host casing and a trailing dot (`EXAMPLE.test.`) while applying the existing ASCII, port and bracketed IPv6 checks. Canonical DNS casing/IDNA behavior remains a separate URL preparation concern.
 
 E-TRANS-035 update: non-ASCII authority input is rejected at the transport pseudo-header boundary. IDNA conversion and IPv6 zone identifier handling remain unimplemented and are not claimed by this reconstruction layer.
+
+E-TRANS-038 update: encoded hash data `%23` in query remains in `:path`, while an actual fragment delimiter is excluded or rejected before transport construction.
