@@ -286,3 +286,7 @@ E-TRANS-012 limitation update: an attempted >65,535-byte server fixture did not 
 ## E-TRANS-015 — HTTP/2 raw socket ownership
 
 The adapter retains the raw socket separately from the TLS-wrapped object. TLS wrap failure closes both references and removes both from the active set; close-before-registration closes the newly created socket and rejects the request. Two regression fixtures cover these ownership paths.
+
+E-TRANS-016 — HTTP/2 TLS wrap error mapping
+
+TLS errors from `wrap_socket` map to public `SSLError` with the original ssl exception as cause; other OS errors map to `ConnectionError`. Raw socket cleanup remains verified by E-TRANS-015.

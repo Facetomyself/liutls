@@ -77,3 +77,12 @@ class Http2CapabilityTests(unittest.TestCase):
                                    proxies=None,verify=True,ca_bundle_path=None,
                                    connect_timeout_ms=None,read_timeout_ms=None)
         raw.close.assert_called_once_with(); self.assertEqual(transport._sockets,set())
+
+    @patch('liutls._http2.ssl.create_default_context')
+    @patch('liutls._http2.socket.create_connection')
+    def test_tls_wrap_ssl_error_maps_to_public_ssl_error(self, create, context_factory):
+        raw=create.return_value; context_factory.return_value.wrap_socket.side_effect=__import__('ssl').SSLError('fixture')
+        from liutls import SSLError
+        with Session(http_version='h2',trust_env=False) as client:
+            with self.assertRaises(SSLError) as error: client.get('https://example.test')
+        self.assertIsInstance(error.exception.__cause__, __import__('ssl').SSLError); raw.close.assert_called_once_with()

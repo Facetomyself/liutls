@@ -55,7 +55,12 @@ class Http2Transport:
             self._sockets.add(sock)
         raw_sock = sock
         try:
-            sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
+            try:
+                sock = context.wrap_socket(sock, server_hostname=parsed.hostname)
+            except ssl.SSLError as error:
+                raise SSLError(str(error)) from error
+            except OSError as error:
+                raise ConnectionError(str(error)) from error
             if sock.selected_alpn_protocol() != 'h2':
                 raise ConnectionError('HTTP/2 ALPN negotiation failed')
             configuration = H2Configuration(client_side=True, header_encoding='utf-8')
