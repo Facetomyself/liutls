@@ -242,6 +242,15 @@ class Http2CapabilityTests(unittest.TestCase):
         connection=Mock(); connection.local_flow_control_window.return_value=4; connection.max_outbound_frame_size=4
         _body_frames(connection,1,b'abcd'); connection.send_data.assert_called_once_with(1,b'abcd',end_stream=True)
 
+    def test_body_frames_multidimensional_view_materializes_or_rejects_cleanly(self):
+        import array
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        view=memoryview(array.array('I',[0x6162,0x6364])).cast('B').cast('B',(2,4))
+        connection=Mock(); connection.local_flow_control_window.return_value=8; connection.max_outbound_frame_size=8
+        _body_frames(connection,1,view)
+        self.assertTrue(connection.send_data.called)
+
     def test_body_frames_snapshot_memoryview_backing_buffer(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

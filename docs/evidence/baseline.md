@@ -564,3 +564,5 @@ E-TRANS-036 update: immutable bytes bodies are passed through the same bytes-lik
 E-TRANS-036 update: bytes-like materialization failures (including released memoryview) map to ConnectionError before flow-window access, with the underlying ValueError/BufferError retained as cause when provided.
 
 E-TRANS-036 update: empty bytes, empty bytearray and empty memoryview all emit exactly one END_STREAM via the common body framing helper; no DATA frame is emitted.
+
+E-TRANS-036 update: a multidimensional memoryview that can be materialized to bytes enters the common snapshot path; unsupported/released views remain mapped to ConnectionError before flow access.
