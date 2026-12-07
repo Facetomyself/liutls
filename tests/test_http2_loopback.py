@@ -45,5 +45,9 @@ class Http2LoopbackTests(unittest.TestCase):
                 try:
                     with Session(http_version='h2',trust_env=False,verify=cert) as client:
                         response=client.get(f'https://127.0.0.1:{server.server_port}/h2?q=1',timeout=3)
-                    self.assertEqual((response.status_code,response.content,response.http_version),(200,b'h2 fixture','HTTP/2')); self.assertEqual(seen[0][':path'],'/h2?q=1')
+                        streamed=client.get(f'https://127.0.0.1:{server.server_port}/h2?q=2',timeout=3,stream=True)
+                        streamed_body=b''.join(streamed.iter_content(None)); streamed.close()
+                    self.assertEqual((response.status_code,response.content,response.http_version),(200,b'h2 fixture','HTTP/2'))
+                    self.assertEqual((streamed.status_code,streamed_body,streamed.http_version),(200,b'h2 fixture','HTTP/2'))
+                    self.assertEqual([item[':path'] for item in seen],['/h2?q=1','/h2?q=2'])
                 finally: server.shutdown(); worker.join(timeout=3)
