@@ -34,3 +34,5 @@ HTTP/1.1 报文回环复验：`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unitt
 构建验收默认使用 `SOURCE_DATE_EPOCH=315532800`；发布流水线可显式设置该值。同源复验时固定构建依赖与该时间戳。
 
 公开签名审计命令：`python3 tools/check_signatures.py`；CI 在单元回归前执行导出和签名审计。
+
+最新本地门禁顺序：`python3 tools/check_transport_contract.py`、`python3 tools/check_public_api.py`、`python3 tools/check_signatures.py`、`python3 tools/check_wheel.py`、`LIUTLS_LOOPBACK=1 PYTHONPATH=src python3 -m unittest discover -s tests -q`、`python3 tools/verify_baseline.py`。
