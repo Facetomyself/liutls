@@ -127,3 +127,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 percent-encoded path/query 原样保留回归。
 - 增加 HTTP/2 空 query 分隔符回归。
 - 记录 HTTP/2 path/query transport 层保留输入形状、不隐式重编码。
+- 增加 HTTP/2 空 scheme 边界回归。
