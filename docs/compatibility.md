@@ -117,3 +117,4 @@
 | HTTP/2 空 query 分隔符 | E-TRANS-038，URL 伪头夹具 | 已验证空 query 不生成尾随 `?`、非空 query 保持原样 |
 | HTTP/2 path/query shape | E-TRANS-038，synthetic parsed URL | 已验证 transport 保留输入形状、不隐式重编码；上游 URL preparation 差分另行验收 |
 | HTTP/2 空 scheme | E-TRANS-038，synthetic URL 夹具 | 已验证空/缺失 scheme 拒绝和 HTTPS 大小写归一化 |
+| HTTP/2 host 形状 | E-TRANS-035，URL 伪头夹具 | 已验证 host 大小写与尾点保持 parser 输入形状；IDNA/DNS canonicalization 待验 |

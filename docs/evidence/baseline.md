@@ -442,3 +442,5 @@ E-TRANS-038 update: an empty query delimiter (`?` with no query bytes) is omitte
 E-TRANS-038 update: synthetic parsed path/query values containing spaces and non-ASCII characters are preserved by pseudo-header construction; this layer does not silently URL-quote or decode them. Public request preparation remains responsible for normalized URL inputs.
 
 E-TRANS-038 update: empty or missing scheme in a synthetic parsed URL is rejected before pseudo-header construction; case-insensitive HTTPS normalization remains supported.
+
+E-TRANS-035 update: authority derivation preserves parser-provided host casing and a trailing dot (`EXAMPLE.test.`) while applying the existing ASCII, port and bracketed IPv6 checks. Canonical DNS casing/IDNA behavior remains a separate URL preparation concern.
