@@ -5,6 +5,7 @@ import json as _json
 from urllib.parse import urlencode, urlparse, urlsplit
 
 from ._multipart import encode_multipart
+from ._response import Response, TlsInfo
 from .exceptions import InvalidSchema, InvalidURL, MissingSchema, URLRequired
 from .structures import CaseInsensitiveDict
 
@@ -148,3 +149,6 @@ class PreparedRequest:
 
     def __repr__(self):
         return f'<PreparedRequest [{self.method}]>'
+
+
+__all__ = ["Request", "PreparedRequest", "Response", "TlsInfo"]

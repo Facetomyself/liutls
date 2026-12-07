@@ -19,3 +19,5 @@
 `src/liutls/status_codes.py` 集中维护公开状态别名，`src/liutls/exceptions.py` 集中维护公开异常及请求上下文；两者由包入口统一导出。
 
 `src/liutls/models.py` 增加离线请求准备，独立于后续会话与传输；multipart 序列化由 `src/liutls/_multipart.py` 负责。
+
+`src/liutls/_response.py` 将缓冲传输结果转换为公开响应模型；`models.py` 暴露公共类型。

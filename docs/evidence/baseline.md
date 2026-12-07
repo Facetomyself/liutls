@@ -86,3 +86,7 @@ Pinned `liutls/models.py:103–128,222–226,229–436` describes URL parsing an
 ## E-API-004 — multipart request serialization
 
 Pinned `liutls/models.py:131–219,364–389` specifies fields before files, ordered repeats with `None` skipped, raw file bytes or readable streams, two to four descriptor elements, MIME inference, and a hexadecimal boundary. `tests/test_multipart.py` independently parses synthetic reconstruction output with the standard-library MIME parser and checks payload bytes and header precedence. Deliberate differences: embedded line breaks in multipart headers raise `InvalidHeader`, and a readable object must yield bytes-like data or text. No archived code was loaded.
+
+## E-API-005 — buffered response adapter
+
+Pinned W2 `liutls/models.py:39–100,439–629,653–706,886–911` defines TLS metadata, response construction, header folding, status, redirect metadata and decoding. `tests/test_buffered_response.py` exercises synthetic core responses. Encoding detection uses deterministic UTF-8/Latin-1 fallback rather than optional detector packages. Streaming, cookie conversion and runtime comparison remain pending.

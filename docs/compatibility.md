@@ -17,3 +17,4 @@
 | `codes` 状态别名、公开异常和警告 | E-API-002，四平台 AST | 全量别名与直接继承关系已对照；传输错误映射待实现 |
 | `Request` / `PreparedRequest` | E-API-003 | URL、请求头、JSON、表单、字节与可读请求体、认证和钩子已实现；multipart 见 E-API-004，运行差分待验 |
 | multipart 请求体 | E-API-004，静态规格与独立 MIME 解析 | 已实现；含换行的部件头显式报错；原包运行差分待验 |
+| 缓冲 `Response` / `TlsInfo` | E-API-005，静态规格与合成夹具 | 已覆盖状态、重定向元数据、响应头、文本、JSON、TLS 元数据；流式、Cookie 适配和原包差分待验 |

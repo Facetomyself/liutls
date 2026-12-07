@@ -11,3 +11,4 @@
 
 - 重建 `Request` 与 `PreparedRequest` 的基础离线准备能力，增加四平台接口结构对照，登记 multipart 缺口。
 - 实现 multipart 请求体，加入独立 MIME 解析校验并登记部件头换行处理差异。
+- 实现缓冲响应与 TLS 元数据模型，增加状态、重定向、文本和 JSON 回归。
