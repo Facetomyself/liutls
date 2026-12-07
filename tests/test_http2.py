@@ -278,6 +278,12 @@ class Http2CapabilityTests(unittest.TestCase):
         parsed=SimpleNamespace(scheme='https',hostname='example.test',username=None,password=None,netloc='example.test',port=None,path='/a\n',query='')
         with self.assertRaises(Exception): _pseudo_headers('GET',parsed)
 
+    def test_pseudo_headers_remove_default_https_port(self):
+        from urllib.parse import urlsplit
+        from liutls._http2 import _pseudo_headers
+        self.assertEqual(_pseudo_headers('GET',urlsplit('https://example.test:443/'))[1],(':authority','example.test'))
+        self.assertEqual(_pseudo_headers('GET',urlsplit('https://example.test:8443/'))[1],(':authority','example.test:8443'))
+
     def test_pseudo_headers_reject_authority_control_and_length(self):
         from types import SimpleNamespace
         from liutls._http2 import _pseudo_headers
@@ -295,7 +301,7 @@ class Http2CapabilityTests(unittest.TestCase):
         from urllib.parse import urlsplit
         from liutls._http2 import _pseudo_headers
         with self.assertRaises(Exception): _pseudo_headers('GET',urlsplit('https://example.test:99999/'))
-        self.assertEqual(_pseudo_headers('GET',urlsplit('https://[::1]:443/'))[1],(':authority','[::1]:443'))
+        self.assertEqual(_pseudo_headers('GET',urlsplit('https://[::1]:443/'))[1],(':authority','[::1]'))
 
     def test_pseudo_headers_reject_userinfo_and_non_https(self):
         from urllib.parse import urlsplit

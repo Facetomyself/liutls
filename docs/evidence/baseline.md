@@ -430,3 +430,5 @@ The `:path` pseudo-header rejects fragments and non-origin-form paths, defaults 
 E-TRANS-035 update: pseudo-header authority derivation now explicitly rejects empty netloc/authority even when a synthetic parsed object supplies no hostname.
 
 E-TRANS-035 update: authority derivation now rejects non-visible ASCII authority characters and values over 255 ASCII bytes, in addition to empty, userinfo, port and IPv6 format checks.
+
+E-TRANS-035 update: HTTPS default port 443 is removed from `:authority`; explicit non-default ports remain. Bracketed IPv6 authorities follow the same effective-port rule.

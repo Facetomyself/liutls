@@ -70,6 +70,8 @@ def _pseudo_headers(method, parsed):
         raise InvalidURL('HTTP/2 URL must contain a clean HTTPS authority')
     try:
         authority = parsed.netloc
+        if parsed.port == 443 and authority.endswith(':443'):
+            authority = authority[:-4]
         if not authority: raise InvalidURL('HTTP/2 authority is required')
         if parsed.port is not None and not 1 <= parsed.port <= 65535: raise InvalidURL('Invalid HTTP/2 port')
         if any(ord(char) < 33 or ord(char) > 126 for char in authority): raise InvalidURL('Invalid HTTP/2 authority characters')
