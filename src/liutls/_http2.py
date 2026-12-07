@@ -119,6 +119,7 @@ def _request_headers(headers, max_bytes=65536, max_field_bytes=8192):
 
 
 def _validate_content_length(headers, body_length):
+    if any(key != key.strip() for key, _ in headers): raise ConnectionError('Invalid HTTP/2 Content-Length field name')
     values=[value for key,value in headers if key.lower()=='content-length']
     if not values: return
     if any(value != value.strip() or not value.isascii() or not value.isdigit() for value in values):

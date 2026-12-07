@@ -524,3 +524,5 @@ E-TRANS-040 update: ASCII decimal Content-Length permits leading zeros; declarat
 E-TRANS-040 update: Content-Length field values are parsed as individual header field values; comma-joined list syntax such as `3, 3` is rejected rather than implicitly split, while separate repeated fields are compared numerically.
 
 E-TRANS-040 update: Content-Length field-name matching is case-insensitive after header normalization; mixed `Content-Length`/`CONTENT-LENGTH` repeated declarations compare numerically.
+
+E-TRANS-040 update: Content-Length field names must be exact after case normalization; surrounding whitespace in a field name is rejected rather than stripped.
