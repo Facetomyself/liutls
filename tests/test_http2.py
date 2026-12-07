@@ -466,6 +466,7 @@ class Http2CapabilityTests(unittest.TestCase):
     def test_content_length_validation_matches_aggregate_body(self):
         from liutls._http2 import _validate_content_length
         _validate_content_length([('Content-Length','3'),('CONTENT-LENGTH','03')],3)
+        _validate_content_length([('content-length','03'),('Content-Length','3')],3)
         with self.assertRaises(ConnectionError): _validate_content_length([('content-length','3, 3')],3)
         with self.assertRaises(ConnectionError): _validate_content_length([(' Content-Length ','3')],3)
         with self.assertRaises(ConnectionError): _validate_content_length([('content-length','4')],3)

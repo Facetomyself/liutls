@@ -155,3 +155,4 @@
 | HTTP/2 Content-Length 列表语法 | E-TRANS-040，纯长度夹具 | 已验证逗号拼接值拒绝、重复独立字段数值比较 |
 | HTTP/2 Content-Length 头名大小写 | E-TRANS-040，纯长度夹具 | 已验证混合大小写字段名统一匹配 |
 | HTTP/2 Content-Length 字段名空白 | E-TRANS-040，纯长度夹具 | 已验证字段名周围空白拒绝、大小写规范化保留 |
+| HTTP/2 Content-Length 重复规范化 | E-TRANS-040，纯长度夹具 | 已验证字段名大小写、前导零和声明顺序均不影响数值一致性 |
