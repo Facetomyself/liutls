@@ -700,3 +700,5 @@ E-TRANS-041 update: URL matrix covering scheme/host case, explicit default port,
 E-TRANS-041 update: changing verify, CA path, proxy route or Profile identity independently changes pool_key; the five partition dimensions are orthogonal in the current tuple model.
 
 E-TRANS-041 update: pool proxy key strings reject `@` userinfo so credentials never enter hashable/printable pool partition tokens; proxy authentication remains transport-layer configuration.
+
+E-TRANS-041 update: proxy pool key strings reject query/fragment delimiters in addition to userinfo and controls; route selection parameters stay outside the auditable proxy identity token.
