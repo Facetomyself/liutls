@@ -194,3 +194,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 负 stride memoryview 顺序回归。
 - 记录 HTTP/2 typed memoryview 原始 buffer 字节语义。
 - 增加 HTTP/2 zero max frame size 请求体 fail-closed 回归。
+- 增加 HTTP/2 小 stream window 请求体分帧回归。

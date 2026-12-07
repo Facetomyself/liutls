@@ -580,3 +580,5 @@ E-TRANS-036 update: negative-stride memoryview input is materialized in logical 
 E-TRANS-036 update: typed memoryview bodies use Python `bytes(view)` raw buffer semantics, including native element byte order; transport does not reinterpret typed elements.
 
 E-TRANS-036 update: a nonempty body fails closed when h2 reports zero outbound max frame size, even with positive stream window; no DATA frame is sent.
+
+E-TRANS-036 update: when stream flow window is smaller than max frame size, body framing uses the window as the DATA chunk bound and marks END_STREAM only on the final chunk.
