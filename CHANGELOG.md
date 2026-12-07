@@ -254,3 +254,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool proxy query/fragment delimiter 拒绝回归。
 - 增加 HTTP/2 pool proxy authority 空格字符拒绝回归。
 - 增加 HTTP/2 pool proxy 显式端口差异回归。
+- 增加 HTTP/2 pool proxy scheme 分区回归。

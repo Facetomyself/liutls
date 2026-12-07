@@ -242,3 +242,4 @@
 | HTTP/2 pool proxy query/fragment | E-TRANS-041，key 夹具 | 已验证 proxy token `?`/`#` delimiters 拒绝 |
 | HTTP/2 pool proxy authority 字符 | E-TRANS-041，key 夹具 | 已验证空格/不可见字符拒绝、transport URL 解析分层 |
 | HTTP/2 pool proxy port | E-TRANS-041，key 夹具 | 已验证显式 proxy port 差异生成不同 key |
+| HTTP/2 pool proxy scheme | E-TRANS-041，key 夹具 | 已验证 http/socks5 分区差异、scheme casing 归一化 |
