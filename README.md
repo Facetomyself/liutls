@@ -280,7 +280,7 @@ with liutls.Session(impersonate="safari_26_macos") as s:
 
 #### Safari TLS WebSocket（`ws://` 与 `wss://`）
 
-支持同步 `WebSocket`（`liutls.ws_connect` / `Session.ws_connect`）与异步 `AsyncWebSocket`（`AsyncSession.ws_connect`，同时支持 `async with` 与 `await`），`wss://` 完整复用 Safari TLS 指纹、代理、Cookie 与 mTLS 客户端证书：
+支持同步 `WebSocket`（`liutls.ws_connect` / `Session.ws_connect`）与异步 `AsyncWebSocket`（`AsyncSession.ws_connect`，同时支持 `async with` 与 `await`），`wss://` 完整复用 Safari TLS 指纹、代理、Cookie 与 mTLS 客户端证书；握手请求的头部顺序、大小写与取值按真机 Safari 逐字节复现，并与 Safari 一样支持 `permessage-deflate` 压缩：
 
 ```python
 import asyncio

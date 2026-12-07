@@ -2,7 +2,43 @@
  * liutls C ABI Header
  *
  * ABI-stable C interface to the precompiled liutls Safari TLS / HTTP/2 / HTTP/3 / WebSocket engine.
- * All functions are panic-safe and thread-safe.
+ * All functions are panic-safe (Rust panics never unwind into the caller).
+ *
+ * Thread-safety:
+ *   - Functions may be called concurrently from any threads, including on the SAME handle:
+ *     concurrent liutls_session_request / liutls_ws_connect / cookie calls on one LiutlsSession*;
+ *     liutls_ws_send / liutls_ws_recv / liutls_ws_close on one LiutlsWebSocket* (e.g. one thread
+ *     blocked in liutls_ws_recv while another sends or closes; concurrent receivers are serialized);
+ *     the read-only accessors of one LiutlsResponse*.
+ *   - EXCEPTION: liutls_session_free, liutls_ws_free and liutls_response_free destroy the handle.
+ *     A *_free call must NOT race with any other call on the same handle (it must happen after every
+ *     other call on that handle has returned, and no call may start afterwards), and borrowed pointers
+ *     obtained from the handle (meta JSON, response body) become invalid. Violating this is a
+ *     use-after-free. Handles are independent: a LiutlsResponse* or LiutlsWebSocket* stays valid
+ *     after the LiutlsSession* that created it is freed.
+ *
+ * fork() (Unix):
+ *   - A LiutlsSession* created before fork() may be used in the child: on first use the child
+ *     transparently rebuilds a fresh session from the original config_json. Connection pools, TLS
+ *     session tickets, the Alt-Svc cache and COOKIES are not inherited (same as the Python binding);
+ *     snapshot them with liutls_session_get_cookies_json before fork() and restore them with
+ *     liutls_session_set_cookies_json in the child if needed.
+ *   - A LiutlsWebSocket* created before fork() cannot be used in the child: liutls_ws_send /
+ *     liutls_ws_recv / liutls_ws_close fail with kind "websocket_error" and message
+ *     "WebSocket handle was created in a different process (fork)" (liutls_ws_meta_json still works).
+ *   - liutls_session_free / liutls_ws_free on a handle inherited from the parent (and, for sessions,
+ *     not used in the child) intentionally leak it instead of touching the parent's sockets/runtime.
+ *     LiutlsResponse* is plain memory and remains fully usable (and freeable) in the child.
+ *
+ * profile_overrides (session config_json, req_json, opts_json):
+ *   Same JSON shape the Python binding accepts for SafariProfile overrides:
+ *   {"tls": {...}, "http2": {...}, "http3": {...}, "user_agent": "...", "header_mode": "..."}.
+ *   TLS versions accept "1.3" / "TLS1.3" / "TLSv1.3"; extension_order takes IANA wire IDs; HTTP/3
+ *   transport-parameter keys (e.g. "max_idle_timeout_ms") are merged over the preset's parameters;
+ *   "user_agent" / "header_mode" set defaults (session level) or per-request values; null means
+ *   absent. Unknown keys are rejected with kind "request_exception".
+ *   header_mode (here or in req_json): "navigate", "cors" / "xhr", or "auto" (= not explicit: falls
+ *   back to the request/session profile_overrides header_mode, else automatic detection).
  *
  * Error reporting convention:
  *   When `out_err` is non-NULL and a call fails, `*out_err` is set to a heap-allocated NUL-terminated
@@ -49,7 +85,7 @@ void liutls_bytes_free(uint8_t *ptr, size_t len);
  */
 LiutlsSession *liutls_session_new(const char *config_json, char **out_err);
 
-/* Closes and frees a Session handle (safe on NULL). */
+/* Closes and frees a Session handle (safe on NULL). Must not race with any other call on `session`. */
 void liutls_session_free(LiutlsSession *session);
 
 /*
@@ -79,7 +115,7 @@ const uint8_t *liutls_response_body_ptr(const LiutlsResponse *resp);
 /* Returns response body length in bytes. */
 size_t liutls_response_body_len(const LiutlsResponse *resp);
 
-/* Frees a LiutlsResponse handle (safe on NULL). */
+/* Frees a LiutlsResponse handle (safe on NULL). Must not race with any other call on `resp`. */
 void liutls_response_free(LiutlsResponse *resp);
 
 /* Returns heap-allocated JSON array of session cookies (free via liutls_string_free), or NULL on error. */
@@ -92,7 +128,7 @@ int32_t liutls_session_set_cookies_json(
     char **out_err
 );
 
-/* Clears all cookies in the session jar. Returns 0 on success, -1 on NULL session. */
+/* Clears all cookies in the session jar. Returns 0 on success, -1 on NULL session or error. */
 int32_t liutls_session_clear_cookies(LiutlsSession *session);
 
 /*
@@ -152,7 +188,7 @@ int32_t liutls_ws_close(
     char **out_err
 );
 
-/* Frees a LiutlsWebSocket handle (safe on NULL). */
+/* Closes and frees a LiutlsWebSocket handle (safe on NULL). Must not race with any other call on `ws`. */
 void liutls_ws_free(LiutlsWebSocket *ws);
 
 #ifdef __cplusplus
