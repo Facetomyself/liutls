@@ -694,3 +694,5 @@ E-TRANS-041 update: origin_key requires bracketed IPv6 netloc text whenever pars
 E-TRANS-041 update: path changes do not alter origin key even when the host has a trailing dot; the trailing-dot host identity remains distinct from its non-dotted form.
 
 E-TRANS-041 update: trailing-dot host identity remains distinct from non-dotted names, while casing normalizes within the dotted identity (`EXAMPLE.TEST.` equals `example.test.`).
+
+E-TRANS-041 update: URL matrix covering scheme/host case, explicit default port, path and query produces one canonical origin partition `(https, example.test, 443)`.
