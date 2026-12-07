@@ -49,3 +49,4 @@
 | 原生传输边界 | E-API-016，四平台 `_core.pyi` AST | 五个核心类型及 `list_presets` / `runtime_pid` 入口已登记；Rust 行为差分待验 |
 | HTTP/2 直连基线 | E-TRANS-010，协议模块与能力夹具 | 已接入可选 h2、ALPN 选择和缓冲请求边界；HTTP/2 回环、流式、代理与指纹差分待验 |
 | HTTP/2 回环互操作 | E-TRANS-010 | 已验证 TLS ALPN `h2`、GET 路径、状态和响应体；流式、代理、指纹及原包差分待验 |
+| HTTP/3 能力边界 | E-TRANS-011，传输选择夹具 | 已登记 h3/h3_only、aioquic 依赖和无 UDP 副作用边界；QUIC 实现待完成 |

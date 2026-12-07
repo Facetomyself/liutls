@@ -63,3 +63,5 @@ CONNECT 将显式 `Proxy-Authorization` 独立交给代理握手，隧道内源�
 `src/liutls/_transport_contract.py` 保存 Python 与原生传输之间的类型协议；`tools/check_transport_contract.py` 校验四平台 stub 一致性。
 
 `src/liutls/_http2.py` 为 `h2` 可选依赖提供直连 HTTPS/HTTP2 传输基线；会话按 `http_version=h2` 选择该适配器。
+
+`src/liutls/_http3.py` 隔离 HTTP/3 QUIC 能力；会话按 `h3` 和 `h3_only` 选择该边界，当前不打开 UDP。
