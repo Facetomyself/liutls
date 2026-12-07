@@ -183,3 +183,4 @@
 | HTTP/2 typed view raw bytes | E-TRANS-036，body framing 夹具 | 已验证多字节 typed view 按 `bytes(view)` 原始 buffer 发送 |
 | HTTP/2 max frame size 边界 | E-TRANS-036，body framing 夹具 | 已验证 zero max frame size fail-closed、无 DATA 发送 |
 | HTTP/2 小窗口分帧 | E-TRANS-036，body framing 夹具 | 已验证 stream window 优先于 max frame size、多帧切分和最后帧 END_STREAM |
+| HTTP/2 动态窗口关闭 | E-TRANS-036，body framing 夹具 | 已验证帧间 window 归零后 fail-closed、无额外 DATA |

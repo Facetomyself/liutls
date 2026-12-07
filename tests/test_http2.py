@@ -365,6 +365,13 @@ class Http2CapabilityTests(unittest.TestCase):
         self.assertEqual(connection.send_data.call_args_list[0].kwargs['end_stream'],False)
         self.assertEqual(connection.send_data.call_args_list[-1].kwargs['end_stream'],True)
 
+    def test_body_frames_fail_when_window_closes_between_frames(self):
+        from unittest.mock import Mock
+        from liutls._http2 import _body_frames
+        connection=Mock(); connection.local_flow_control_window.side_effect=[3,0]; connection.max_outbound_frame_size=8
+        with self.assertRaises(ConnectionError): _body_frames(connection,1,b'abcdef')
+        self.assertEqual(connection.send_data.call_count,1)
+
     def test_body_frames_split_by_smaller_stream_window(self):
         from unittest.mock import Mock
         from liutls._http2 import _body_frames

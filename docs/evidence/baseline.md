@@ -582,3 +582,5 @@ E-TRANS-036 update: typed memoryview bodies use Python `bytes(view)` raw buffer 
 E-TRANS-036 update: a nonempty body fails closed when h2 reports zero outbound max frame size, even with positive stream window; no DATA frame is sent.
 
 E-TRANS-036 update: when stream flow window is smaller than max frame size, body framing uses the window as the DATA chunk bound and marks END_STREAM only on the final chunk.
+
+E-TRANS-036 update: if the stream window becomes zero between request-body DATA frames, framing stops with ConnectionError after already-sent frames; no extra DATA or END_STREAM is emitted.
