@@ -100,3 +100,7 @@ Pinned W2 `liutls/models.py:611–650,708–911` separates buffering from single
 Pinned W2 `liutls/cookies.py:11–355` and `liutls/models.py:506–509` describe scoped lookup and conflict detection, dirty and clear tracking, and transport-field conversion. The reconstruction preserves the archived repeated-domain behavior of `multiple_domains`. `tests/test_cookies.py` covers scope, conflicts, copy, merge, conversion and clean response loading with synthetic inputs. Native cookie policy and session synchronization remain pending.
 
 Compatibility correction: `copy()` carries the existing stdlib policy via `_policy`; the archived call to `get_policy()` names a method absent on the tested CPython CookieJar.
+
+## E-API-008 — session policy boundary
+
+Pinned W2 `liutls/sessions.py:71–130,266–301,343–388` defines timeout and CA settings, proxy precedence, and ordered cookie synchronization. Fixtures verify explicit settings, environment bypass, and failed-write retry against a mock adapter. The adapter consumes data dictionaries; socket routing and concurrent Session integration remain unverified.

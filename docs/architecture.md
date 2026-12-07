@@ -23,3 +23,5 @@
 `src/liutls/_response.py` 将缓冲传输结果或 `next_chunk` / `anext_chunk` 流转换为公开响应模型；`models.py` 暴露公共类型。
 
 `src/liutls/cookies.py` 管理 Cookie 作用域与变更状态，并在响应和传输数据之间转换。
+
+`src/liutls/_session_policy.py` 将代理、超时与 CA 配置整理为传输输入，并同步 Cookie 容器；本层仅处理配置与状态。
