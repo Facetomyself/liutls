@@ -1,4 +1,4 @@
 3c19ae621e3abee00dc0b7dc1f1ff8062a50fcd3a6c97ed70e91815d11621139  aarch64-apple-darwin/libliutls.dylib
 8d5dad7395401714d9a79e0893e1de201d801bd5fea568b019d04e406275c7ad  x86_64-unknown-linux-gnu/libliutls.so
 87227ac8f2abc3aa64948cad426604e4d281a488c65abdfe485874069a655fd6  aarch64-unknown-linux-gnu/libliutls.so
-566ae4cacb15b53a2932b9994c1f16c2ea088ae54fd13f3172873ebdb78b1e04  x86_64-pc-windows-msvc/liutls.dll
+f1103d81bf988042576eb320d70842dc4e699e5e21b05ffc0f1a5409237db9f1  x86_64-pc-windows-msvc/liutls.dll
