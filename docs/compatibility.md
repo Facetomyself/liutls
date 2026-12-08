@@ -249,3 +249,4 @@
 | HTTP/2 pool key 重复构造 | E-TRANS-041，key 夹具 | 已验证相同规范输入重复构造 equality 稳定 |
 | HTTP/2 pool key hash map | E-TRANS-041，dict/set 夹具 | 已验证 key 可作 dict/set key、重复构造 hash/equality 一致 |
 | HTTP/2 pool key 并发构造 | E-TRANS-041，并发 key 夹具 | 已验证 32 次并发构造 equality/hash 一致 |
+| HTTP/2 pool key/transport 状态隔离 | E-TRANS-041，状态夹具 | 已验证 transport close 不影响静态 pool key 构造 |

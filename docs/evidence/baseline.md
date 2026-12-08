@@ -720,3 +720,5 @@ E-TRANS-041 update: repeated pool_key construction from identical normalized inp
 E-TRANS-041 update: immutable pool keys are hash-equal across repeated normalized construction and work directly as dict/set keys, ready for future connection-pool maps.
 
 E-TRANS-041 update: concurrent pool_key construction from identical normalized inputs returns one equal immutable key set; normalization uses no shared mutable state.
+
+E-TRANS-041 update: pool_key is a pure static constructor independent of Http2Transport instance state; closing a transport does not alter subsequent key construction.
