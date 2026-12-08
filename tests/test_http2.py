@@ -400,6 +400,14 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.origin_key('https://[fe80::1%eth0]/')
 
+    def test_pool_and_origin_key_reject_non_https_consistently(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for url in ('http://example.test/','ftp://example.test/'):
+            with self.subTest(url=url):
+                with self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
+                with self.assertRaises(ConnectionError): Http2Transport.pool_key(url)
+
     def test_origin_key_rejects_non_https_scheme(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport

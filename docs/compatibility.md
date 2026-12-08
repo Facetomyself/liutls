@@ -251,3 +251,4 @@
 | HTTP/2 pool key 并发构造 | E-TRANS-041，并发 key 夹具 | 已验证 32 次并发构造 equality/hash 一致 |
 | HTTP/2 pool key/transport 状态隔离 | E-TRANS-041，状态夹具 | 已验证 transport close 不影响静态 pool key 构造 |
 | HTTP/2 pool/origin 错误一致性 | E-TRANS-041，错误边界夹具 | 已验证 malformed origin 在 origin_key/pool_key 均映射 ConnectionError |
+| HTTP/2 key scheme 错误一致性 | E-TRANS-041，错误矩阵夹具 | 已验证 origin/pool key 对 HTTP/FTP 均一致拒绝 |
