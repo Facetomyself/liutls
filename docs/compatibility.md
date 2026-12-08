@@ -259,3 +259,4 @@
 | HTTP/2 pool IPv4 文本形式 | E-TRANS-041，origin key 夹具 | 已验证 IPv4 文本形式保留、不执行 IP canonicalization |
 | HTTP/2 pool IPv4 文本/端口矩阵 | E-TRANS-041，origin key 夹具 | 已验证非标准 IPv4 文本、443 和非默认端口组合 |
 | HTTP/2 pool IDNA boundary | E-TRANS-041，origin key 夹具 | 已验证 non-ASCII hostname 拒绝、IDNA 未隐式启用 |
+| HTTP/2 pool URL parse 异常链 | E-TRANS-041，错误夹具 | 已验证 malformed bracket URL 映射 ConnectionError 且保留 parse cause |

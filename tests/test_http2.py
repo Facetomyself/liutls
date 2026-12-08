@@ -412,6 +412,13 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.origin_key('https://[fe80::1%eth0]/')
 
+    def test_origin_key_invalid_url_preserves_parse_cause(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        try: Http2Transport.origin_key('https://[invalid/')
+        except ConnectionError as error: self.assertIsNotNone(error.__cause__)
+        else: self.fail('expected ConnectionError')
+
     def test_pool_and_origin_key_reject_non_https_consistently(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
