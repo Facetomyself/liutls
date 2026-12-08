@@ -273,3 +273,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool IDNA 非 ASCII hostname 边界回归。
 - 增加 HTTP/2 pool URL parse 错误链回归。
 - 增加 HTTP/2 pool_key origin validation error propagation 回归。
+- 增加 HTTP/2 pool host 空格字符拒绝回归。

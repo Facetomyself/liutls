@@ -261,3 +261,4 @@
 | HTTP/2 pool IDNA boundary | E-TRANS-041，origin key 夹具 | 已验证 non-ASCII hostname 拒绝、IDNA 未隐式启用 |
 | HTTP/2 pool URL parse 异常链 | E-TRANS-041，错误夹具 | 已验证 malformed bracket URL 映射 ConnectionError 且保留 parse cause |
 | HTTP/2 pool wrapper 错误透传 | E-TRANS-041，key/error 夹具 | 已验证 fragment/parse rejection 在 pool_key 中保留 |
+| HTTP/2 pool host whitespace | E-TRANS-041，synthetic origin key 夹具 | 已验证 host 空格拒绝并与 authority 规则一致 |

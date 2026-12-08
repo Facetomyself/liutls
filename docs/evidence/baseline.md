@@ -744,3 +744,5 @@ E-TRANS-041 update: non-ASCII hostnames are explicitly rejected by pool origin k
 E-TRANS-041 update: malformed bracketed URL parsing errors are wrapped as ConnectionError while retaining the original urlsplit ValueError as `__cause__`.
 
 E-TRANS-041 update: pool_key delegates origin validation without bypass; URL fragments and malformed bracket URLs are rejected through the same ConnectionError boundary and cause chain.
+
+E-TRANS-041 update: synthetic pool origin host containing spaces is rejected by visible-ASCII authority validation, matching pseudo-header host rules.
