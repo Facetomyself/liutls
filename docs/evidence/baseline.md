@@ -732,3 +732,5 @@ E-TRANS-041 update: malformed and out-of-range ports are rejected consistently b
 E-TRANS-041 update: origin matrix confirms path/query are ignored, explicit default 443 equals implicit 443, and nondefault 8443 creates a distinct origin partition.
 
 E-TRANS-041 update: IPv6 origin matrix covers implicit/explicit 443, nondefault 8443, case normalization and malformed dotted bracket forms; invalid bracket syntax is rejected rather than canonicalized.
+
+E-TRANS-041 update: literal IPv4 and hostname origin forms remain distinct pool partitions (`127.0.0.1` versus `localhost`); DNS resolution/canonicalization is not performed in origin_key.
