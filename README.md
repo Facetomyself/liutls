@@ -173,7 +173,9 @@ with Session(impersonate=profile) as s:
 - `header_order=[...]` 精确指定线上顺序：列出的头按此顺序排在最前，其余按 Safari 顺序。
 - 响应带 `connection_id` / `stream_id`（同一编号 = 同一条连接）与 `encoded_body_size` / `decoded_body_size`（线上字节数 / 解压后字节数）。
 - 覆盖标准浏览器头（如 `Accept-Language`）会**大小写不敏感原位替换**，不破坏 Safari 请求头顺序。
-- 自定义业务头自动插入标准浏览器头组与 `cookie` 之间。
+- 自定义业务头按 Safari 的规则排序（WebKit 请求头字典的遍历顺序：按头名落在标准头之间，始终在 `accept-language` / `priority` / `accept-encoding` / `cookie` 之前），与真机抓包一致。
+- HTTP/1.1 与 HTTP/2 顺序相同（另加首位 `Host`、末位 `Connection: keep-alive`），标准头首字母大写。
+- 刷新（`Cache-Control: max-age=0`）、条件请求（`If-None-Match` / `If-Modified-Since`）按 Safari 的写法传入即可，顺序自动对齐；带 `Range` 自动发 `Accept-Encoding: identity`；跨域字体用 `header_mode="font"`（`no-cors`、不带 `Origin`）。
 - 传入 `None` 可删除某条 Safari 默认头；设置 `default_headers=False` 可完全关闭默认头注入。
 
 ```python
@@ -184,7 +186,7 @@ with liutls.Session(impersonate="safari_26_macos") as s:
         "https://httpbin.org/headers",
         headers={
             "Accept-Language": "zh-CN,zh-Hans;q=0.9",  # 原位替换
-            "X-Api-Key": "secret",                     # 自动排在标准头后、cookie 前
+            "X-Api-Key": "secret",                     # 按 Safari 的规则排序
             "Sec-Fetch-Site": None,                    # 移除该默认头
         },
     )

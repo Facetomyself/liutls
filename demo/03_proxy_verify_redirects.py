@@ -23,7 +23,7 @@ def main() -> None:
             "https://httpbin.org/headers",
             headers={
                 "Accept-Language": "zh-CN,zh-Hans;q=0.9",  # 原位替换，不破坏 Safari 头序
-                "X-Custom-Token": "demo-123",              # 插入标准浏览器头之后、cookie 之前
+                "X-Custom-Token": "demo-123",              # 按 Safari 的规则落在标准头之间
                 "Sec-Fetch-Site": None,                    # 显式剔除默认头
             },
         )
