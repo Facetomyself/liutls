@@ -746,3 +746,5 @@ E-TRANS-041 update: malformed bracketed URL parsing errors are wrapped as Connec
 E-TRANS-041 update: pool_key delegates origin validation without bypass; URL fragments and malformed bracket URLs are rejected through the same ConnectionError boundary and cause chain.
 
 E-TRANS-041 update: synthetic pool origin host containing spaces is rejected by visible-ASCII authority validation, matching pseudo-header host rules.
+
+E-TRANS-041 update: origin matrix combines scheme/host case with trailing-dot identity: HTTPS casing normalizes within the dotted host, while dotted and non-dotted hosts remain distinct partitions.
