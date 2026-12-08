@@ -254,3 +254,4 @@
 | HTTP/2 key scheme 错误一致性 | E-TRANS-041，错误矩阵夹具 | 已验证 origin/pool key 对 HTTP/FTP 均一致拒绝 |
 | HTTP/2 pool 端口解析错误 | E-TRANS-041，错误矩阵夹具 | 已验证 malformed/out-of-range port 在两种 key API 一致拒绝 |
 | HTTP/2 pool host/port/path/query 矩阵 | E-TRANS-041，origin key 矩阵 | 已验证 implicit/explicit 443 等价、8443 独立、path/query 忽略 |
+| HTTP/2 pool IPv6 origin 矩阵 | E-TRANS-041，origin key 矩阵 | 已验证 443/8443、case、bracket malformed 组合 |

@@ -730,3 +730,5 @@ E-TRANS-041 update: origin_key and pool_key both reject non-HTTPS schemes with C
 E-TRANS-041 update: malformed and out-of-range ports are rejected consistently by origin_key and pool_key as ConnectionError, with urlsplit ValueError chained at the shared origin boundary.
 
 E-TRANS-041 update: origin matrix confirms path/query are ignored, explicit default 443 equals implicit 443, and nondefault 8443 creates a distinct origin partition.
+
+E-TRANS-041 update: IPv6 origin matrix covers implicit/explicit 443, nondefault 8443, case normalization and malformed dotted bracket forms; invalid bracket syntax is rejected rather than canonicalized.
