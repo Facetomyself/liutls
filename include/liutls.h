@@ -10,7 +10,8 @@
  *     liutls_ws_send / liutls_ws_recv / liutls_ws_close on one LiutlsWebSocket* (e.g. one thread
  *     blocked in liutls_ws_recv while another sends or closes; concurrent receivers are serialized);
  *     the read-only accessors of one LiutlsResponse*.
- *   - EXCEPTION: liutls_session_free, liutls_ws_free and liutls_response_free destroy the handle.
+ *   - EXCEPTION: liutls_session_free, liutls_ws_free, liutls_response_free and liutls_request_free
+ *     destroy the handle.
  *     A *_free call must NOT race with any other call on the same handle (it must happen after every
  *     other call on that handle has returned, and no call may start afterwards), and borrowed pointers
  *     obtained from the handle (meta JSON, response body) become invalid. Violating this is a
@@ -37,8 +38,13 @@
  *   transport-parameter keys (e.g. "max_idle_timeout_ms") are merged over the preset's parameters;
  *   "user_agent" / "header_mode" set defaults (session level) or per-request values; null means
  *   absent. Unknown keys are rejected with kind "request_exception".
- *   header_mode (here or in req_json): "navigate", "cors" / "xhr", or "auto" (= not explicit: falls
- *   back to the request/session profile_overrides header_mode, else automatic detection).
+ *   header_mode (here or in req_json): the kind of request, which decides Safari's sec-fetch-*,
+ *   accept and priority headers: "navigate" (document, incl. form POST), "cors" / "xhr" / "fetch",
+ *   "iframe", "script", "module", "style", "image", "font", "beacon", or "auto" (= not explicit:
+ *   falls back to the request/session profile_overrides header_mode, else automatic detection).
+ *
+ * header_order (session config_json or req_json): array of header names (case-insensitive). The
+ *   listed headers are sent first, in that order; the others follow in Safari's on-wire order.
  *
  * Error reporting convention:
  *   When `out_err` is non-NULL and a call fails, `*out_err` is set to a heap-allocated NUL-terminated
@@ -59,6 +65,14 @@ extern "C" {
 typedef struct LiutlsSession LiutlsSession;
 typedef struct LiutlsResponse LiutlsResponse;
 typedef struct LiutlsWebSocket LiutlsWebSocket;
+typedef struct LiutlsRequest LiutlsRequest;
+
+/*
+ * Completion callback of liutls_session_request_async. Exactly one of `resp` (owned: free with
+ * liutls_response_free) and `err_json` (owned {"kind","message"} JSON: free with liutls_string_free)
+ * is non-NULL. Runs on a liutls worker thread: keep it short and never block in it.
+ */
+typedef void (*liutls_request_callback)(void *user_data, LiutlsResponse *resp, char *err_json);
 
 /* WebSocket opcodes for liutls_ws_send / liutls_ws_recv */
 #define LIUTLS_WS_OPCODE_TEXT   1
@@ -103,8 +117,36 @@ LiutlsResponse *liutls_session_request(
 );
 
 /*
+ * Starts the same request without blocking and returns at once. `callback(user_data, resp,
+ * err_json)` is invoked EXACTLY ONCE, on a liutls worker thread, when the request completes, fails
+ * or is cancelled. Returns a request handle (release it with liutls_request_free; releasing does not
+ * cancel), or NULL if the request could not be started (`*out_err` populated; the callback is then
+ * never invoked). Many requests may be in flight on one session; they share its connections.
+ */
+LiutlsRequest *liutls_session_request_async(
+    LiutlsSession *session,
+    const char *req_json,
+    const uint8_t *body_ptr,
+    size_t body_len,
+    liutls_request_callback callback,
+    void *user_data,
+    char **out_err
+);
+
+/*
+ * Asks an asynchronous request to stop (safe to call repeatedly and after completion). The callback
+ * still runs exactly once: with kind "request_cancelled" unless the request had already completed.
+ */
+void liutls_request_cancel(const LiutlsRequest *req);
+
+/* Releases a request handle (safe on NULL). Does not cancel the request. */
+void liutls_request_free(LiutlsRequest *req);
+
+/*
  * Returns borrowed NUL-terminated UTF-8 JSON metadata for `resp`:
- *   status_code, reason, url, http_version, headers, cookies, elapsed_ms, history, tls_info.
+ *   status_code, reason, url, http_version, headers, cookies, elapsed_ms, history, tls_info,
+ *   connection_id (process-unique; equal ids = same connection), stream_id (HTTP/2 / HTTP/3, else
+ *   null), encoded_body_size (bytes as received, before content decoding) and decoded_body_size.
  * Valid until `liutls_response_free(resp)` (do NOT pass to liutls_string_free).
  */
 const char *liutls_response_meta_json(const LiutlsResponse *resp);

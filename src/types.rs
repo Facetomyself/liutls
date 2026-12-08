@@ -89,6 +89,18 @@ pub struct ResponseMeta {
     pub history: Vec<ResponseMeta>,
     #[serde(default)]
     pub tls_info: Option<TlsInfo>,
+    /// Process-unique id of the connection (equal ids: same connection).
+    #[serde(default)]
+    pub connection_id: Option<u64>,
+    /// HTTP/2 or HTTP/3 stream id (`None` for HTTP/1.1).
+    #[serde(default)]
+    pub stream_id: Option<u64>,
+    /// Body bytes as received (after removing chunked framing, before content decoding).
+    #[serde(default)]
+    pub encoded_body_size: u64,
+    /// Body bytes after content decoding.
+    #[serde(default)]
+    pub decoded_body_size: u64,
 }
 
 /// Handshake metadata for an opened `WebSocket`.
@@ -157,6 +169,8 @@ pub(crate) struct SessionConfigPayload {
     pub read_timeout_ms: Option<u64>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub enable_dns_https_discovery: Option<bool>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub header_order: Option<Vec<String>>,
 }
 
 #[derive(Debug, Serialize)]
@@ -192,6 +206,8 @@ pub(crate) struct RequestOptionsPayload {
     pub default_headers: Option<bool>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub header_mode: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub header_order: Option<Vec<String>>,
 }
 
 #[derive(Debug, Serialize)]

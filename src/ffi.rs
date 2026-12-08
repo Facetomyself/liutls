@@ -1,6 +1,6 @@
 //! Dynamic loader and raw C-ABI bindings for precompiled `libliutls.{dylib,so}` / `liutls.dll`.
 
-use std::ffi::{CStr, CString};
+use std::ffi::{c_void, CStr, CString};
 use std::os::raw::c_char;
 use std::path::PathBuf;
 use std::sync::OnceLock;
@@ -25,6 +25,30 @@ pub struct LiutlsResponse {
 #[repr(C)]
 pub struct LiutlsWebSocket {
     _private: [u8; 0],
+}
+
+#[repr(C)]
+pub struct LiutlsRequest {
+    _private: [u8; 0],
+}
+
+/// `liutls_request_callback`: exactly one of the response and the error JSON is non-NULL.
+pub type RequestCallback =
+    unsafe extern "C" fn(user_data: *mut c_void, resp: *mut LiutlsResponse, err_json: *mut c_char);
+
+/// Asynchronous request entry points (native library >= 0.1.4; absent in older libraries).
+pub(crate) struct AsyncApi {
+    pub session_request_async: unsafe extern "C" fn(
+        *mut LiutlsSession,
+        *const c_char,
+        *const u8,
+        usize,
+        Option<RequestCallback>,
+        *mut c_void,
+        *mut *mut c_char,
+    ) -> *mut LiutlsRequest,
+    pub request_cancel: unsafe extern "C" fn(*const LiutlsRequest),
+    pub request_free: unsafe extern "C" fn(*mut LiutlsRequest),
 }
 
 pub(crate) struct NativeApi {
@@ -76,6 +100,8 @@ pub(crate) struct NativeApi {
     pub ws_close:
         unsafe extern "C" fn(*mut LiutlsWebSocket, u16, *const c_char, *mut *mut c_char) -> i32,
     pub ws_free: unsafe extern "C" fn(*mut LiutlsWebSocket),
+    /// `None` when the loaded native library predates asynchronous requests.
+    pub async_api: Option<AsyncApi>,
 }
 
 // Function pointers and Library handle are thread-safe to share globally.
@@ -167,6 +193,14 @@ fn load_native_api() -> std::result::Result<NativeApi, String> {
             ws_recv: load_sym(&lib, b"liutls_ws_recv\0")?,
             ws_close: load_sym(&lib, b"liutls_ws_close\0")?,
             ws_free: load_sym(&lib, b"liutls_ws_free\0")?,
+            async_api: (|| -> std::result::Result<AsyncApi, String> {
+                Ok(AsyncApi {
+                    session_request_async: load_sym(&lib, b"liutls_session_request_async\0")?,
+                    request_cancel: load_sym(&lib, b"liutls_request_cancel\0")?,
+                    request_free: load_sym(&lib, b"liutls_request_free\0")?,
+                })
+            })()
+            .ok(),
             _lib: lib,
         };
         Ok(api)

@@ -166,8 +166,12 @@ with Session(impersonate=profile) as s:
     r2 = s.get("https://tls.peet.ws/api/all", impersonate="safari_18_4_ios")
 ```
 
-### 3. 请求头原位融合与删除默认头
+### 3. 按请求类型发送 Safari 请求头、精确顺序与删除默认头
 
+- `header_mode` 选择请求类型：`navigate`（页面导航 / 表单 POST，默认）、`iframe`、`cors`（fetch / XHR）、`script`、`module`、`style`、`image`、`font`、`beacon`。`sec-fetch-*`、`accept`、`priority` 的取值与线上顺序均来自真实 WebKit 抓包。
+- 传了 `Referer` 时自动推断 `sec-fetch-site`；带请求体的请求自动带 `Origin` 与 `Content-Length`（显式传入或传 `None` 时以你的为准）。
+- `header_order=[...]` 精确指定线上顺序：列出的头按此顺序排在最前，其余按 Safari 顺序。
+- 响应带 `connection_id` / `stream_id`（同一编号 = 同一条连接）与 `encoded_body_size` / `decoded_body_size`（线上字节数 / 解压后字节数）。
 - 覆盖标准浏览器头（如 `Accept-Language`）会**大小写不敏感原位替换**，不破坏 Safari 请求头顺序。
 - 自定义业务头自动插入标准浏览器头组与 `cookie` 之间。
 - 传入 `None` 可删除某条 Safari 默认头；设置 `default_headers=False` 可完全关闭默认头注入。
@@ -184,6 +188,10 @@ with liutls.Session(impersonate="safari_26_macos") as s:
             "Sec-Fetch-Site": None,                    # 移除该默认头
         },
     )
+    page = "https://example.com/challenge"
+    s.get("https://example.com/app.js", header_mode="script", headers={"Referer": page})
+    r = s.post("https://example.com/api", json={"a": 1}, header_mode="cors", headers={"Referer": page})
+    print(r.connection_id, r.encoded_body_size, r.decoded_body_size)
 ```
 
 ### 4. `Session`（同步）与 `AsyncSession`（异步）
@@ -356,6 +364,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     ws.close(1000, "bye")?;
     Ok(())
 }
+```
+
+**异步**：`send_async()` 返回标准 `Future`，tokio / async-std / smol 均可直接 `.await`，等待时不占线程，同一 `Session` 的并发请求共享连接，丢弃 future 即取消请求：
+
+```rust
+let session = liutls::Session::builder().impersonate("safari_26_macos").build()?;
+let resp = session.get("https://example.com/").header_mode("navigate").send_async().await?;
+let handles: Vec<_> = urls.iter()
+    .map(|u| tokio::spawn(session.get(u.clone()).header_mode("cors").send_async()))
+    .collect();
 ```
 
 > 生产部署如需移动动态库路径，可通过环境变量 `LIUTLS_LIB_PATH=/path/to/libliutls.{dylib,so,dll}` 覆盖加载路径。

@@ -1,6 +1,31 @@
 //! Safe, idiomatic Rust SDK for `liutls` — Safari TLS / HTTP/2 / HTTP/3 / mTLS / WebSocket
 //! client backed by the precompiled native `libliutls` shared library.
+//!
+//! - Blocking [`RequestBuilder::send`] and runtime-agnostic async [`RequestBuilder::send_async`]
+//!   (works with tokio, async-std, smol, ...; dropping the future cancels the request).
+//! - [`RequestBuilder::header_mode`] picks the kind of request (`navigate`, `iframe`, `cors`,
+//!   `script`, `module`, `style`, `image`, `font`, `beacon`), whose Safari headers are sent in
+//!   real WebKit on-wire order; [`RequestBuilder::header_order`] sets an exact order.
+//! - [`Response`] reports `connection_id` / `stream_id` and `encoded_body_size` /
+//!   `decoded_body_size`.
+//!
+//! ```no_run
+//! # async fn demo() -> liutls::Result<()> {
+//! let session = liutls::Session::builder().impersonate("safari_26_macos").build()?;
+//! let page = "https://example.com/";
+//! let doc = session.get(page).send_async().await?;
+//! let js = session
+//!     .get("https://example.com/app.js")
+//!     .header_mode("script")
+//!     .header("Referer", page)
+//!     .send_async()
+//!     .await?;
+//! assert_eq!(doc.connection_id, js.connection_id);
+//! # Ok(())
+//! # }
+//! ```
 
+mod async_request;
 pub mod error;
 mod ffi;
 pub mod types;
@@ -17,6 +42,7 @@ use serde::de::DeserializeOwned;
 use serde::Serialize;
 use serde_json::Value;
 
+pub use crate::async_request::ResponseFuture;
 pub use crate::error::{Error, Result};
 use crate::ffi::{
     api, take_err, take_owned_string, to_cstring, LiutlsResponse, LiutlsSession, LiutlsWebSocket,
@@ -320,6 +346,17 @@ impl SessionBuilder {
         self
     }
 
+    /// Exact on-wire header order for every request of this session (case-insensitive names):
+    /// the listed headers go first, in this order; the rest follow in Safari's order.
+    pub fn header_order<I, S>(mut self, names: I) -> Self
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        self.config.header_order = Some(names.into_iter().map(Into::into).collect());
+        self
+    }
+
     /// Sets both connect and read timeouts to `timeout`.
     pub fn timeout(mut self, timeout: Duration) -> Self {
         let ms = duration_to_ms(timeout);
@@ -390,6 +427,7 @@ pub struct RequestBuilder<'a> {
     http_version: Option<String>,
     default_headers: Option<bool>,
     header_mode: Option<String>,
+    header_order: Option<Vec<String>>,
 }
 
 impl<'a> RequestBuilder<'a> {
@@ -416,6 +454,7 @@ impl<'a> RequestBuilder<'a> {
             http_version: None,
             default_headers: None,
             header_mode: None,
+            header_order: None,
         }
     }
 
@@ -576,13 +615,40 @@ impl<'a> RequestBuilder<'a> {
         self
     }
 
+    /// Kind of request, which decides Safari's `sec-fetch-*`, `accept` and `priority`
+    /// headers: `"navigate"` (document, incl. form POST), `"cors"` (fetch / XHR), `"iframe"`,
+    /// `"script"`, `"module"`, `"style"`, `"image"`, `"font"`, `"beacon"` or `"auto"`.
     pub fn header_mode(mut self, mode: impl Into<String>) -> Self {
         self.header_mode = Some(mode.into());
         self
     }
 
+    /// Exact on-wire header order for this request (case-insensitive names): the listed headers
+    /// go first, in this order; the rest follow in Safari's order. Overrides the session's.
+    pub fn header_order<I, S>(mut self, names: I) -> Self
+    where
+        I: IntoIterator<Item = S>,
+        S: Into<String>,
+    {
+        self.header_order = Some(names.into_iter().map(Into::into).collect());
+        self
+    }
+
     /// Executes the request synchronously and returns the [`Response`].
     pub fn send(self) -> Result<Response> {
+        let (session, payload, body) = self.into_payload();
+        session.execute_request(&payload, body.as_deref())
+    }
+
+    /// Executes the request asynchronously. The returned future works with any async runtime
+    /// (tokio, async-std, smol, ...), occupies no thread while waiting, and cancels the request
+    /// when dropped. Requests of one session share its connections, so many can run at once.
+    pub fn send_async(self) -> ResponseFuture {
+        let (session, payload, body) = self.into_payload();
+        ResponseFuture::new(Arc::clone(&session.handle), &payload, body)
+    }
+
+    fn into_payload(self) -> (&'a Session, RequestOptionsPayload, Option<Vec<u8>>) {
         let final_url = append_query_params(&self.url, &self.query);
         let payload = RequestOptionsPayload {
             method: self.method,
@@ -603,8 +669,9 @@ impl<'a> RequestBuilder<'a> {
             http_version: self.http_version,
             default_headers: self.default_headers,
             header_mode: self.header_mode,
+            header_order: self.header_order,
         };
-        self.session.execute_request(&payload, self.body.as_deref())
+        (self.session, payload, self.body)
     }
 }
 
@@ -690,6 +757,18 @@ impl OwnedRequestBuilder {
 
     pub fn send(self) -> Result<Response> {
         let session = Session::new()?;
+        self.apply(&session).send()
+    }
+
+    /// Asynchronous [`Self::send`] (see [`RequestBuilder::send_async`]).
+    pub fn send_async(self) -> ResponseFuture {
+        match Session::new() {
+            Ok(session) => self.apply(&session).send_async(),
+            Err(err) => ResponseFuture::failed(err),
+        }
+    }
+
+    fn apply(self, session: &Session) -> RequestBuilder<'_> {
         let mut req = session.request(self.method, self.url);
         for (k, v) in self.query {
             req = req.query(k, v);
@@ -715,7 +794,7 @@ impl OwnedRequestBuilder {
         if let Some(imp) = self.impersonate {
             req = req.impersonate(imp);
         }
-        req.send()
+        req
     }
 }
 
@@ -731,6 +810,16 @@ pub struct Response {
     pub elapsed_ms: f64,
     pub history: Vec<ResponseMeta>,
     pub tls_info: Option<TlsInfo>,
+    /// Process-unique id of the connection the response came on: responses with the same id
+    /// shared one connection (e.g. requests multiplexed on one HTTP/2 connection).
+    pub connection_id: Option<u64>,
+    /// HTTP/2 or HTTP/3 stream id (`None` for HTTP/1.1).
+    pub stream_id: Option<u64>,
+    /// Body bytes as received on the wire: after removing chunked framing, before decoding
+    /// `Content-Encoding` (like Resource Timing `encodedBodySize`).
+    pub encoded_body_size: u64,
+    /// Body bytes after `Content-Encoding` decoding (Resource Timing `decodedBodySize`).
+    pub decoded_body_size: u64,
 }
 
 // LiutlsResponse is immutable after creation and freed exclusively on Drop.
@@ -760,7 +849,7 @@ impl std::fmt::Debug for Response {
 }
 
 impl Response {
-    fn from_raw(raw: *mut LiutlsResponse) -> Result<Self> {
+    pub(crate) fn from_raw(raw: *mut LiutlsResponse) -> Result<Self> {
         let a = api()?;
         let meta_ptr = unsafe { (a.response_meta_json)(raw) };
         if meta_ptr.is_null() {
@@ -789,6 +878,10 @@ impl Response {
             elapsed_ms: meta.elapsed_ms,
             history: meta.history,
             tls_info: meta.tls_info,
+            connection_id: meta.connection_id,
+            stream_id: meta.stream_id,
+            encoded_body_size: meta.encoded_body_size,
+            decoded_body_size: meta.decoded_body_size,
         })
     }
 
@@ -1241,6 +1334,111 @@ mod tests {
     use std::net::TcpListener;
     use std::thread;
 
+    /// Minimal executor (no async runtime dependency): polls every future until all complete,
+    /// parking the thread in between; the waker unparks it.
+    fn block_on_all<F: std::future::Future + Unpin>(mut futs: Vec<F>) -> Vec<F::Output> {
+        use std::task::{Context, Poll, Wake, Waker};
+        struct Unpark(thread::Thread);
+        impl Wake for Unpark {
+            fn wake(self: Arc<Self>) {
+                self.0.unpark();
+            }
+        }
+        let waker = Waker::from(Arc::new(Unpark(thread::current())));
+        let mut cx = Context::from_waker(&waker);
+        let mut out: Vec<Option<F::Output>> = futs.iter().map(|_| None).collect();
+        while out.iter().any(Option::is_none) {
+            for (i, f) in futs.iter_mut().enumerate() {
+                if out[i].is_none() {
+                    if let Poll::Ready(v) = std::pin::Pin::new(f).poll(&mut cx) {
+                        out[i] = Some(v);
+                    }
+                }
+            }
+            if out.iter().any(Option::is_none) {
+                thread::park_timeout(Duration::from_millis(50));
+            }
+        }
+        out.into_iter().map(Option::unwrap).collect()
+    }
+
+    #[test]
+    fn send_async_runs_requests_concurrently_without_a_runtime() {
+        use std::net::Shutdown;
+        use std::sync::Barrier;
+
+        // Every request is held until all 6 have arrived: they can only finish if all six are in
+        // flight at once (a blocking implementation on this one thread would deadlock).
+        const N: usize = 6;
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let barrier = Arc::new(Barrier::new(N));
+        let server = thread::spawn(move || {
+            let handles: Vec<_> = (0..N)
+                .map(|_| {
+                    let (mut stream, _) = listener.accept().unwrap();
+                    let barrier = Arc::clone(&barrier);
+                    thread::spawn(move || {
+                        let mut buf = [0u8; 4096];
+                        let n = stream.read(&mut buf).unwrap_or(0);
+                        let head = String::from_utf8_lossy(&buf[..n]).into_owned();
+                        barrier.wait();
+                        let line = head.lines().next().unwrap_or("").to_string();
+                        let dest = head
+                            .lines()
+                            .find(|l| l.to_ascii_lowercase().starts_with("sec-fetch-dest:"))
+                            .unwrap_or("")
+                            .to_string();
+                        let body = format!("{line}|{dest}");
+                        let resp = format!(
+                            "HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}",
+                            body.len(),
+                            body
+                        );
+                        let _ = stream.write_all(resp.as_bytes());
+                        let _ = stream.shutdown(Shutdown::Write);
+                    })
+                })
+                .collect();
+            for h in handles {
+                h.join().unwrap();
+            }
+        });
+
+        let session = Session::builder()
+            .http_version("h1")
+            .timeout(Duration::from_secs(10))
+            .build()
+            .unwrap();
+        let futs: Vec<_> = (0..N)
+            .map(|i| {
+                session
+                    .get(format!("http://127.0.0.1:{port}/r{i}"))
+                    .header_mode("script")
+                    .send_async()
+            })
+            .collect();
+        let results = block_on_all(futs);
+        for (i, r) in results.into_iter().enumerate() {
+            let r = r.unwrap();
+            assert_eq!(r.status_code, 200);
+            let text = r.text().unwrap();
+            assert!(text.starts_with(&format!("GET /r{i} HTTP/1.1|")), "{text}");
+            assert!(text.contains("Sec-Fetch-Dest: script"), "{text}");
+            assert!(r.connection_id.is_some());
+            assert_eq!(r.encoded_body_size, r.decoded_body_size);
+            assert_eq!(r.decoded_body_size, text.len() as u64);
+        }
+        server.join().unwrap();
+
+        // Errors resolve the future too; dropping an unpolled / in-flight future is fine.
+        let err = block_on_all(vec![session.get("http://127.0.0.1:1/").send_async()])
+            .pop()
+            .unwrap();
+        assert!(err.is_err());
+        drop(session.get("http://127.0.0.1:1/").send_async());
+    }
+
     #[test]
     fn version_and_presets_load_from_native_library() {
         let ver = version().expect("version() must succeed");
@@ -1405,5 +1603,10 @@ mod tests {
         check::<Response>();
         check::<WebSocket>();
         check::<Error>();
+        // `tokio::spawn(req.send_async())` needs a `Send + 'static` future.
+        fn check_spawnable<F: std::future::Future + Send + 'static>(_: F) {}
+        if let Ok(session) = Session::new() {
+            check_spawnable(session.get("http://127.0.0.1:1/").send_async());
+        }
     }
 }
