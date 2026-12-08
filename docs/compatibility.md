@@ -257,3 +257,4 @@
 | HTTP/2 pool IPv6 origin 矩阵 | E-TRANS-041，origin key 矩阵 | 已验证 443/8443、case、bracket malformed 组合 |
 | HTTP/2 pool IPv4/hostname | E-TRANS-041，origin key 矩阵 | 已验证 literal IP 与 hostname 不合并、保留文本 origin 语义 |
 | HTTP/2 pool IPv4 文本形式 | E-TRANS-041，origin key 夹具 | 已验证 IPv4 文本形式保留、不执行 IP canonicalization |
+| HTTP/2 pool IPv4 文本/端口矩阵 | E-TRANS-041，origin key 夹具 | 已验证非标准 IPv4 文本、443 和非默认端口组合 |

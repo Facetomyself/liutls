@@ -736,3 +736,5 @@ E-TRANS-041 update: IPv6 origin matrix covers implicit/explicit 443, nondefault 
 E-TRANS-041 update: literal IPv4 and hostname origin forms remain distinct pool partitions (`127.0.0.1` versus `localhost`); DNS resolution/canonicalization is not performed in origin_key.
 
 E-TRANS-041 update: origin_key preserves literal IPv4 text forms and does not normalize leading-zero octets; IP canonicalization is outside this boundary.
+
+E-TRANS-041 update: noncanonical textual IPv4 host forms retain their own origin identity while implicit/explicit 443 normalize and explicit nondefault ports remain distinct.
