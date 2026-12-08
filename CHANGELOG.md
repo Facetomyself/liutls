@@ -262,3 +262,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool key dict/set hash 使用回归。
 - 增加 HTTP/2 pool key 并发构造稳定性回归。
 - 增加 HTTP/2 pool key 与 transport close 状态隔离回归。
+- 增加 HTTP/2 origin_key/pool_key 错误类型一致性回归。
