@@ -734,3 +734,5 @@ E-TRANS-041 update: origin matrix confirms path/query are ignored, explicit defa
 E-TRANS-041 update: IPv6 origin matrix covers implicit/explicit 443, nondefault 8443, case normalization and malformed dotted bracket forms; invalid bracket syntax is rejected rather than canonicalized.
 
 E-TRANS-041 update: literal IPv4 and hostname origin forms remain distinct pool partitions (`127.0.0.1` versus `localhost`); DNS resolution/canonicalization is not performed in origin_key.
+
+E-TRANS-041 update: origin_key preserves literal IPv4 text forms and does not normalize leading-zero octets; IP canonicalization is outside this boundary.

@@ -456,6 +456,10 @@ class Http2CapabilityTests(unittest.TestCase):
         for url in ('', 'https://', 'https://example.test:99999/'):
             with self.subTest(url=url), self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
 
+    def test_origin_key_preserves_ipv4_textual_forms(self):
+        from liutls._http2 import Http2Transport
+        self.assertNotEqual(Http2Transport.origin_key('https://127.0.0.1/'), Http2Transport.origin_key('https://127.000.000.001/'))
+
     def test_origin_key_ipv4_and_hostname_forms_are_distinct(self):
         from liutls._http2 import Http2Transport
         self.assertNotEqual(Http2Transport.origin_key('https://127.0.0.1/'), Http2Transport.origin_key('https://localhost/'))
