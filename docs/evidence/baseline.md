@@ -742,3 +742,5 @@ E-TRANS-041 update: noncanonical textual IPv4 host forms retain their own origin
 E-TRANS-041 update: non-ASCII hostnames are explicitly rejected by pool origin keys; IDNA conversion is not silently applied and remains a separate URL preparation capability.
 
 E-TRANS-041 update: malformed bracketed URL parsing errors are wrapped as ConnectionError while retaining the original urlsplit ValueError as `__cause__`.
+
+E-TRANS-041 update: pool_key delegates origin validation without bypass; URL fragments and malformed bracket URLs are rejected through the same ConnectionError boundary and cause chain.

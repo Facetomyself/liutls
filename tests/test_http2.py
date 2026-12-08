@@ -412,6 +412,12 @@ class Http2CapabilityTests(unittest.TestCase):
         from liutls._http2 import Http2Transport
         with self.assertRaises(ConnectionError): Http2Transport.origin_key('https://[fe80::1%eth0]/')
 
+    def test_pool_key_propagates_fragment_and_parse_rejections(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for url in ('https://example.test/#frag','https://[invalid/'):
+            with self.subTest(url=url), self.assertRaises(ConnectionError): Http2Transport.pool_key(url)
+
     def test_origin_key_invalid_url_preserves_parse_cause(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
