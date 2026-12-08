@@ -265,3 +265,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 origin_key/pool_key 错误类型一致性回归。
 - 增加 HTTP/2 origin/pool key 非 HTTPS scheme 一致性回归。
 - 增加 HTTP/2 origin/pool key malformed port 错误一致性回归。
+- 增加 HTTP/2 pool host/port/path/query origin 矩阵回归。

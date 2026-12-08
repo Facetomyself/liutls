@@ -449,6 +449,13 @@ class Http2CapabilityTests(unittest.TestCase):
         for url in ('', 'https://', 'https://example.test:99999/'):
             with self.subTest(url=url), self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
 
+    def test_origin_key_host_port_path_query_matrix(self):
+        from liutls._http2 import Http2Transport
+        urls=['https://example.test/','https://example.test/a?q=1','https://example.test:443/b','https://example.test:8443/c?q=2']
+        self.assertEqual(Http2Transport.origin_key(urls[0]),Http2Transport.origin_key(urls[1]))
+        self.assertEqual(Http2Transport.origin_key(urls[0]),Http2Transport.origin_key(urls[2]))
+        self.assertNotEqual(Http2Transport.origin_key(urls[0]),Http2Transport.origin_key(urls[3]))
+
     def test_origin_key_ipv6_default_port_normalization(self):
         from liutls._http2 import Http2Transport
         self.assertEqual(Http2Transport.origin_key('https://[::1]/'),('https','::1',443))

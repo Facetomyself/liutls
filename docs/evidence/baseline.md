@@ -728,3 +728,5 @@ E-TRANS-041 update: origin_key and pool_key expose the same ConnectionError fami
 E-TRANS-041 update: origin_key and pool_key both reject non-HTTPS schemes with ConnectionError; HTTPS casing and effective default port normalization remain shared.
 
 E-TRANS-041 update: malformed and out-of-range ports are rejected consistently by origin_key and pool_key as ConnectionError, with urlsplit ValueError chained at the shared origin boundary.
+
+E-TRANS-041 update: origin matrix confirms path/query are ignored, explicit default 443 equals implicit 443, and nondefault 8443 creates a distinct origin partition.
