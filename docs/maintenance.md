@@ -8,6 +8,8 @@
 - 发布用独立版本名；记录构建输入、依赖锁、兼容矩阵、产物 SHA-256 和回滚提交。完成远端读回后再宣布发布。
 - 每轮维护先执行 `git fetch origin main`，记录 `origin/main` SHA、提交时间和与 `source-reconstruction` 的差异。上游有更新时先保存 wheel、README、demo 和 `_core.pyi` 的新样本证据，再把可合并文档与测试更新快进或单独提交；不得把上游二进制历史覆盖到重建实现。
 - 上游同步记录包含：检查时间、上游 SHA、旧 SHA、文件差异摘要、是否产生行为主张、受影响兼容矩阵条目和验证命令。没有更新也要记录一次检查结果。
+- 上游 tag / release 可先于 `main` 出现；维护回合同时检查 `git ls-remote --tags origin` 与 GitHub tag API。若 tag 引入 Rust/C ABI 源码，登记 tag、annotated tag object、target commit、源码/库哈希及 ABI 变化，再决定建立兼容层。
+- 2026-12-08：上游发布 `v0.1.2`，fork 的 `main` 同步到目标提交 `12ef20c7bf41b080c575b66813ca70712aa25d3d`；本 `source-reconstruction` 保留为历史重建成果和独立实现记录。GitHub Actions workflow 已禁用，后续验证按本地门禁执行。
 
 构建和验证 Python 重建包：`PYTHONPATH=src python3 -m unittest discover -s tests -v`；离线打包：`python3 -m pip wheel --no-deps --no-build-isolation --no-index . -w dist`。在独立目标目录安装新轮包后验证导出。
 

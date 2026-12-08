@@ -1,0 +1,15 @@
+{
+  "source": "https://github.com/cherished-liuxu/liutls",
+  "tag": "v0.1.2",
+  "annotated_tag_object": "df3b3fa4a933b2f331f871b6f952dc1228530f62",
+  "target_commit": "12ef20c7bf41b080c575b66813ca70712aa25d3d",
+  "checked_at": "2026-12-08T08:56:58+08:00",
+  "files": {
+    "rust_sdk": {"Cargo.toml": {"sha256": "bf05db56730fbdf163ad29fbc7000eb467fc0e7de0d151220fe8bf5934425e85", "lines": 27}, "src/lib.rs": {"sha256": "6b436b0160d933ef5cb87b0dab9592f49322c03c288b7dab37db3c58a613186b", "lines": 1409}, "src/ffi.rs": {"lines": 199}, "src/types.rs": {"lines": 223}, "src/error.rs": {"lines": 157}},
+    "c_abi": {"include/liutls.h": {"sha256": "77af3c2d968aa7df5faac2b5ece4e5db4bcf59c242c5a6c4ad89e3be6dd09fbd", "lines": 198}},
+    "native_libs": {"aarch64-apple-darwin/libliutls.dylib": "6675051078705290d3f82b3a9bb2be6d4621d3bd8fadd8cb39207e13172921ae", "aarch64-unknown-linux-gnu/libliutls.so": "d9f4f09dba4bc94cd0e942687181d82fcd88c38689143cd09d6738135adec2b6", "x86_64-unknown-linux-gnu/libliutls.so": "62050af6d135e755df4712cf1eac85fa958d2ab160ca6245fa20187b1751a814", "x86_64-pc-windows-msvc/liutls.dll": "a4f90461050d3664f938f348ba006c0957c9334574d9fe07e4aaefb7c25759cf"},
+    "wheels": ["liutls-0.1.2-cp39-abi3-macosx_11_0_arm64.whl", "liutls-0.1.2-cp39-abi3-manylinux_2_28_aarch64.whl", "liutls-0.1.2-cp39-abi3-manylinux_2_28_x86_64.whl", "liutls-0.1.2-cp39-abi3-win_amd64.whl"]
+  },
+  "observed_public_rust_api": ["Session", "SessionBuilder", "RequestBuilder", "Response", "WebSocket", "get", "post", "ws_connect", "list_presets"],
+  "status": "source disclosed; not merged into source-reconstruction"
+}
