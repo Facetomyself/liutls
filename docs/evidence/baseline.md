@@ -738,3 +738,5 @@ E-TRANS-041 update: literal IPv4 and hostname origin forms remain distinct pool 
 E-TRANS-041 update: origin_key preserves literal IPv4 text forms and does not normalize leading-zero octets; IP canonicalization is outside this boundary.
 
 E-TRANS-041 update: noncanonical textual IPv4 host forms retain their own origin identity while implicit/explicit 443 normalize and explicit nondefault ports remain distinct.
+
+E-TRANS-041 update: non-ASCII hostnames are explicitly rejected by pool origin keys; IDNA conversion is not silently applied and remains a separate URL preparation capability.

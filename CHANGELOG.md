@@ -270,3 +270,4 @@ README 状态说明已同步到当前重建能力与兼容矩阵。
 - 增加 HTTP/2 pool IPv4 与 hostname origin 分区差异回归。
 - 增加 HTTP/2 pool IPv4 文本形式保持回归。
 - 增加 HTTP/2 pool IPv4 文本/端口组合矩阵回归。
+- 增加 HTTP/2 pool IDNA 非 ASCII hostname 边界回归。
