@@ -726,3 +726,5 @@ E-TRANS-041 update: pool_key is a pure static constructor independent of Http2Tr
 E-TRANS-041 update: origin_key and pool_key expose the same ConnectionError family for invalid origin input, keeping caller error handling consistent across direct and future pool paths.
 
 E-TRANS-041 update: origin_key and pool_key both reject non-HTTPS schemes with ConnectionError; HTTPS casing and effective default port normalization remain shared.
+
+E-TRANS-041 update: malformed and out-of-range ports are rejected consistently by origin_key and pool_key as ConnectionError, with urlsplit ValueError chained at the shared origin boundary.

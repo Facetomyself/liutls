@@ -435,6 +435,14 @@ class Http2CapabilityTests(unittest.TestCase):
         with self.assertRaises(ConnectionError): Http2Transport.origin_key('')
         with self.assertRaises(ConnectionError): Http2Transport.pool_key('')
 
+    def test_pool_and_origin_key_reject_malformed_ports_consistently(self):
+        from liutls import ConnectionError
+        from liutls._http2 import Http2Transport
+        for url in ('https://example.test:bad/','https://example.test:99999/'):
+            with self.subTest(url=url):
+                with self.assertRaises(ConnectionError): Http2Transport.origin_key(url)
+                with self.assertRaises(ConnectionError): Http2Transport.pool_key(url)
+
     def test_origin_key_rejects_malformed_urls(self):
         from liutls import ConnectionError
         from liutls._http2 import Http2Transport
