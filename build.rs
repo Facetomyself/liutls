@@ -5,10 +5,10 @@ use std::process::Command;
 
 // SHA256_TABLE_START
 const SHA256_TABLE: &[(&str, &str)] = &[
-    ("aarch64-apple-darwin", "3c19ae621e3abee00dc0b7dc1f1ff8062a50fcd3a6c97ed70e91815d11621139"),
-    ("x86_64-unknown-linux-gnu", "8d5dad7395401714d9a79e0893e1de201d801bd5fea568b019d04e406275c7ad"),
-    ("aarch64-unknown-linux-gnu", "87227ac8f2abc3aa64948cad426604e4d281a488c65abdfe485874069a655fd6"),
-    ("x86_64-pc-windows-msvc", "f1103d81bf988042576eb320d70842dc4e699e5e21b05ffc0f1a5409237db9f1"),
+    ("aarch64-apple-darwin", "bf9aaf434ebfb81ce7873d19dca9cf31906393e498fc6b5ff008dc7fa81747d5"),
+    ("x86_64-unknown-linux-gnu", "0368c645adb6654869ddeb0880b28433feb742a74388e7781d3970e6b39575a5"),
+    ("aarch64-unknown-linux-gnu", "756314982b59edcc629f5ee55038ba850b8a6a9d53c7c21c7a1fadcdabab0d9e"),
+    ("x86_64-pc-windows-msvc", "0f5a355a65d72d433004e0e39e39e79ee04b821e7c71987ff8a30b0118a92fba"),
 ];
 // SHA256_TABLE_END
 
